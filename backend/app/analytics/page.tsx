@@ -1,0 +1,145 @@
+'use client';
+
+import { useEffect, useState } from 'react';
+import { useRouter } from 'next/navigation';
+import DashboardHeader from '@/components/DashboardHeader';
+import HealthAnalytics from '@/components/HealthAnalytics';
+import AdherenceChart from '@/components/AdherenceChart';
+import { Button } from '@/components/ui/button';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer } from 'recharts';
+import { ArrowLeft, RefreshCw } from 'lucide-react';
+import Link from 'next/link';
+
+export default function AnalyticsPage() {
+  const router = useRouter();
+  const [user, setUser] = useState<any>(null);
+  const [loading, setLoading] = useState(true);
+  const [refreshKey, setRefreshKey] = useState(0);
+  const [sideEffectsData, setSideEffectsData] = useState<any[]>([]);
+
+  useEffect(() => {
+    const checkAuth = async () => {
+      try {
+        const response = await fetch('/api/insights');
+        if (response.status === 401) {
+          router.push('/login');
+        } else {
+          setUser({ name: 'User' });
+
+          // Fetch side effects data
+          const insightsData = await response.json();
+          if (insightsData.sideEffects) {
+            const chartData = insightsData.sideEffects.map((effect: any) => ({
+              name: effect.medicationName,
+              severity: effect.averageSeverity,
+              incidents: effect.symptomCount,
+            }));
+            setSideEffectsData(chartData);
+          }
+        }
+      } catch (error) {
+        router.push('/login');
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    checkAuth();
+  }, [router]);
+
+  if (loading) {
+    return (
+      <div className="min-h-screen flex items-center justify-center bg-background">
+        <div className="text-center">
+          <div className="w-16 h-16 mx-auto mb-4 bg-gradient-to-br from-primary to-secondary rounded-full flex items-center justify-center">
+            <span className="text-3xl animate-bounce">📊</span>
+          </div>
+          <p className="text-lg font-semibold text-foreground">Loading analytics...</p>
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div className="min-h-screen bg-background">
+      <DashboardHeader userName={user?.name} />
+
+      <main className="container mx-auto px-4 py-8">
+        {/* Back Button and Title */}
+        <div className="flex items-center justify-between mb-8">
+          <div className="flex items-center gap-4">
+            <Link href="/dashboard">
+              <Button variant="outline" size="sm" className="border-2 border-primary/20 bg-transparent">
+                <ArrowLeft className="w-4 h-4 mr-2" />
+                Back to Dashboard
+              </Button>
+            </Link>
+            <h1 className="text-4xl font-bold text-foreground">Health Analytics</h1>
+          </div>
+          <Button onClick={() => setRefreshKey((prev) => prev + 1)} variant="outline" className="border-2 border-primary/20">
+            <RefreshCw className="w-4 h-4 mr-2" />
+            Refresh
+          </Button>
+        </div>
+
+        {/* Main Charts */}
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
+          <AdherenceChart refresh={refreshKey} />
+          <HealthAnalytics refresh={refreshKey} />
+        </div>
+
+        {/* Side Effects Analysis */}
+        {sideEffectsData.length > 0 && (
+          <Card className="border-2 border-destructive/20 mb-6">
+            <CardHeader>
+              <CardTitle>Side Effects Monitoring</CardTitle>
+              <CardDescription>Severity and frequency of reported side effects</CardDescription>
+            </CardHeader>
+            <CardContent>
+              <ResponsiveContainer width="100%" height={300}>
+                <BarChart data={sideEffectsData}>
+                  <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--muted))" />
+                  <XAxis dataKey="name" />
+                  <YAxis />
+                  <Tooltip
+                    contentStyle={{
+                      backgroundColor: 'hsl(var(--background))',
+                      border: '2px solid hsl(var(--destructive))',
+                      borderRadius: '8px',
+                    }}
+                  />
+                  <Legend />
+                  <Bar dataKey="severity" stackId="a" fill="hsl(var(--destructive))" name="Avg Severity" />
+                  <Bar dataKey="incidents" stackId="a" fill="hsl(var(--accent))" name="Incidents" />
+                </BarChart>
+              </ResponsiveContainer>
+            </CardContent>
+          </Card>
+        )}
+
+        {/* Insights Summary */}
+        <Card className="border-2 border-primary/20 bg-gradient-to-r from-primary/5 to-secondary/5">
+          <CardHeader>
+            <CardTitle>Analytics Summary</CardTitle>
+            <CardDescription>Key metrics and recommendations</CardDescription>
+          </CardHeader>
+          <CardContent>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div className="p-4 bg-white rounded-lg border border-primary/20">
+                <p className="text-sm text-muted-foreground font-semibold">TREND ANALYSIS</p>
+                <p className="text-lg font-bold text-primary mt-2">Monitor your health patterns to identify correlations with medications</p>
+                <p className="text-xs text-muted-foreground mt-2">Consistent tracking helps our AI make better predictions</p>
+              </div>
+              <div className="p-4 bg-white rounded-lg border border-secondary/20">
+                <p className="text-sm text-muted-foreground font-semibold">ADHERENCE TIPS</p>
+                <p className="text-lg font-bold text-secondary mt-2">Improve medication compliance by setting reminders at consistent times</p>
+                <p className="text-xs text-muted-foreground mt-2">70%+ adherence rate significantly improves health outcomes</p>
+              </div>
+            </div>
+          </CardContent>
+        </Card>
+      </main>
+    </div>
+  );
+}
