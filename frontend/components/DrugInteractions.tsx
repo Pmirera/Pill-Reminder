@@ -45,7 +45,7 @@ export default function DrugInteractions({ medications, refresh }: DrugInteracti
     return (
       <Card className="border-2 border-yellow-300/40">
         <CardHeader>
-          <CardTitle className="flex items-center gap-2">
+          <CardTitle className="flex items-center gap-2 text-slate-800 dark:text-slate-100">
             <Shield className="w-5 h-5 text-yellow-600" />
             Drug Interactions
           </CardTitle>
@@ -63,23 +63,23 @@ export default function DrugInteractions({ medications, refresh }: DrugInteracti
   return (
     <Card className="border-2 border-yellow-300/40">
       <CardHeader>
-        <CardTitle className="flex items-center gap-2">
+        <CardTitle className="flex items-center gap-2 text-slate-800 dark:text-slate-100">
           <Shield className="w-5 h-5 text-yellow-600" />
           Drug Interactions
         </CardTitle>
-        <CardDescription>Check for potential medication interactions</CardDescription>
+        <CardDescription className="text-slate-600 dark:text-slate-400">Check for potential medication interactions</CardDescription>
       </CardHeader>
       <CardContent>
         {interactions.length > 0 ? (
           <div className="space-y-3">
             {interactions.map((interaction, idx) => (
-              <div key={idx} className="p-4 bg-yellow-50 border-l-4 border-yellow-500 rounded">
+              <div key={idx} className="p-4 bg-yellow-50 dark:bg-yellow-950/30 border-l-4 border-yellow-500 rounded">
                 <div className="flex items-start gap-3">
-                  <AlertCircle className="w-5 h-5 text-yellow-600 flex-shrink-0 mt-0.5" />
+                  <AlertCircle className="w-5 h-5 text-yellow-600 dark:text-yellow-400 flex-shrink-0 mt-0.5" />
                   <div className="flex-1">
-                    <p className="font-semibold text-yellow-900">{interaction.medication}</p>
-                    <p className="text-sm text-yellow-800 mt-1">{interaction.description}</p>
-                    <span className={`inline-block mt-2 text-xs px-2 py-1 rounded font-semibold ${interaction.severity === 'high' ? 'bg-red-200 text-red-800' : 'bg-yellow-200 text-yellow-800'}`}>
+                    <p className="font-semibold text-yellow-900 dark:text-yellow-200">{interaction.medication}</p>
+                    <p className="text-sm text-yellow-800 dark:text-yellow-300 mt-1">{interaction.description}</p>
+                    <span className={`inline-block mt-2 text-xs px-2 py-1 rounded font-semibold ${interaction.severity === 'high' ? 'bg-red-200 text-red-800 dark:bg-red-900/60 dark:text-red-200' : 'bg-yellow-200 text-yellow-800 dark:bg-yellow-900/60 dark:text-yellow-200'}`}>
                       {interaction.severity?.toUpperCase() || 'MODERATE'}
                     </span>
                   </div>
@@ -88,7 +88,7 @@ export default function DrugInteractions({ medications, refresh }: DrugInteracti
             ))}
           </div>
         ) : (
-          <div className="text-center py-8 text-muted-foreground">
+          <div className="text-center py-8 text-muted-foreground dark:text-slate-400">
             <p>No known interactions detected with your current medications.</p>
             <p className="text-xs mt-2">Always consult your doctor before starting new medications.</p>
           </div>

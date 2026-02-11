@@ -46,7 +46,7 @@ export default function AdherenceChart({ refresh }: AdherenceChartProps) {
     return (
       <Card className="border-2 border-primary/20">
         <CardHeader>
-          <CardTitle className="flex items-center gap-2">
+          <CardTitle className="flex items-center gap-2 text-slate-800 dark:text-slate-100">
             <CheckCircle2 className="w-5 h-5 text-primary" />
             Medication Adherence
           </CardTitle>
@@ -61,11 +61,11 @@ export default function AdherenceChart({ refresh }: AdherenceChartProps) {
   return (
     <Card className="border-2 border-primary/20">
       <CardHeader>
-        <CardTitle className="flex items-center gap-2">
+        <CardTitle className="flex items-center gap-2 text-slate-800 dark:text-slate-100">
           <CheckCircle2 className="w-5 h-5 text-primary" />
           30-Day Adherence
         </CardTitle>
-        <CardDescription>Medication compliance rate</CardDescription>
+        <CardDescription className="text-slate-600 dark:text-slate-400">Medication compliance rate</CardDescription>
       </CardHeader>
       <CardContent>
         {data.length > 0 ? (
@@ -87,13 +87,13 @@ export default function AdherenceChart({ refresh }: AdherenceChartProps) {
                 <p className="text-xs text-muted-foreground font-semibold">ADHERENCE RATE</p>
                 <p className="text-2xl font-bold text-primary mt-1">{stats?.adherence_rate || 0}%</p>
               </div>
-              <div className="p-3 bg-green-100 rounded-lg text-center">
+              <div className="p-3 bg-green-100 dark:bg-green-900/30 rounded-lg text-center">
                 <p className="text-xs text-muted-foreground font-semibold">DOSES TAKEN</p>
-                <p className="text-2xl font-bold text-green-600 mt-1">{stats?.doses_taken || 0}</p>
+                <p className="text-2xl font-bold text-green-600 dark:text-green-400 mt-1">{stats?.doses_taken || 0}</p>
               </div>
-              <div className="p-3 bg-red-100 rounded-lg text-center">
+              <div className="p-3 bg-red-100 dark:bg-red-900/30 rounded-lg text-center">
                 <p className="text-xs text-muted-foreground font-semibold">DOSES MISSED</p>
-                <p className="text-2xl font-bold text-red-600 mt-1">{(stats?.total_doses || 0) - (stats?.doses_taken || 0)}</p>
+                <p className="text-2xl font-bold text-red-600 dark:text-red-400 mt-1">{(stats?.total_doses || 0) - (stats?.doses_taken || 0)}</p>
               </div>
             </div>
           </div>

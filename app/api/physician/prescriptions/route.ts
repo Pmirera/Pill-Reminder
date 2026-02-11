@@ -33,16 +33,22 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: 'Missing required fields' }, { status: 400 });
     }
 
+    console.log('Looking for patient with email:', patientEmail);
+    
     // Find patient by email
     const patient = await getUserByEmail(patientEmail);
     if (!patient) {
+      console.log('Patient not found');
       return NextResponse.json({ error: 'Patient not found' }, { status: 404 });
     }
 
     if (patient.role !== 'patient') {
+      console.log('User is not a patient:', patient.role);
       return NextResponse.json({ error: 'User is not a patient' }, { status: 400 });
     }
 
+    console.log('Creating prescription for patient:', patient._id);
+    
     // Create prescription
     const prescription = await createPrescription(
       patient._id.toString(),
@@ -53,6 +59,8 @@ export async function POST(request: NextRequest) {
       instructions
     );
 
+    console.log('Prescription created:', prescription._id);
+
     // Assign physician to patient if not already assigned
     if (!patient.assigned_physician) {
       await assignPhysicianToPatient(patient._id.toString(), currentUser.userId);
@@ -61,6 +69,6 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ prescription }, { status: 201 });
   } catch (error) {
     console.error('Error creating prescription:', error);
-    return NextResponse.json({ error: 'Failed to create prescription' }, { status: 500 });
+    return NextResponse.json({ error: 'Failed to create prescription', details: error instanceof Error ? error.message : String(error) }, { status: 500 });
   }
 }

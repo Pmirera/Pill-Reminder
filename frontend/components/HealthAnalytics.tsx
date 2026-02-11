@@ -44,7 +44,7 @@ export default function HealthAnalytics({ refresh }: AnalyticsProps) {
     return (
       <Card className="border-2 border-secondary/20">
         <CardHeader>
-          <CardTitle className="flex items-center gap-2">
+          <CardTitle className="flex items-center gap-2 text-slate-800 dark:text-slate-100">
             <TrendingUp className="w-5 h-5 text-secondary" />
             Health Trends
           </CardTitle>
@@ -60,11 +60,11 @@ export default function HealthAnalytics({ refresh }: AnalyticsProps) {
     return (
       <Card className="border-2 border-secondary/20">
         <CardHeader>
-          <CardTitle className="flex items-center gap-2">
+          <CardTitle className="flex items-center gap-2 text-slate-800 dark:text-slate-100">
             <TrendingUp className="w-5 h-5 text-secondary" />
             Health Trends
           </CardTitle>
-          <CardDescription>Track your vital signs over time</CardDescription>
+          <CardDescription className="text-slate-600 dark:text-slate-400">Track your vital signs over time</CardDescription>
         </CardHeader>
         <CardContent>
           <div className="text-center py-8 text-muted-foreground">
@@ -78,11 +78,11 @@ export default function HealthAnalytics({ refresh }: AnalyticsProps) {
   return (
     <Card className="border-2 border-secondary/20">
       <CardHeader>
-        <CardTitle className="flex items-center gap-2">
+        <CardTitle className="flex items-center gap-2 text-slate-800 dark:text-slate-100">
           <TrendingUp className="w-5 h-5 text-secondary" />
           Health Trends
         </CardTitle>
-        <CardDescription>7-day health metrics overview</CardDescription>
+        <CardDescription className="text-slate-600 dark:text-slate-400">7-day health metrics overview</CardDescription>
       </CardHeader>
       <CardContent>
         <ResponsiveContainer width="100%" height={300}>

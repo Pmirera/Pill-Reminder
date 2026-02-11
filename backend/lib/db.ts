@@ -1,4 +1,5 @@
 import dbConnect from './mongodb';
+import mongoose, { Schema, Types } from 'mongoose';
 import {
   User,
   Medication,
@@ -12,7 +13,6 @@ import {
   Prescription,
   UserRole,
 } from './models';
-import { Types } from 'mongoose';
 
 // USER
 export async function getUser(userId: string) {
@@ -45,9 +45,26 @@ export async function getPatientsByPhysician(physicianId: string) {
   return User.find({ role: 'patient', assigned_physician: physicianId }).lean();
 }
 
+// Get patients who have prescriptions from a physician (even if not assigned)
+export async function getPatientsByPrescriptions(physicianId: string) {
+  await dbConnect();
+  const Prescription = mongoose.models.Prescription || mongoose.model('Prescription', new Schema({
+    physician: { type: Schema.Types.ObjectId, ref: 'User' },
+    patient: { type: Schema.Types.ObjectId, ref: 'User' }
+  }));
+  
+  const prescriptions = await Prescription.find({ physician: physicianId }).select('patient').distinct('patient').lean();
+  return User.find({ _id: { $in: prescriptions }, role: 'patient' }).lean();
+}
+
 export async function assignPhysicianToPatient(patientId: string, physicianId: string) {
   await dbConnect();
   return User.findByIdAndUpdate(patientId, { assigned_physician: physicianId }, { new: true });
+}
+
+export async function unassignPhysicianFromPatient(patientId: string) {
+  await dbConnect();
+  return User.findByIdAndUpdate(patientId, { assigned_physician: null }, { new: true });
 }
 
 // MEDICATIONS
@@ -111,9 +128,13 @@ export async function getHealthMetrics(userId: string, days: number = 30) {
 }
 
 // SYMPTOMS
-export async function recordSymptom(userId: string, medicationId: string, description: string, severity: number) {
+export async function recordSymptom(userId: string, medicationId: any, description: string, severity: number) {
   await dbConnect();
-  return Symptom.create({ user: userId, medication: medicationId, symptom_name: description, severity });
+  const data: any = { user: userId, symptom_name: description, severity };
+  if (medicationId) {
+    data.medication = medicationId;
+  }
+  return Symptom.create(data);
 }
 
 export async function getSymptomsTrends(userId: string, days: number = 30) {
@@ -128,6 +149,88 @@ export async function getSymptomsTrends(userId: string, days: number = 30) {
     } },
     { $sort: { frequency: -1 } },
   ]);
+}
+
+// PHYSICIAN: Get all patients' health metrics
+export async function getPatientsHealthMetrics(physicianId: string, days: number = 30) {
+  await dbConnect();
+  const since = new Date(Date.now() - days * 86400 * 1000);
+  
+  // Get patients assigned to physician
+  const assignedPatients = await User.find({ role: 'patient', assigned_physician: physicianId }).select('_id name email').lean();
+  
+  // Get patients who have prescriptions from this physician
+  const Prescription = mongoose.models.Prescription || mongoose.model('Prescription', new Schema({
+    physician: { type: Schema.Types.ObjectId, ref: 'User' },
+    patient: { type: Schema.Types.ObjectId, ref: 'User' }
+  }));
+  const prescribedPatientIds = await Prescription.find({ physician: physicianId }).select('patient').distinct('patient').lean();
+  const prescribedPatients = await User.find({ _id: { $in: prescribedPatientIds } }).select('_id name email').lean();
+  
+  // Combine unique patients
+  const allPatientsMap = new Map();
+  [...assignedPatients, ...prescribedPatients].forEach(p => {
+    if (!allPatientsMap.has(p._id.toString())) {
+      allPatientsMap.set(p._id.toString(), p);
+    }
+  });
+  const allPatients = Array.from(allPatientsMap.values());
+  const patientIds = allPatients.map(p => p._id);
+  
+  const metrics = await HealthMetric.find({
+    user: { $in: patientIds },
+    recorded_at: { $gte: since }
+  }).sort({ recorded_at: -1 }).lean();
+  
+  // Attach patient info to each metric
+  return metrics.map(metric => {
+    const patient = allPatients.find(p => p._id.toString() === metric.user.toString());
+    return {
+      ...metric,
+      patient: patient ? { name: patient.name, email: patient.email } : null
+    };
+  });
+}
+
+// PHYSICIAN: Get all patients' symptoms
+export async function getPatientsSymptoms(physicianId: string, days: number = 30) {
+  await dbConnect();
+  const since = new Date(Date.now() - days * 86400 * 1000);
+  
+  // Get patients assigned to physician
+  const assignedPatients = await User.find({ role: 'patient', assigned_physician: physicianId }).select('_id name email').lean();
+  
+  // Get patients who have prescriptions from this physician
+  const Prescription = mongoose.models.Prescription || mongoose.model('Prescription', new Schema({
+    physician: { type: Schema.Types.ObjectId, ref: 'User' },
+    patient: { type: Schema.Types.ObjectId, ref: 'User' }
+  }));
+  const prescribedPatientIds = await Prescription.find({ physician: physicianId }).select('patient').distinct('patient').lean();
+  const prescribedPatients = await User.find({ _id: { $in: prescribedPatientIds } }).select('_id name email').lean();
+  
+  // Combine unique patients
+  const allPatientsMap = new Map();
+  [...assignedPatients, ...prescribedPatients].forEach(p => {
+    if (!allPatientsMap.has(p._id.toString())) {
+      allPatientsMap.set(p._id.toString(), p);
+    }
+  });
+  const allPatients = Array.from(allPatientsMap.values());
+  const patientIds = allPatients.map(p => p._id);
+  
+  const symptoms = await Symptom.find({
+    user: { $in: patientIds },
+    recorded_at: { $gte: since }
+  }).sort({ recorded_at: -1 }).lean();
+  
+  // Attach patient info to each symptom
+  return symptoms.map(symptom => {
+    const patient = allPatients.find(p => p._id.toString() === symptom.user.toString());
+    return {
+      ...symptom,
+      patient: patient ? { name: patient.name, email: patient.email } : null
+    };
+  });
 }
 
 // DRUG INTERACTIONS

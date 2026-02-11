@@ -1,23 +1,62 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import { Shield, Stethoscope, User, Mail, Lock, UserPlus, ArrowRight, CheckCircle2 } from 'lucide-react';
+import { Shield, Stethoscope, User, Mail, Lock, UserPlus, ArrowRight, CheckCircle2, AlertTriangle } from 'lucide-react';
 
 export default function RegisterPage() {
   const router = useRouter();
+  const [isAdmin, setIsAdmin] = useState(false);
+  const [loading, setLoading] = useState(true);
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
   const [role, setRole] = useState('patient');
-  const [loading, setLoading] = useState(false);
+  const [formLoading, setFormLoading] = useState(false);
   const [error, setError] = useState('');
+
+  useEffect(() => {
+    const checkAdminAuth = async () => {
+      try {
+        const response = await fetch('/api/auth/verify', { credentials: 'include' });
+        const data = await response.json();
+        
+        if (!data.authenticated || data.user.role !== 'admin') {
+          // Not an admin, redirect to home or login
+          router.push('/login');
+          return;
+        }
+        
+        setIsAdmin(true);
+      } catch (error) {
+        router.push('/login');
+      } finally {
+        setFormLoading(false);
+      }
+    };
+    
+    checkAdminAuth();
+  }, [router]);
+
+  // Show loading while checking auth
+  if (loading) {
+    return (
+      <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-gray-50 to-gray-100">
+        <div className="text-center">
+          <div className="w-16 h-16 mx-auto mb-4 bg-gradient-to-br from-violet-500 to-indigo-500 rounded-full flex items-center justify-center animate-pulse">
+            <Shield className="w-8 h-8 text-white" />
+          </div>
+          <p className="text-lg font-semibold text-gray-600">Verifying admin access...</p>
+        </div>
+      </div>
+    );
+  }
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -33,7 +72,7 @@ export default function RegisterPage() {
       return;
     }
 
-    setLoading(true);
+    setFormLoading(true);
 
     try {
       const response = await fetch('/api/auth/register', {
@@ -101,11 +140,11 @@ export default function RegisterPage() {
           </div>
           
           <h1 className="text-5xl font-bold mb-6 leading-tight">
-            Join MediCare<br />
-            <span className="text-purple-200">Healthcare Reimagined</span>
+            Register New User<br />
+            <span className="text-purple-200">Admin Panel Access</span>
           </h1>
           <p className="text-xl text-purple-100 mb-8 max-w-md">
-            Create your account and take control of your health journey or manage your practice with powerful tools.
+            Create new user accounts for patients, physicians, or administrators.
           </p>
           
           {/* Features */}
@@ -140,10 +179,10 @@ export default function RegisterPage() {
               </div>
             </div>
             <CardTitle className="text-3xl font-bold bg-gradient-to-r from-violet-600 to-indigo-600 bg-clip-text text-transparent">
-              Create Account
+              Create New User
             </CardTitle>
             <CardDescription className="text-base text-gray-500">
-              Join MediCare and start your health journey
+              Register a new patient, physician, or administrator
             </CardDescription>
           </CardHeader>
           <CardContent>
@@ -268,10 +307,10 @@ export default function RegisterPage() {
               {/* Submit */}
               <Button
                 type="submit"
-                disabled={loading}
+                disabled={formLoading}
                 className="w-full h-12 bg-gradient-to-r from-violet-500 to-indigo-500 hover:from-violet-600 hover:to-indigo-600 text-white font-semibold text-lg shadow-lg hover:shadow-xl transition-all"
               >
-                {loading ? (
+                {formLoading ? (
                   <span className="flex items-center gap-2">
                     <div className="w-5 h-5 border-2 border-white/30 border-t-white rounded-full animate-spin"></div>
                     Creating account...

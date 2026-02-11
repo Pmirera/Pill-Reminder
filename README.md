@@ -1,105 +1,147 @@
 # MediCare - Intelligent Medication & Health Management System
 
-A comprehensive full-stack Next.js application that combines medication reminders, health tracking, and real-time ML-powered analysis to enhance medication adherence and overall wellness.
+A comprehensive full-stack Next.js application that combines medication reminders, health tracking, and real-time ML-powered analysis to enhance medication adherence and overall wellness. Features role-based access control with separate dashboards for Patients, Physicians, and Administrators.
 
 ## Features
 
+### Role-Based Access Control
+- **Three User Roles**: Patient, Physician, and Administrator
+- **Separate Dashboards**: Each role has a customized interface with appropriate privileges
+- **Secure Authentication**: JWT-based with role-based route protection
+
+### Patient Features
+- **Prescription View**: View medications prescribed by physicians
+- **Health Tracking**: Track vital signs (blood pressure, heart rate, temperature)
+- **Symptom Reporting**: Report side effects and symptoms with severity ratings
+- **Health Analytics**: View adherence rates and health trends
+- **AI Insights**: Get personalized health recommendations
+
+### Physician Features
+- **Patient Management**: View and manage assigned patients
+- **Prescription System**: Create and manage prescriptions for patients
+- **Patient Analytics**: Monitor patient adherence and health metrics
+- **Prescription History**: Track all prescribed medications
+
+### Administrator Features
+- **System Overview**: Monitor platform health and key metrics
+- **User Management**: Activate/deactivate user accounts, search users
+- **Analytics Dashboard**: View registrations, prescriptions, and activity charts
+- **Reports & Exports**: Generate user reports, prescription data, and system backups
+- **Audit Logging**: Track system activities
+
 ### Core Medication Management
-- **Smart Medication Tracking**: Add, organize, and manage multiple medications with dosage, frequency, and notes
-- **Medication Reminders**: Set custom reminders with day-of-week scheduling and optimized timing
-- **Compliance Logging**: Record when medications are taken or skipped with detailed timestamps
+- **Smart Medication Tracking**: View prescribed medications with dosage and frequency
+- **Medication Reminders**: Optimized timing for better adherence
 - **Drug Interactions Database**: Get alerts about potential medication interactions
 
 ### Health Tracking & Analytics
 - **Vital Signs Monitoring**: Track blood pressure, heart rate, and temperature
 - **Symptom & Side Effect Tracking**: Report and monitor side effects with severity ratings
 - **Health Metrics Visualization**: Interactive charts showing 7-day health trends
-- **Personal Observations**: Add detailed notes about how medications affect you
-- **Adherence Dashboard**: Real-time adherence rate calculations and visual analytics
+- **Adherence Dashboard**: Real-time adherence rate calculations
 
 ### AI-Powered ML Analysis
-- **Adherence Predictions**: ML models predict medication compliance based on historical patterns
+- **Adherence Predictions**: ML models predict medication compliance based on patterns
 - **Side Effect Analysis**: Identify correlations between medications and symptoms
 - **Health Trend Analysis**: Detect patterns in vital signs over time
-- **Personalized Insights**: Get AI-generated recommendations based on your health data
-- **Interaction Warnings**: Automatic detection of potential drug interactions
-
-### User Experience
-- **Beautiful Interactive Dashboard**: Eye-catching gradient colors and modern UI
-- **Real-time Notifications**: Medication reminders and health alerts
-- **Analytics Dashboard**: Comprehensive health metrics and compliance reports
-- **Settings & Preferences**: Customize notification preferences and quiet hours
-- **Responsive Design**: Mobile-first design that works on all devices
+- **Personalized Insights**: AI-generated recommendations based on health data
 
 ## Tech Stack
 
 - **Frontend**: React 19 with Next.js 16 (App Router)
 - **Backend**: Next.js API Routes & Server Actions
-- **Database**: PostgreSQL via Neon
+- **Database**: MongoDB with Mongoose ODM
 - **Styling**: Tailwind CSS with shadcn/ui components
 - **ML/Analytics**: Custom algorithms for predictions and analysis
 - **Authentication**: JWT-based with bcrypt password hashing
-- **Charting**: Recharts for data visualization
+- **Icons**: Lucide React
 
 ## Architecture
 
 ```
 MediCare/
 ├── app/
-│   ├── (auth)/
-│   │   ├── login/
-│   │   └── register/
-│   ├── dashboard/          # Main dashboard
-│   ├── analytics/          # Detailed analytics page
-│   ├── settings/           # User settings
-│   ├── api/
-│   │   ├── auth/          # Authentication endpoints
-│   │   ├── medications/   # Medication CRUD
-│   │   ├── compliance/    # Adherence tracking
-│   │   ├── health-metrics/ # Vitals recording
-│   │   ├── symptoms/      # Side effect tracking
-│   │   ├── insights/      # ML analysis
-│   │   ├── reminders/     # Reminder management
-│   │   ├── observations/  # Personal notes
-│   │   └── drug-interactions/ # Interaction checking
-│   └── layout.tsx
-├── components/
-│   ├── DashboardHeader.tsx
-│   ├── MedicationForm.tsx
-│   ├── MedicationsList.tsx
-│   ├── HealthMetricsForm.tsx
-│   ├── HealthAnalytics.tsx
-│   ├── AdherenceChart.tsx
-│   ├── InsightsCard.tsx
-│   ├── SymptomsTracker.tsx
-│   ├── RemindersManager.tsx
-│   ├── ObservationsNotes.tsx
-│   ├── DrugInteractions.tsx
-│   └── NotificationBell.tsx
-└── lib/
-    ├── db.ts      # Database queries
-    ├── auth.ts    # Authentication utilities
-    └── ml.ts      # ML analysis algorithms
+│   ├── page.tsx              # Landing page
+│   ├── login/               # Login page
+│   ├── register/            # Registration page
+│   ├── dashboard/           # Patient dashboard
+│   ├── physician/           # Physician dashboard
+│   ├── admin/               # Admin dashboard
+│   ├── analytics/           # Analytics page
+│   ├── settings/            # User settings
+│   └── api/
+│       ├── auth/           # Authentication endpoints
+│       │   ├── register/
+│       │   ├── login/
+│       │   ├── logout/
+│       │   └── verify/
+│       ├── prescriptions/  # Patient prescriptions
+│       ├── medications/    # Patient medications
+│       ├── health-metrics/ # Vitals recording
+│       ├── symptoms/       # Side effect tracking
+│       ├── insights/        # ML analysis
+│       ├── reminders/      # Reminder management
+│       ├── observations/   # Personal notes
+│       ├── drug-interactions/ # Interaction checking
+│       ├── compliance/    # Adherence tracking
+│       ├── physician/     # Physician endpoints
+│       │   ├── patients/
+│       │   └── prescriptions/
+│       └── admin/         # Admin endpoints
+│           ├── stats/
+│           └── users/
+├── backend/
+│   ├── lib/               # Backend utilities
+│   │   ├── auth.ts
+│   │   ├── db.ts
+│   │   ├── ml.ts
+│   │   ├── models.ts
+│   │   ├── mongodb.ts
+│   │   └── utils.ts
+│   └── app/              # Backend API routes (mirror structure)
+├── frontend/
+│   ├── components/       # Reusable UI components
+│   │   ├── ui/           # shadcn/ui components
+│   │   ├── AdherenceChart.tsx
+│   │   ├── DashboardHeader.tsx
+│   │   ├── DrugInteractions.tsx
+│   │   ├── HealthAnalytics.tsx
+│   │   ├── HealthMetricsForm.tsx
+│   │   ├── InsightsCard.tsx
+│   │   ├── MedicationForm.tsx
+│   │   ├── MedicationsList.tsx
+│   │   ├── NotificationBell.tsx
+│   │   ├── ObservationsNotes.tsx
+│   │   ├── RemindersManager.tsx
+│   │   └── SymptomsTracker.tsx
+│   ├── hooks/            # Custom React hooks
+│   └── styles/           # Global styles
+└── lib/                  # Shared utilities
+    ├── auth.ts
+    ├── db.ts
+    ├── ml.ts
+    ├── models.ts
+    ├── mongodb.ts
+    └── utils.ts
 ```
 
-## Database Schema
+## Database Schema (MongoDB)
 
-The system uses the following PostgreSQL tables:
-- **users**: User accounts with encrypted passwords
-- **medications**: User medications with dosage and frequency
+The system uses the following MongoDB collections:
+- **users**: User accounts with roles (patient/physician/admin), encrypted passwords
+- **prescriptions**: Physician-prescribed medications for patients
+- **medications**: Patient medication records
 - **reminders**: Medication reminders with custom timing
 - **compliance_tracking**: Adherence records
 - **health_metrics**: Vital signs and measurements
 - **symptoms**: Side effects and symptoms with severity
 - **observations**: Personal notes and experiences
-- **drug_interactions**: Known medication interactions
-- **ml_predictions**: Stored ML analysis results
 
 ## Getting Started
 
 ### Prerequisites
 - Node.js 18+
-- Neon PostgreSQL database
+- MongoDB database (local or Atlas)
 - Environment variables configured
 
 ### Installation
@@ -107,7 +149,7 @@ The system uses the following PostgreSQL tables:
 1. **Clone the repository**
 ```bash
 git clone <repository-url>
-cd medicareapp
+cd Pill_Reminder_System
 ```
 
 2. **Install dependencies**
@@ -116,103 +158,113 @@ npm install
 ```
 
 3. **Set up environment variables**
-Create a `.env.local` file:
+Create `.env.local` files in both root and backend directories:
+
+Root `.env.local`:
 ```
-DATABASE_URL=postgresql://[user]:[password]@[host]/[database]
+MONGODB_URI=mongodb://localhost:27017/medicare
 JWT_SECRET=your-secret-key-min-32-chars
 ```
 
-4. **Run database migrations**
-```bash
-npm run db:setup
+Backend `.env.local`:
+```
+MONGODB_URI=mongodb://localhost:27017/medicare
+JWT_SECRET=your-secret-key-min-32-chars
 ```
 
-5. **Start the development server**
+4. **Start the development server**
 ```bash
 npm run dev
 ```
 
-6. **Open in browser**
+5. **Open in browser**
 Navigate to `http://localhost:3000`
 
 ## Key Features Walkthrough
 
-### Dashboard
-- View active medications at a glance
-- See daily check-in status
-- Access AI health insights
-- Quick add medications and health metrics
-- Navigate to detailed analytics
+### Registration
+- Create account with role selection: Patient, Physician, or Admin
 
-### Medication Management
-- Add medications with full details
-- Set custom reminders with day-of-week selection
-- Record medication compliance (taken/skipped)
-- View medication history
+### Patient Dashboard
+- View prescribed medications (view only - cannot add medications)
+- Track health metrics (blood pressure, heart rate, temperature)
+- Report symptoms and side effects
+- View adherence rates and AI insights
+- Access health analytics
 
-### Health Tracking
-- Record vital signs (BP, heart rate, temperature)
-- Track symptoms and side effects with severity
-- Add personal observations and notes
-- View health trends over time
+### Physician Dashboard
+- View assigned patients
+- Create prescriptions for patients
+- Monitor patient adherence
+- Access patient health records
 
-### Analytics
-- Adherence rate calculations and trends
-- Side effect frequency and severity monitoring
-- Health metric visualizations
-- ML-powered insights and recommendations
-
-### AI Insights
-- Adherence prediction scores
-- Side effect risk assessment
-- Health trend analysis
-- Personalized medication recommendations
+### Admin Dashboard
+- **Overview**: System stats, patient/physician counts, prescription metrics
+- **Analytics**: Registration trends, prescription activity, role distribution
+- **Users**: Search, view, activate/deactivate user accounts
+- **Reports**: Generate user reports, prescription data, system backups
 
 ## Color Scheme
 
-The app features a vibrant, modern color palette:
-- **Primary**: Hot pink (#FF6B9D)
-- **Secondary**: Purple/Blue (#6366F1)
-- **Accent**: Golden yellow (#FBBF24)
-- **Background**: Off-white (#F9FAFB)
+The app features a modern violet/indigo color palette:
+- **Primary**: Violet (#8B5CF6)
+- **Secondary**: Indigo (#6366F1)
+- **Background**: Light gradient (gray/white/violet)
 - **Text**: Dark slate (#1F2937)
+- **Success**: Green/Emerald
+- **Warning**: Amber/Orange
+- **Error**: Red/Rose
 
 ## Security Features
 
 - **Password Hashing**: bcrypt with 10 salt rounds
 - **Session Management**: HTTP-only secure cookies
-- **JWT Authentication**: 30-day expiration
+- **JWT Authentication**: Role-based tokens
 - **Input Validation**: Server-side validation on all inputs
-- **SQL Injection Prevention**: Parameterized queries via Neon
-- **CORS Protection**: Proper headers and origin checking
+- **Role-Based Access Control**: Protected routes per user role
+- **MongoDB Injection Prevention**: Mongoose sanitization
 
 ## API Endpoints
 
 ### Authentication
-- `POST /api/auth/register` - Create new account
+- `POST /api/auth/register` - Create new account (with role)
 - `POST /api/auth/login` - User login
-- `POST /api/auth/logout` - User logout
+- `GET /api/auth/logout` - User logout
+- `GET /api/auth/verify` - Verify session and get user info
+
+### Prescriptions
+- `GET /api/prescriptions` - Get patient prescriptions
+- `POST /api/prescriptions` - Create prescription (physician only)
 
 ### Medications
 - `GET /api/medications` - List user medications
-- `POST /api/medications` - Add new medication
-
-### Compliance
-- `GET /api/compliance` - Get adherence stats
-- `POST /api/compliance` - Record medication taken/skipped
+- `POST /api/medications` - Add medication
 
 ### Health Metrics
 - `GET /api/health-metrics` - Get vital signs history
 - `POST /api/health-metrics` - Record new vitals
 
+### Symptoms
+- `GET /api/symptoms` - Get symptom history
+- `POST /api/symptoms` - Report new symptom
+
 ### Analysis
 - `GET /api/insights` - Get ML-powered health insights
 - `GET /api/drug-interactions` - Check medication interactions
 
+### Physician
+- `GET /api/physician/patients` - Get assigned patients
+- `GET /api/physician/prescriptions` - Get prescriptions by physician
+
+### Admin
+- `GET /api/admin/stats` - Get system statistics
+- `GET /api/admin/users` - List/search users
+- `PATCH /api/admin/users` - Update user status
+
 ## ML Analysis Algorithms
 
 ### Adherence Prediction
-- Analyzes 90-day compliance history
+- Analyzes compliance history
 - Generates percentage-based prediction
 - Accounts for recent trends
 
@@ -226,18 +278,12 @@ The app features a vibrant, modern color palette:
 - Calculates moving averages
 - Identifies concerning patterns
 
-### Drug Interactions
-- Cross-references medication database
-- Provides severity levels
-- Includes detailed descriptions
-
 ## Notifications
 
 The system provides:
-- **Push Notifications**: Medication reminders and health alerts
-- **In-App Notifications**: Real-time health insights
-- **Email Summaries**: Optional daily medication summaries
-- **Quiet Hours**: Customizable notification pause periods
+- **In-App Notifications**: Medication reminders and health alerts
+- **AI Insights**: Real-time health recommendations
+- **Quiet Hours**: Configurable notification preferences
 
 ## Future Enhancements
 
@@ -251,11 +297,11 @@ The system provides:
 
 ## Support
 
-For issues or questions, please create an issue in the repository or contact support.
+For issues or questions, please create an issue in the repository.
 
 ## License
 
-MIT License - See LICENSE file for details
+MIT License - See LICENSE file for details.
 
 ---
 

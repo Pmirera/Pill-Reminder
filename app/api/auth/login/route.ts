@@ -23,7 +23,7 @@ export async function POST(request: NextRequest) {
     }
 
     // Create auth token with role
-    const token = await createToken(user.id, user.email, user.role);
+    const token = await createToken(user._id.toString(), user.email, user.role);
     await setAuthCookie(token);
 
     return NextResponse.json({

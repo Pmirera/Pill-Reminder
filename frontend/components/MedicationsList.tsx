@@ -69,7 +69,7 @@ export default function MedicationsList({ refresh }: MedicationsListProps) {
     return (
       <Card className="border-2 border-primary/20">
         <CardHeader>
-          <CardTitle className="flex items-center gap-2">
+          <CardTitle className="flex items-center gap-2 text-slate-800 dark:text-slate-100">
             <Pill className="w-5 h-5 text-primary" />
             My Medications
           </CardTitle>
@@ -89,14 +89,14 @@ export default function MedicationsList({ refresh }: MedicationsListProps) {
     return (
       <Card className="border-2 border-primary/20">
         <CardHeader>
-          <CardTitle className="flex items-center gap-2">
+          <CardTitle className="flex items-center gap-2 text-slate-800 dark:text-slate-100">
             <Pill className="w-5 h-5 text-primary" />
             My Medications
           </CardTitle>
-          <CardDescription>No medications added yet</CardDescription>
+          <CardDescription className="text-slate-600 dark:text-slate-400">No medications added yet</CardDescription>
         </CardHeader>
         <CardContent>
-          <p className="text-muted-foreground">Add medications to start tracking your medication regimen.</p>
+          <p className="text-muted-foreground dark:text-slate-400">Add medications to start tracking your medication regimen.</p>
         </CardContent>
       </Card>
     );
@@ -105,11 +105,11 @@ export default function MedicationsList({ refresh }: MedicationsListProps) {
   return (
     <Card className="border-2 border-primary/20">
       <CardHeader>
-        <CardTitle className="flex items-center gap-2">
+        <CardTitle className="flex items-center gap-2 text-slate-800 dark:text-slate-100">
           <Pill className="w-5 h-5 text-primary" />
           My Medications
         </CardTitle>
-        <CardDescription>{medications.length} active medication(s)</CardDescription>
+        <CardDescription className="text-slate-600 dark:text-slate-400">{medications.length} active medication(s)</CardDescription>
       </CardHeader>
       <CardContent>
         <div className="space-y-3">
@@ -117,16 +117,16 @@ export default function MedicationsList({ refresh }: MedicationsListProps) {
             <div key={med.id} className="p-4 border-2 border-primary/10 rounded-lg hover:border-primary/30 transition-colors">
               <div className="flex items-start justify-between gap-4">
                 <div className="flex-1">
-                  <h4 className="font-bold text-lg text-primary">{med.name}</h4>
+                  <h4 className="font-bold text-lg text-primary dark:text-primary">{med.name}</h4>
                   <div className="mt-1 space-y-1">
-                    <p className="text-sm text-muted-foreground">
+                    <p className="text-sm text-muted-foreground dark:text-slate-400">
                       <span className="font-semibold">Dosage:</span> {med.dosage}
                     </p>
-                    <p className="text-sm text-muted-foreground">
+                    <p className="text-sm text-muted-foreground dark:text-slate-400">
                       <span className="font-semibold">Frequency:</span> {med.frequency}
                     </p>
                     {med.notes && (
-                      <p className="text-sm text-muted-foreground">
+                      <p className="text-sm text-muted-foreground dark:text-slate-400">
                         <span className="font-semibold">Notes:</span> {med.notes}
                       </p>
                     )}
@@ -136,7 +136,7 @@ export default function MedicationsList({ refresh }: MedicationsListProps) {
                   <Button
                     onClick={() => handleRecordCompliance(med.id, true)}
                     disabled={recording === med.id}
-                    className="bg-green-500 hover:bg-green-600 text-white flex items-center gap-2"
+                    className="bg-green-500 hover:bg-green-600 text-white dark:bg-green-600 dark:hover:bg-green-700 flex items-center gap-2"
                   >
                     <CheckCircle2 className="w-4 h-4" />
                     Taken
@@ -145,7 +145,7 @@ export default function MedicationsList({ refresh }: MedicationsListProps) {
                     onClick={() => handleRecordCompliance(med.id, false)}
                     disabled={recording === med.id}
                     variant="outline"
-                    className="border-2 border-red-500 text-red-500 hover:bg-red-50"
+                    className="border-2 border-red-500 text-red-500 hover:bg-red-50 dark:hover:bg-red-950 dark:border-red-400 dark:text-red-400"
                   >
                     <Circle className="w-4 h-4" />
                     Skipped

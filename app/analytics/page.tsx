@@ -91,12 +91,12 @@ export default function AnalyticsPage() {
 
         {/* Side Effects Analysis */}
         {sideEffectsData.length > 0 && (
-          <Card className="border-2 border-destructive/20 mb-6">
+          <Card className="border-2 border-destructive/20 mb-6 bg-white dark:bg-slate-900">
             <CardHeader>
-              <CardTitle>Side Effects Monitoring</CardTitle>
-              <CardDescription>Severity and frequency of reported side effects</CardDescription>
+              <CardTitle className="text-slate-800 dark:text-slate-100">Side Effects Monitoring</CardTitle>
+              <CardDescription className="text-slate-600 dark:text-slate-400">Severity and frequency of reported side effects</CardDescription>
             </CardHeader>
-            <CardContent>
+            <CardContent className="pt-6 dark:bg-slate-900">
               <ResponsiveContainer width="100%" height={300}>
                 <BarChart data={sideEffectsData}>
                   <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--muted))" />
@@ -119,22 +119,22 @@ export default function AnalyticsPage() {
         )}
 
         {/* Insights Summary */}
-        <Card className="border-2 border-primary/20 bg-gradient-to-r from-primary/5 to-secondary/5">
+        <Card className="border-2 border-primary/20 bg-gradient-to-r from-primary/5 to-secondary/5 dark:from-slate-900 dark:to-slate-800">
           <CardHeader>
-            <CardTitle>Analytics Summary</CardTitle>
-            <CardDescription>Key metrics and recommendations</CardDescription>
+            <CardTitle className="text-slate-800 dark:text-slate-100">Analytics Summary</CardTitle>
+            <CardDescription className="text-slate-600 dark:text-slate-400">Key metrics and recommendations</CardDescription>
           </CardHeader>
           <CardContent>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              <div className="p-4 bg-white rounded-lg border border-primary/20">
-                <p className="text-sm text-muted-foreground font-semibold">TREND ANALYSIS</p>
+              <div className="p-4 bg-white dark:bg-slate-900 rounded-lg border border-primary/20">
+                <p className="text-sm text-muted-foreground dark:text-slate-400 font-semibold">TREND ANALYSIS</p>
                 <p className="text-lg font-bold text-primary mt-2">Monitor your health patterns to identify correlations with medications</p>
-                <p className="text-xs text-muted-foreground mt-2">Consistent tracking helps our AI make better predictions</p>
+                <p className="text-xs text-muted-foreground dark:text-slate-400 mt-2">Consistent tracking helps our AI make better predictions</p>
               </div>
-              <div className="p-4 bg-white rounded-lg border border-secondary/20">
-                <p className="text-sm text-muted-foreground font-semibold">ADHERENCE TIPS</p>
+              <div className="p-4 bg-white dark:bg-slate-900 rounded-lg border border-secondary/20">
+                <p className="text-sm text-muted-foreground dark:text-slate-400 font-semibold">ADHERENCE TIPS</p>
                 <p className="text-lg font-bold text-secondary mt-2">Improve medication compliance by setting reminders at consistent times</p>
-                <p className="text-xs text-muted-foreground mt-2">70%+ adherence rate significantly improves health outcomes</p>
+                <p className="text-xs text-muted-foreground dark:text-slate-400 mt-2">70%+ adherence rate significantly improves health outcomes</p>
               </div>
             </div>
           </CardContent>

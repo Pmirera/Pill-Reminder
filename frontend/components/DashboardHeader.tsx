@@ -1,11 +1,12 @@
 'use client';
 
 import { useRouter } from 'next/navigation';
-import Link from 'next/link';
 import { Button } from '@/components/ui/button';
-import { LogOut, Settings, Shield, Stethoscope, User, Activity } from 'lucide-react';
+import { LogOut, Settings, Shield, Stethoscope, User } from 'lucide-react';
 import { useState } from 'react';
 import NotificationBell from './NotificationBell';
+import { capitalizeName } from '@/lib/utils';
+import ThemeToggle from '@/components/ThemeToggle';
 
 interface DashboardHeaderProps {
   userName?: string;
@@ -29,75 +30,70 @@ export default function DashboardHeader({ userName = 'User', userRole = 'patient
   const getRoleInfo = () => {
     switch (userRole) {
       case 'admin':
-        return { icon: <Shield className="w-4 h-4" />, label: 'Administrator', color: 'bg-violet-100 text-violet-700' };
+        return { icon: <Shield className="w-4 h-4" />, label: 'Administrator', color: 'bg-slate-200 text-slate-700 dark:bg-slate-700 dark:text-slate-200' };
       case 'physician':
-        return { icon: <Stethoscope className="w-4 h-4" />, label: 'Physician', color: 'bg-emerald-100 text-emerald-700' };
+        return { icon: <Stethoscope className="w-4 h-4" />, label: 'Physician', color: 'bg-emerald-100 text-emerald-700 dark:bg-emerald-900/50 dark:text-emerald-300' };
       default:
-        return { icon: <User className="w-4 h-4" />, label: 'Patient', color: 'bg-blue-100 text-blue-700' };
+        return { icon: <User className="w-4 h-4" />, label: 'Patient', color: 'bg-blue-100 text-blue-700 dark:bg-blue-900/50 dark:text-blue-300' };
     }
   };
 
   const getRoleGradient = () => {
     switch (userRole) {
       case 'admin':
-        return 'from-violet-600 to-indigo-600';
+        return 'from-slate-700 to-slate-900';
       case 'physician':
         return 'from-emerald-600 to-teal-600';
       default:
-        return 'from-primary to-secondary';
+        return 'from-violet-500 to-indigo-600';
+    }
+  };
+
+  const getSubtitle = () => {
+    switch (userRole) {
+      case 'admin':
+        return 'System Administration';
+      case 'physician':
+        return 'Patient Management';
+      default:
+        return 'Your Health, Our Priority';
     }
   };
 
   const roleInfo = getRoleInfo();
 
   return (
-    <header className={`bg-gradient-to-r ${getRoleGradient()} text-white shadow-lg sticky top-0 z-40`}>
-      <div className="container mx-auto px-4 py-6">
-        <div className="flex items-center justify-between">
-          <Link href={`/${userRole === 'admin' ? 'admin' : userRole === 'physician' ? 'physician' : 'dashboard'}`} className="flex items-center gap-3 hover:opacity-90 transition-opacity">
-            <div className="w-12 h-12 bg-white/20 backdrop-blur-sm rounded-full flex items-center justify-center text-2xl">
-              💊
+    <header className={`bg-gradient-to-r ${getRoleGradient()} text-white shadow-lg`}>
+      <div className="container mx-auto px-6 py-4">
+        <div className="flex justify-between items-center">
+          {/* Left Side - Logo */}
+          <div className="flex items-center space-x-3">
+            <div className="w-10 h-10 bg-white/20 backdrop-blur rounded-xl flex items-center justify-center">
+              <span className="text-xl">💊</span>
             </div>
             <div>
-              <h1 className="text-3xl font-bold">MediCare</h1>
-              <p className="text-sm text-white/80">
-                {userRole === 'admin' ? 'System Administration' : userRole === 'physician' ? 'Patient Management' : 'Your Health, Our Priority'}
-              </p>
+              <span className="text-xl font-bold">MediCare</span>
+              <p className="text-xs text-white/70">{getSubtitle()}</p>
             </div>
-          </Link>
-          <div className="flex items-center gap-3">
-            {/* Role Badge */}
-            <div className={`flex items-center gap-2 px-3 py-1.5 rounded-full ${roleInfo.color} bg-opacity-90 backdrop-blur-sm`}>
-              {roleInfo.icon}
-              <span className="text-sm font-medium hidden sm:inline">{roleInfo.label}</span>
+          </div>
+
+          {/* Right Side - User Info */}
+          <div className="flex items-center space-x-4">
+            <div className="text-right hidden md:block">
+              <p className="text-sm font-medium">{capitalizeName(userName)}</p>
+              <p className="text-xs text-white/70">{roleInfo.label}</p>
             </div>
-            
-            <div className="hidden md:flex items-center gap-4 pl-4 border-l border-white/20">
-              <div className="text-right">
-                <p className="text-sm font-semibold">Welcome, {userName}</p>
-                <p className="text-xs text-white/80 flex items-center justify-end gap-1">
-                  <Activity className="w-3 h-3" />
-                  Online
-                </p>
-              </div>
-              <div className="w-10 h-10 bg-white/20 backdrop-blur-sm rounded-full flex items-center justify-center">
-                <span className="text-lg font-semibold">{userName?.[0]?.toUpperCase() || 'U'}</span>
-              </div>
+            <div className="w-10 h-10 bg-white/20 backdrop-blur rounded-full flex items-center justify-center">
+              <span className="text-lg font-semibold">{capitalizeName(userName)?.[0] || 'U'}</span>
             </div>
-            
             <NotificationBell />
-            <Link href="/settings">
-              <Button variant="ghost" size="icon" className="text-white hover:bg-white/20">
-                <Settings className="w-5 h-5" />
-              </Button>
-            </Link>
+            <ThemeToggle />
             <Button
               onClick={handleLogout}
               disabled={loading}
-              className="bg-white/20 hover:bg-white/30 text-white border border-white/40"
+              className="bg-white/20 hover:bg-white/30 backdrop-blur rounded-lg text-sm font-medium transition-colors"
             >
-              <LogOut className="w-4 h-4" />
-              <span className="hidden sm:inline ml-2">Logout</span>
+              Logout
             </Button>
           </div>
         </div>

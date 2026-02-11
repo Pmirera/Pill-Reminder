@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { getCurrentUser } from '@/lib/auth';
 import { recordSymptom } from '@/lib/db';
+import mongoose from 'mongoose';
 
 export async function POST(request: NextRequest) {
   try {
@@ -15,7 +16,10 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: 'Missing required fields' }, { status: 400 });
     }
 
-    const symptom = await recordSymptom(user.userId, medicationId, description, severity);
+    // Only include medication if medicationId is provided and valid
+    const medication = medicationId ? new mongoose.Types.ObjectId(medicationId) : undefined;
+    
+    const symptom = await recordSymptom(user.userId, medication, description, severity);
     return NextResponse.json(symptom, { status: 201 });
   } catch (error) {
     console.error('Error recording symptom:', error);
