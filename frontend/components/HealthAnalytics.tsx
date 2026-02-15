@@ -42,7 +42,7 @@ export default function HealthAnalytics({ refresh }: AnalyticsProps) {
 
   if (loading) {
     return (
-      <Card className="border-2 border-secondary/20">
+      <Card className="border-2 border-secondary/20 dark:bg-slate-900">
         <CardHeader>
           <CardTitle className="flex items-center gap-2 text-slate-800 dark:text-slate-100">
             <TrendingUp className="w-5 h-5 text-secondary" />
@@ -58,7 +58,7 @@ export default function HealthAnalytics({ refresh }: AnalyticsProps) {
 
   if (!data || data.length === 0) {
     return (
-      <Card className="border-2 border-secondary/20">
+      <Card className="border-2 border-secondary/20 dark:bg-slate-900">
         <CardHeader>
           <CardTitle className="flex items-center gap-2 text-slate-800 dark:text-slate-100">
             <TrendingUp className="w-5 h-5 text-secondary" />
@@ -67,7 +67,7 @@ export default function HealthAnalytics({ refresh }: AnalyticsProps) {
           <CardDescription className="text-slate-600 dark:text-slate-400">Track your vital signs over time</CardDescription>
         </CardHeader>
         <CardContent>
-          <div className="text-center py-8 text-muted-foreground">
+          <div className="text-center py-8 text-muted-foreground dark:text-slate-400">
             <p>No health data recorded yet. Start by adding your vital signs.</p>
           </div>
         </CardContent>
@@ -76,7 +76,7 @@ export default function HealthAnalytics({ refresh }: AnalyticsProps) {
   }
 
   return (
-    <Card className="border-2 border-secondary/20">
+    <Card className="border-2 border-secondary/20 dark:bg-slate-900">
       <CardHeader>
         <CardTitle className="flex items-center gap-2 text-slate-800 dark:text-slate-100">
           <TrendingUp className="w-5 h-5 text-secondary" />

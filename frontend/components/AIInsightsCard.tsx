@@ -55,19 +55,19 @@ export default function AIInsightsCard({
   };
 
   return (
-    <Card className="w-full">
+    <Card className="w-full dark:bg-slate-900">
       <CardHeader>
-        <CardTitle className="flex items-center gap-2">
+        <CardTitle className="flex items-center gap-2 dark:text-white">
           <Sparkles className="h-5 w-5 text-purple-500" />
           {title}
         </CardTitle>
-        <CardDescription>{description}</CardDescription>
+        <CardDescription className="dark:text-slate-400">{description}</CardDescription>
       </CardHeader>
       <CardContent>
         {!insights && !loading && (
           <Button 
             onClick={fetchInsights} 
-            className="w-full"
+            className="w-full dark:border-slate-600 dark:hover:bg-slate-800"
             variant="outline"
           >
             <Sparkles className="mr-2 h-4 w-4" />
@@ -78,14 +78,14 @@ export default function AIInsightsCard({
         {loading && (
           <div className="flex items-center justify-center py-8">
             <Loader2 className="h-8 w-8 animate-spin text-purple-500" />
-            <span className="ml-2 text-muted-foreground">Analyzing with AI...</span>
+            <span className="ml-2 text-muted-foreground dark:text-slate-400">Analyzing with AI...</span>
           </div>
         )}
 
         {error && (
           <div className="text-center py-4">
             <p className="text-red-500 mb-4">{error}</p>
-            <Button onClick={fetchInsights} variant="outline">
+            <Button onClick={fetchInsights} variant="outline" className="dark:border-slate-600 dark:hover:bg-slate-800">
               <RefreshCw className="mr-2 h-4 w-4" />
               Try Again
             </Button>
@@ -94,7 +94,7 @@ export default function AIInsightsCard({
 
         {insights && (
           <div className="space-y-4">
-            <div className="prose prose-sm dark:prose-invert max-w-none">
+            <div className="prose prose-sm dark:prose-invert max-w-none dark:text-slate-200">
               {insights.split('\n').map((line, index) => (
                 <p key={index}>{line}</p>
               ))}
@@ -103,6 +103,7 @@ export default function AIInsightsCard({
               onClick={fetchInsights} 
               variant="outline" 
               size="sm"
+              className="dark:border-slate-600 dark:hover:bg-slate-800"
             >
               <RefreshCw className="mr-2 h-4 w-4" />
               Regenerate

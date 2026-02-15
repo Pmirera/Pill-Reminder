@@ -77,17 +77,17 @@ export default function AIChat({ userId, context }: AIChatProps) {
   };
 
   return (
-    <Card className="w-full h-[500px] flex flex-col">
+    <Card className="w-full h-[500px] flex flex-col dark:bg-slate-900">
       <CardHeader>
-        <CardTitle className="flex items-center gap-2">
+        <CardTitle className="flex items-center gap-2 dark:text-white">
           <Bot className="h-5 w-5 text-purple-500" />
           AI Health Assistant
         </CardTitle>
       </CardHeader>
       <CardContent className="flex-1 flex flex-col">
-        <div className="flex-1 overflow-y-auto space-y-4 mb-4 p-4 bg-muted/20 rounded-lg">
+        <div className="flex-1 overflow-y-auto space-y-4 mb-4 p-4 bg-muted/20 dark:bg-slate-800 rounded-lg">
           {messages.length === 0 && (
-            <div className="text-center text-muted-foreground py-8">
+            <div className="text-center text-muted-foreground dark:text-slate-400 py-8">
               <Bot className="h-12 w-12 mx-auto mb-2 opacity-50" />
               <p>Ask me anything about your medications, health, or wellness!</p>
             </div>
@@ -101,8 +101,8 @@ export default function AIChat({ userId, context }: AIChatProps) {
               <div
                 className={`max-w-[80%] rounded-lg p-3 ${
                   message.role === 'user'
-                    ? 'bg-primary text-primary-foreground'
-                    : 'bg-muted'
+                    ? 'bg-primary text-white dark:bg-primary/90'
+                    : 'bg-muted dark:bg-slate-700 dark:text-slate-200'
                 }`}
               >
                 {message.content}
@@ -112,9 +112,9 @@ export default function AIChat({ userId, context }: AIChatProps) {
           
           {loading && (
             <div className="flex justify-start">
-              <div className="bg-muted rounded-lg p-3 flex items-center gap-2">
+              <div className="bg-muted dark:bg-slate-700 rounded-lg p-3 flex items-center gap-2">
                 <Loader2 className="h-4 w-4 animate-spin" />
-                <span className="text-muted-foreground">Thinking...</span>
+                <span className="text-muted-foreground dark:text-slate-400">Thinking...</span>
               </div>
             </div>
           )}
@@ -129,8 +129,9 @@ export default function AIChat({ userId, context }: AIChatProps) {
             onKeyPress={handleKeyPress}
             placeholder="Ask a health question..."
             disabled={loading}
+            className="dark:bg-slate-800 dark:border-slate-600 dark:text-white"
           />
-          <Button onClick={handleSend} disabled={loading || !input.trim()}>
+          <Button onClick={handleSend} disabled={loading || !input.trim()} className="dark:bg-slate-700 dark:hover:bg-slate-600">
             <Send className="h-4 w-4" />
           </Button>
         </div>

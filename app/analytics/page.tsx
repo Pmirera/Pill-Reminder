@@ -52,19 +52,19 @@ export default function AnalyticsPage() {
 
   if (loading) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-background">
+      <div className="min-h-screen flex items-center justify-center bg-background dark:bg-slate-950">
         <div className="text-center">
           <div className="w-16 h-16 mx-auto mb-4 bg-gradient-to-br from-primary to-secondary rounded-full flex items-center justify-center">
             <span className="text-3xl animate-bounce">📊</span>
           </div>
-          <p className="text-lg font-semibold text-foreground">Loading analytics...</p>
+          <p className="text-lg font-semibold text-foreground dark:text-white">Loading analytics...</p>
         </div>
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-screen bg-background dark:bg-slate-950">
       <DashboardHeader userName={user?.name} />
 
       <main className="container mx-auto px-4 py-8">
@@ -72,14 +72,14 @@ export default function AnalyticsPage() {
         <div className="flex items-center justify-between mb-8">
           <div className="flex items-center gap-4">
             <Link href="/dashboard">
-              <Button variant="outline" size="sm" className="border-2 border-primary/20 bg-transparent">
+              <Button variant="outline" size="sm" className="border-2 border-primary/20 bg-transparent dark:border-slate-600 dark:hover:bg-slate-800 dark:text-slate-200">
                 <ArrowLeft className="w-4 h-4 mr-2" />
                 Back to Dashboard
               </Button>
             </Link>
-            <h1 className="text-4xl font-bold text-foreground">Health Analytics</h1>
+            <h1 className="text-4xl font-bold text-slate-800 dark:text-white">Health Analytics</h1>
           </div>
-          <Button onClick={() => setRefreshKey((prev) => prev + 1)} variant="outline" className="border-2 border-primary/20">
+          <Button onClick={() => setRefreshKey((prev) => prev + 1)} variant="outline" className="border-2 border-primary/20 dark:border-slate-600 dark:hover:bg-slate-800 dark:text-slate-200">
             <RefreshCw className="w-4 h-4 mr-2" />
             Refresh
           </Button>
@@ -89,7 +89,7 @@ export default function AnalyticsPage() {
         <div className="mb-8">
           <div className="flex items-center gap-2 mb-4">
             <Sparkles className="h-6 w-6 text-purple-500" />
-            <h2 className="text-2xl font-bold">AI-Powered Insights</h2>
+            <h2 className="text-2xl font-bold text-slate-800 dark:text-white">AI-Powered Insights</h2>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
             <AIInsightsCard
@@ -128,8 +128,8 @@ export default function AnalyticsPage() {
         {sideEffectsData.length > 0 && (
           <Card className="border-2 border-destructive/20 mb-6 bg-white dark:bg-slate-900">
             <CardHeader>
-              <CardTitle className="text-slate-800 dark:text-slate-100">Side Effects Monitoring</CardTitle>
-              <CardDescription className="text-slate-600 dark:text-slate-400">Severity and frequency of reported side effects</CardDescription>
+              <CardTitle className="text-slate-800 dark:text-white">Side Effects Monitoring</CardTitle>
+              <CardDescription className="text-slate-600 dark:text-slate-300">Severity and frequency of reported side effects</CardDescription>
             </CardHeader>
             <CardContent className="pt-6 dark:bg-slate-900">
               <ResponsiveContainer width="100%" height={300}>
@@ -156,20 +156,20 @@ export default function AnalyticsPage() {
         {/* Insights Summary */}
         <Card className="border-2 border-primary/20 bg-gradient-to-r from-primary/5 to-secondary/5 dark:from-slate-900 dark:to-slate-800">
           <CardHeader>
-            <CardTitle className="text-slate-800 dark:text-slate-100">Analytics Summary</CardTitle>
-            <CardDescription className="text-slate-600 dark:text-slate-400">Key metrics and recommendations</CardDescription>
+            <CardTitle className="text-slate-800 dark:text-white">Analytics Summary</CardTitle>
+            <CardDescription className="text-slate-600 dark:text-slate-300">Key metrics and recommendations</CardDescription>
           </CardHeader>
           <CardContent>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               <div className="p-4 bg-white dark:bg-slate-900 rounded-lg border border-primary/20">
-                <p className="text-sm text-muted-foreground dark:text-slate-400 font-semibold">TREND ANALYSIS</p>
+                <p className="text-sm text-slate-600 dark:text-slate-300 font-semibold">TREND ANALYSIS</p>
                 <p className="text-lg font-bold text-primary mt-2">Monitor your health patterns to identify correlations with medications</p>
-                <p className="text-xs text-muted-foreground dark:text-slate-400 mt-2">Consistent tracking helps our AI make better predictions</p>
+                <p className="text-xs text-slate-500 dark:text-slate-400 mt-2">Consistent tracking helps our AI make better predictions</p>
               </div>
               <div className="p-4 bg-white dark:bg-slate-900 rounded-lg border border-secondary/20">
-                <p className="text-sm text-muted-foreground dark:text-slate-400 font-semibold">ADHERENCE TIPS</p>
+                <p className="text-sm text-slate-600 dark:text-slate-300 font-semibold">ADHERENCE TIPS</p>
                 <p className="text-lg font-bold text-secondary mt-2">Improve medication compliance by setting reminders at consistent times</p>
-                <p className="text-xs text-muted-foreground dark:text-slate-400 mt-2">70%+ adherence rate significantly improves health outcomes</p>
+                <p className="text-xs text-slate-500 dark:text-slate-400 mt-2">70%+ adherence rate significantly improves health outcomes</p>
               </div>
             </div>
           </CardContent>

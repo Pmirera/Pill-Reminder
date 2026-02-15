@@ -44,7 +44,7 @@ export default function AdherenceChart({ refresh }: AdherenceChartProps) {
 
   if (loading) {
     return (
-      <Card className="border-2 border-primary/20">
+      <Card className="border-2 border-primary/20 dark:bg-slate-900">
         <CardHeader>
           <CardTitle className="flex items-center gap-2 text-slate-800 dark:text-slate-100">
             <CheckCircle2 className="w-5 h-5 text-primary" />
@@ -59,7 +59,7 @@ export default function AdherenceChart({ refresh }: AdherenceChartProps) {
   }
 
   return (
-    <Card className="border-2 border-primary/20">
+    <Card className="border-2 border-primary/20 dark:bg-slate-900">
       <CardHeader>
         <CardTitle className="flex items-center gap-2 text-slate-800 dark:text-slate-100">
           <CheckCircle2 className="w-5 h-5 text-primary" />
@@ -83,7 +83,7 @@ export default function AdherenceChart({ refresh }: AdherenceChartProps) {
             </ResponsiveContainer>
 
             <div className="mt-6 grid grid-cols-3 gap-4">
-              <div className="p-3 bg-primary/10 rounded-lg text-center">
+              <div className="p-3 bg-primary/10 dark:bg-primary/20 rounded-lg text-center">
                 <p className="text-xs text-muted-foreground font-semibold">ADHERENCE RATE</p>
                 <p className="text-2xl font-bold text-primary mt-1">{stats?.adherence_rate || 0}%</p>
               </div>
@@ -98,7 +98,7 @@ export default function AdherenceChart({ refresh }: AdherenceChartProps) {
             </div>
           </div>
         ) : (
-          <div className="text-center py-8 text-muted-foreground">
+          <div className="text-center py-8 text-muted-foreground dark:text-slate-400">
             <p>No compliance data recorded yet. Start logging your medications.</p>
           </div>
         )}
