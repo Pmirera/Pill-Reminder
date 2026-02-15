@@ -42,7 +42,7 @@ export default function InsightsCard({ refresh }: InsightsCardProps) {
         <CardHeader>
           <div className="flex items-center gap-2">
             <Brain className="w-5 h-5 text-primary" />
-            <CardTitle className="text-slate-800 dark:text-slate-100">AI Health Insights</CardTitle>
+            <CardTitle>AI Health Insights</CardTitle>
           </div>
         </CardHeader>
         <CardContent>
@@ -61,11 +61,11 @@ export default function InsightsCard({ refresh }: InsightsCardProps) {
         <CardHeader>
           <div className="flex items-center gap-2">
             <Brain className="w-5 h-5 text-primary" />
-            <CardTitle className="text-slate-800 dark:text-slate-100">AI Health Insights</CardTitle>
+            <CardTitle>AI Health Insights</CardTitle>
           </div>
         </CardHeader>
         <CardContent>
-          <p className="text-muted-foreground dark:text-slate-400">No insights available yet. Start tracking your medications and health metrics.</p>
+          <p className="text-muted-foreground">No insights available yet. Start tracking your medications and health metrics.</p>
         </CardContent>
       </Card>
     );
@@ -78,8 +78,8 @@ export default function InsightsCard({ refresh }: InsightsCardProps) {
           <div className="flex items-center gap-2">
             <Brain className="w-5 h-5 text-primary" />
             <div>
-              <CardTitle className="text-slate-800 dark:text-slate-100">AI Health Insights</CardTitle>
-              <CardDescription className="text-slate-600 dark:text-slate-400">Powered by ML Analysis</CardDescription>
+              <CardTitle>AI Health Insights</CardTitle>
+              <CardDescription>Powered by ML Analysis</CardDescription>
             </div>
           </div>
         </div>
@@ -89,7 +89,7 @@ export default function InsightsCard({ refresh }: InsightsCardProps) {
         <div className="p-4 bg-white dark:bg-slate-900 rounded-lg border-l-4 border-primary">
           <div className="flex justify-between items-start">
             <div>
-              <p className="text-sm font-semibold text-muted-foreground dark:text-slate-300">Medication Adherence</p>
+              <p className="text-sm font-semibold text-muted-foreground">Medication Adherence</p>
               <p className="text-3xl font-bold text-primary mt-1">{data.adherenceScore}%</p>
             </div>
             <TrendingUp className="w-5 h-5 text-primary" />
@@ -130,14 +130,14 @@ export default function InsightsCard({ refresh }: InsightsCardProps) {
         {/* Side Effects */}
         {data.sideEffects && data.sideEffects.length > 0 && (
           <div className="pt-2">
-            <p className="font-semibold text-sm mb-2 text-foreground dark:text-slate-200">Side Effects Monitoring</p>
+            <p className="font-semibold text-sm mb-2 text-foreground">Side Effects Monitoring</p>
             <div className="space-y-2">
               {data.sideEffects.map((effect: any, index: number) => (
                 <div key={index} className="p-2 bg-white dark:bg-slate-900 rounded border border-muted dark:border-slate-700">
                   <div className="flex justify-between items-start">
                     <div>
-                      <p className="font-semibold text-sm dark:text-slate-200">{effect.medicationName}</p>
-                      <p className="text-xs text-muted-foreground dark:text-slate-400">{effect.symptoms}</p>
+                      <p className="font-semibold text-sm">{effect.medicationName}</p>
+                      <p className="text-xs text-muted-foreground">{effect.symptoms}</p>
                     </div>
                     <span
                       className={`text-xs px-2 py-1 rounded-full font-semibold ${

@@ -61,22 +61,22 @@ export default function SymptomsTracker({ medicationId, medicationName, onSympto
 
   const getSeverityColor = () => {
     const s = parseInt(severity);
-    if (s <= 3) return 'text-green-500 dark:text-green-400';
-    if (s <= 6) return 'text-yellow-500 dark:text-yellow-400';
-    return 'text-red-500 dark:text-red-400';
+    if (s <= 3) return 'text-green-500';
+    if (s <= 6) return 'text-yellow-500';
+    return 'text-red-500';
   };
 
   return (
     <Card className="bg-white dark:bg-slate-900 shadow-xl border-0 dark:border-slate-800 overflow-hidden">
       <div className="h-2 bg-gradient-to-r from-amber-500 via-orange-500 to-red-500"></div>
       <CardHeader className="pb-4">
-        <CardTitle className="text-lg flex items-center gap-2 text-slate-800 dark:text-slate-100">
-          <div className="w-8 h-8 bg-amber-100 dark:bg-amber-900/40 rounded-lg flex items-center justify-center">
-            <AlertTriangle className="w-4 h-4 text-amber-600 dark:text-amber-400" />
+        <CardTitle className="text-lg flex items-center gap-2">
+          <div className="w-8 h-8 bg-amber-100 rounded-lg flex items-center justify-center">
+            <AlertTriangle className="w-4 h-4 text-amber-600" />
           </div>
           Report Side Effects
         </CardTitle>
-        <CardDescription className="text-slate-600 dark:text-slate-400">
+        <CardDescription>
           {medicationName ? `For ${medicationName}` : 'Report any side effects or symptoms'}
         </CardDescription>
       </CardHeader>
@@ -84,7 +84,7 @@ export default function SymptomsTracker({ medicationId, medicationName, onSympto
       <CardContent className="pt-2">
         <form onSubmit={handleSubmit} className="space-y-5">
           <div className="space-y-2">
-            <label className="text-sm font-semibold text-gray-700 dark:text-slate-200 flex items-center gap-2">
+            <label className="text-sm font-semibold text-gray-700 flex items-center gap-2">
               <AlertCircle className="w-4 h-4 text-amber-500" />
               Symptom Description
             </label>
@@ -101,7 +101,7 @@ export default function SymptomsTracker({ medicationId, medicationName, onSympto
           </div>
 
           <div className="space-y-3">
-            <label className="text-sm font-semibold text-gray-700 dark:text-slate-200 flex items-center gap-2">
+            <label className="text-sm font-semibold text-gray-700 flex items-center gap-2">
               <AlertTriangle className="w-4 h-4 text-amber-500" />
               Severity (1-10)
             </label>
@@ -118,7 +118,7 @@ export default function SymptomsTracker({ medicationId, medicationName, onSympto
                 {severity}
               </span>
             </div>
-            <div className="flex justify-between text-xs text-gray-400 dark:text-slate-400 px-1">
+            <div className="flex justify-between text-xs text-gray-400 px-1">
               <span>Mild</span>
               <span>Moderate</span>
               <span>Severe</span>
@@ -126,14 +126,14 @@ export default function SymptomsTracker({ medicationId, medicationName, onSympto
           </div>
 
           {error && (
-            <div className="p-4 bg-red-50 dark:bg-red-950/30 border border-red-200 dark:border-red-800 text-red-600 dark:text-red-400 rounded-xl flex items-center gap-3 animate-pulse">
+            <div className="p-4 bg-red-50 border border-red-200 text-red-600 rounded-xl flex items-center gap-3 animate-pulse">
               <AlertTriangle className="w-5 h-5" />
               <span className="font-medium">{error}</span>
             </div>
           )}
 
           {success && (
-            <div className="p-4 bg-gradient-to-r from-green-50 to-emerald-50 dark:from-green-950/30 dark:to-emerald-950/30 border border-green-200 dark:border-green-800 text-green-700 dark:text-green-400 rounded-xl flex items-center gap-3 animate-fade-in">
+            <div className="p-4 bg-gradient-to-r from-green-50 to-emerald-50 border border-green-200 text-green-700 rounded-xl flex items-center gap-3 animate-fade-in">
               <div className="w-8 h-8 bg-green-100 rounded-full flex items-center justify-center">
                 <CheckCircle2 className="w-5 h-5 text-green-600" />
               </div>

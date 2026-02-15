@@ -94,19 +94,19 @@ export default function HealthMetricsForm({ onMetricAdded }: HealthMetricsFormPr
     <Card className="bg-white dark:bg-slate-900 shadow-xl border-0 dark:border-slate-800 overflow-hidden">
       <div className="h-2 bg-gradient-to-r from-green-500 via-emerald-500 to-teal-500"></div>
       <CardHeader className="pb-4">
-        <CardTitle className="text-lg flex items-center gap-2 text-slate-800 dark:text-slate-100">
-          <div className="w-8 h-8 bg-green-100 dark:bg-green-900/40 rounded-lg flex items-center justify-center">
-            <Activity className="w-4 h-4 text-green-600 dark:text-green-400" />
+        <CardTitle className="text-lg flex items-center gap-2">
+          <div className="w-8 h-8 bg-green-100 rounded-lg flex items-center justify-center">
+            <Activity className="w-4 h-4 text-green-600" />
           </div>
           Record Health Metrics
         </CardTitle>
-        <CardDescription className="text-slate-600 dark:text-slate-400">Track your vital signs and monitor your health</CardDescription>
+        <CardDescription>Track your vital signs and monitor your health</CardDescription>
       </CardHeader>
       <CardContent className="pt-2">
         <form onSubmit={handleSubmit} className="space-y-5">
           {/* Blood Pressure */}
           <div className="space-y-2">
-            <label className="text-sm font-semibold text-gray-700 dark:text-slate-200 flex items-center gap-2">
+            <label className="text-sm font-semibold text-gray-700 flex items-center gap-2">
               <Heart className="w-4 h-4 text-red-500" />
               Blood Pressure (mmHg)
             </label>
@@ -121,7 +121,7 @@ export default function HealthMetricsForm({ onMetricAdded }: HealthMetricsFormPr
                 />
                 <Heart className="w-4 h-4 text-gray-400 absolute left-3 top-1/2 -translate-y-1/2" />
               </div>
-              <span className="text-gray-400 font-medium dark:text-slate-400">/</span>
+              <span className="text-gray-400 font-medium">/</span>
               <div className="relative flex-1">
                 <Input 
                   type="number" 
@@ -137,7 +137,7 @@ export default function HealthMetricsForm({ onMetricAdded }: HealthMetricsFormPr
 
           {/* Heart Rate */}
           <div className="space-y-2">
-            <label className="text-sm font-semibold text-gray-700 dark:text-slate-200 flex items-center gap-2">
+            <label className="text-sm font-semibold text-gray-700 flex items-center gap-2">
               <Activity className="w-4 h-4 text-pink-500" />
               Heart Rate (bpm)
             </label>
@@ -155,7 +155,7 @@ export default function HealthMetricsForm({ onMetricAdded }: HealthMetricsFormPr
 
           {/* Temperature */}
           <div className="space-y-2">
-            <label className="text-sm font-semibold text-gray-700 dark:text-slate-200 flex items-center gap-2">
+            <label className="text-sm font-semibold text-gray-700 flex items-center gap-2">
               <Thermometer className="w-4 h-4 text-orange-500" />
               Temperature (°C)
             </label>
@@ -173,16 +173,16 @@ export default function HealthMetricsForm({ onMetricAdded }: HealthMetricsFormPr
           </div>
 
           {error && (
-            <div className="p-4 bg-red-50 dark:bg-red-950/30 border border-red-200 dark:border-red-800 text-red-600 dark:text-red-400 rounded-xl flex items-center gap-3 animate-pulse">
+            <div className="p-4 bg-red-50 border border-red-200 text-red-600 rounded-xl flex items-center gap-3 animate-pulse">
               <AlertTriangle className="w-5 h-5" />
               <span className="font-medium">{error}</span>
             </div>
           )}
 
           {success && (
-            <div className="p-4 bg-gradient-to-r from-green-50 to-emerald-50 dark:from-green-950/30 dark:to-emerald-950/30 border border-green-200 dark:border-green-800 text-green-700 dark:text-green-400 rounded-xl flex items-center gap-3 animate-fade-in">
-              <div className="w-8 h-8 bg-green-100 dark:bg-green-900/50 rounded-full flex items-center justify-center">
-                <CheckCircle2 className="w-5 h-5 text-green-600 dark:text-green-400" />
+            <div className="p-4 bg-gradient-to-r from-green-50 to-emerald-50 border border-green-200 text-green-700 rounded-xl flex items-center gap-3 animate-fade-in">
+              <div className="w-8 h-8 bg-green-100 rounded-full flex items-center justify-center">
+                <CheckCircle2 className="w-5 h-5 text-green-600" />
               </div>
               <span className="font-medium">{success}</span>
             </div>

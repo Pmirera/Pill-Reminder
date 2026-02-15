@@ -17,7 +17,7 @@ import { Button } from '@/components/ui/button';
 import { 
   Activity, Pill, Brain, BarChart3, FileText, 
   Heart, Thermometer, Droplets, Moon, ChevronRight,
-  CheckCircle2, AlertCircle, Clock, AlertTriangle
+  CheckCircle2, AlertCircle, Clock, AlertTriangle, Sparkles
 } from 'lucide-react';
 import { capitalizeName } from '@/lib/utils';
 
@@ -166,6 +166,7 @@ export default function DashboardPage() {
             { href: '#health', label: 'Health Tracking', icon: <Heart className="w-4 h-4" /> },
             { href: '#reminders', label: 'Reminders', icon: <Clock className="w-4 h-4" /> },
             { href: '#symptoms', label: 'Symptoms', icon: <AlertCircle className="w-4 h-4" /> },
+            { href: '/test-ml', label: 'ML Insights', icon: <Brain className="w-4 h-4" /> },
           ].map((item) => (
             <a
               key={item.href}
@@ -220,6 +221,36 @@ export default function DashboardPage() {
                 </div>
               </div>
             ))}
+          </div>
+
+          {/* AI/ML Recommendations Card */}
+          <div className="mb-8">
+            <Link href="/test-ml">
+              <Card className="border-0 shadow-lg hover:shadow-xl transition-all bg-gradient-to-r from-purple-500 to-pink-500 text-white cursor-pointer overflow-hidden relative group">
+                <div className="absolute top-0 right-0 w-64 h-64 bg-white/10 rounded-full -translate-y-1/2 translate-x-1/2 group-hover:scale-150 transition-transform"></div>
+                <div className="absolute bottom-0 left-0 w-32 h-32 bg-white/10 rounded-full translate-y-1/2 -translate-x-1/2 group-hover:scale-150 transition-transform"></div>
+                <CardContent className="pt-6 pb-6 relative z-10">
+                  <div className="flex items-center justify-between">
+                    <div>
+                      <div className="flex items-center gap-2 mb-2">
+                        <Brain className="w-6 h-6" />
+                        <h3 className="text-xl font-bold">AI-Powered Insights</h3>
+                      </div>
+                      <p className="text-white/90 mb-4">Get personalized medication timing, lifestyle recommendations, and risk assessments powered by ML.</p>
+                      <div className="flex items-center gap-2 text-sm font-medium">
+                        <span>Explore ML Features</span>
+                        <ChevronRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                      </div>
+                    </div>
+                    <div className="hidden md:block">
+                      <div className="w-16 h-16 rounded-full bg-white/20 flex items-center justify-center">
+                        <Sparkles className="w-8 h-8" />
+                      </div>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+            </Link>
           </div>
 
           {/* Insights + Compact Prescriptions snapshot */}

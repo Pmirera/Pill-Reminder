@@ -11,13 +11,13 @@ import { Label } from '@/frontend/components/ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/frontend/components/ui/select';
 import { cn, capitalizeName } from '@/lib/utils';
 import GreetingHelper from '@/frontend/components/GreetingHelper';
+import ThemeToggle from '@/components/ThemeToggle';
 import { 
   Users, Search, Shield, UserCog, TrendingUp, Settings, Database, Server,
   BarChart3, PieChart, Activity, FileText, Download, Calendar, AlertTriangle,
   RefreshCw, Lock, Unlock, Trash2, Edit, Eye, MoreHorizontal, UserPlus, UserCheck,
   Stethoscope, CheckCircle2, User, Mail
 } from 'lucide-react';
-import ThemeToggle from '@/frontend/components/ThemeToggle';
 
 interface User {
   userId: string;
@@ -69,7 +69,7 @@ interface AnalyticsData {
 function DashboardHeader({ user }: { user: User | null }) {
   const userDisplayName = user?.email?.split('@')[0] || 'Admin';
   return (
-    <header className="bg-gradient-to-r from-slate-800 to-slate-900 text-white shadow-lg">
+    <header className="bg-gradient-to-r from-slate-700 to-slate-900 text-white shadow-lg dark:from-slate-800 dark:to-slate-950">
       <div className="container mx-auto px-6 py-4">
         <div className="flex justify-between items-center">
           <div className="flex items-center space-x-3">
@@ -82,7 +82,6 @@ function DashboardHeader({ user }: { user: User | null }) {
             </div>
           </div>
           <div className="flex items-center space-x-4">
-            <ThemeToggle />
             <div className="text-right hidden md:block">
               <p className="text-sm font-medium">{capitalizeName(userDisplayName)}</p>
               <p className="text-xs text-white/70">Administrator</p>
@@ -90,6 +89,7 @@ function DashboardHeader({ user }: { user: User | null }) {
             <div className="w-10 h-10 bg-white/20 backdrop-blur rounded-full flex items-center justify-center">
               <span className="text-lg font-semibold">{capitalizeName(userDisplayName)?.[0]?.toUpperCase()}</span>
             </div>
+            <ThemeToggle />
             <a href="/api/auth/logout" className="px-4 py-2 bg-white/20 hover:bg-white/30 backdrop-blur rounded-lg text-sm font-medium transition-colors">
               Logout
             </a>
@@ -410,12 +410,12 @@ export default function AdminDashboard() {
 
   if (loading) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-slate-100 via-white to-slate-100 dark:from-slate-950 dark:via-slate-900 dark:to-slate-950">
+      <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-slate-100 via-white to-slate-100">
         <div className="text-center">
           <div className="w-20 h-20 mx-auto mb-4 bg-gradient-to-br from-slate-600 to-slate-800 rounded-full flex items-center justify-center animate-pulse">
             <Shield className="w-10 h-10 text-white" />
           </div>
-          <p className="text-lg font-semibold text-slate-700 dark:text-slate-200">Loading Admin Dashboard...</p>
+          <p className="text-lg font-semibold text-slate-700">Loading Admin Dashboard...</p>
         </div>
       </div>
     );
@@ -465,61 +465,61 @@ export default function AdminDashboard() {
             
             {/* Stats Cards */}
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-              <Card className="bg-gradient-to-br from-blue-500 to-blue-600 text-white border-0 shadow-lg hover:shadow-xl transition-shadow">
+              <Card className="bg-gradient-to-br from-blue-500 to-blue-600 text-white border-0 shadow-lg hover:shadow-xl transition-shadow dark:from-blue-600 dark:to-blue-700">
                 <CardContent className="pt-6">
                   <div className="flex items-center justify-between">
                     <div>
-                      <p className="text-blue-100 text-sm font-medium">Total Patients</p>
+                      <p className="text-blue-100 dark:text-blue-200 text-sm font-medium">Total Patients</p>
                       <p className="text-4xl font-bold mt-1">{stats.totalPatients}</p>
                     </div>
                     <div className="w-14 h-14 bg-white/20 backdrop-blur rounded-xl flex items-center justify-center">
                       <Users className="w-7 h-7" />
                     </div>
                   </div>
-                  <div className="mt-4 flex items-center text-sm text-blue-100">
+                  <div className="mt-4 flex items-center text-sm text-blue-100 dark:text-blue-200">
                     <TrendingUp className="w-4 h-4 mr-1" />
                     Platform users
                   </div>
                 </CardContent>
               </Card>
 
-              <Card className="bg-gradient-to-br from-emerald-500 to-emerald-600 text-white border-0 shadow-lg hover:shadow-xl transition-shadow">
+              <Card className="bg-gradient-to-br from-emerald-500 to-emerald-600 text-white border-0 shadow-lg hover:shadow-xl transition-shadow dark:from-emerald-600 dark:to-emerald-700">
                 <CardContent className="pt-6">
                   <div className="flex items-center justify-between">
                     <div>
-                      <p className="text-emerald-100 text-sm font-medium">Physicians</p>
+                      <p className="text-emerald-100 dark:text-emerald-200 text-sm font-medium">Physicians</p>
                       <p className="text-4xl font-bold mt-1">{stats.totalPhysicians}</p>
                     </div>
                     <div className="w-14 h-14 bg-white/20 backdrop-blur rounded-xl flex items-center justify-center">
                       <Activity className="w-7 h-7" />
                     </div>
                   </div>
-                  <div className="mt-4 flex items-center text-sm text-emerald-100">
+                  <div className="mt-4 flex items-center text-sm text-emerald-100 dark:text-emerald-200">
                     <TrendingUp className="w-4 h-4 mr-1" />
                     +12% this month
                   </div>
                 </CardContent>
               </Card>
 
-              <Card className="bg-gradient-to-br from-amber-500 to-amber-600 text-white border-0 shadow-lg hover:shadow-xl transition-shadow">
+              <Card className="bg-gradient-to-br from-amber-500 to-amber-600 text-white border-0 shadow-lg hover:shadow-xl transition-shadow dark:from-amber-600 dark:to-amber-700">
                 <CardContent className="pt-6">
                   <div className="flex items-center justify-between">
                     <div>
-                      <p className="text-amber-100 text-sm font-medium">Active Prescriptions</p>
+                      <p className="text-amber-100 dark:text-amber-200 text-sm font-medium">Active Prescriptions</p>
                       <p className="text-4xl font-bold mt-1">{stats.activePrescriptions}</p>
                     </div>
                     <div className="w-14 h-14 bg-white/20 backdrop-blur rounded-xl flex items-center justify-center">
                       <Database className="w-7 h-7" />
                     </div>
                   </div>
-                  <div className="mt-4 flex items-center text-sm text-amber-100">
+                  <div className="mt-4 flex items-center text-sm text-amber-100 dark:text-amber-200">
                     <TrendingUp className="w-4 h-4 mr-1" />
                     {stats.adherenceRate}% adherence
                   </div>
                 </CardContent>
               </Card>
 
-              <Card className="bg-gradient-to-br from-violet-500 to-purple-600 text-white border-0 shadow-lg hover:shadow-xl transition-shadow">
+              <Card className="bg-gradient-to-br from-violet-500 to-purple-600 text-white border-0 shadow-lg hover:shadow-xl transition-shadow dark:from-violet-600 dark:to-purple-700">
                 <CardContent className="pt-6">
                   <div className="flex items-center justify-between">
                     <div>
@@ -530,7 +530,7 @@ export default function AdminDashboard() {
                       <BarChart3 className="w-7 h-7" />
                     </div>
                   </div>
-                  <div className="mt-4 flex items-center text-sm text-violet-100">
+                  <div className="mt-4 flex items-center text-sm text-violet-100 dark:text-violet-200">
                     <Calendar className="w-4 h-4 mr-1" />
                     All time
                   </div>
@@ -540,36 +540,36 @@ export default function AdminDashboard() {
 
             {/* Quick Stats Row */}
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-              <Card className="bg-white dark:bg-slate-900 shadow-lg border-0">
+              <Card className="bg-white shadow-lg border-0 dark:bg-slate-800">
                 <CardContent className="pt-6">
                   <div className="flex items-center justify-between mb-4">
-                    <span className="text-slate-600 dark:text-slate-300 font-medium">Medications Tracked</span>
-                    <Database className="w-5 h-5 text-slate-400" />
+                    <span className="text-slate-600 font-medium dark:text-slate-300">Medications Tracked</span>
+                    <Database className="w-5 h-5 text-slate-400 dark:text-slate-500" />
                   </div>
                   <p className="text-3xl font-bold text-slate-800 dark:text-slate-100">{stats.totalMedications}</p>
-                  <p className="text-sm text-slate-500 dark:text-slate-400 mt-1">Unique medications in system</p>
+                  <p className="text-sm text-slate-500 mt-1 dark:text-slate-400">Unique medications in system</p>
                 </CardContent>
               </Card>
 
-              <Card className="bg-white dark:bg-slate-900 shadow-lg border-0">
+              <Card className="bg-white shadow-lg border-0 dark:bg-slate-800">
                 <CardContent className="pt-6">
                   <div className="flex items-center justify-between mb-4">
-                    <span className="text-slate-600 dark:text-slate-300 font-medium">Reminders Sent</span>
-                    <Activity className="w-5 h-5 text-slate-400" />
+                    <span className="text-slate-600 font-medium dark:text-slate-300">Reminders Sent</span>
+                    <Activity className="w-5 h-5 text-slate-400 dark:text-slate-500" />
                   </div>
                   <p className="text-3xl font-bold text-slate-800 dark:text-slate-100">{stats.totalReminders}</p>
-                  <p className="text-sm text-slate-500 dark:text-slate-400 mt-1">This month</p>
+                  <p className="text-sm text-slate-500 mt-1 dark:text-slate-400">This month</p>
                 </CardContent>
               </Card>
 
-              <Card className="bg-white dark:bg-slate-900 shadow-lg border-0">
+              <Card className="bg-white shadow-lg border-0 dark:bg-slate-800">
                 <CardContent className="pt-6">
                   <div className="flex items-center justify-between mb-4">
-                    <span className="text-slate-600 dark:text-slate-300 font-medium">System Health</span>
+                    <span className="text-slate-600 font-medium dark:text-slate-300">System Health</span>
                     <TrendingUp className="w-5 h-5 text-green-500" />
                   </div>
                   <p className="text-3xl font-bold text-green-600 dark:text-green-400">99.9%</p>
-                  <p className="text-sm text-slate-500 dark:text-slate-400 mt-1">Uptime this month</p>
+                  <p className="text-sm text-slate-500 mt-1 dark:text-slate-400">Uptime this month</p>
                 </CardContent>
               </Card>
             </div>
@@ -578,32 +578,32 @@ export default function AdminDashboard() {
           {/* Analytics Tab */}
           <TabsContent value="analytics" className="space-y-6">
             <div className="mb-8">
-              <h1 className="text-3xl font-bold text-slate-800 dark:text-slate-50 mb-2">Platform Analytics</h1>
-              <p className="text-slate-600 dark:text-slate-300">Detailed insights and usage patterns</p>
+              <h1 className="text-3xl font-bold text-slate-800 mb-2">Platform Analytics</h1>
+              <p className="text-slate-600">Detailed insights and usage patterns</p>
             </div>
 
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
               {/* Registrations Chart */}
-              <Card className="bg-white dark:bg-slate-900 shadow-lg border-0">
+              <Card className="bg-white shadow-lg border-0 dark:bg-slate-800">
                 <CardHeader>
-                  <CardTitle className="flex items-center gap-2 text-slate-800 dark:text-slate-100">
+                  <CardTitle className="flex items-center gap-2">
                     <Users className="w-5 h-5 text-blue-500" />
                     User Registrations
                   </CardTitle>
-                  <CardDescription className="text-slate-600 dark:text-slate-400">New user registrations by month</CardDescription>
+                  <CardDescription className="dark:text-slate-400">New user registrations by month</CardDescription>
                 </CardHeader>
                 <CardContent>
                   <div className="space-y-3">
                     {analytics.registrationsByMonth.map((item, i) => (
                       <div key={item.month} className="flex items-center gap-4">
-                        <span className="w-12 text-sm font-medium text-slate-600 dark:text-slate-300">{item.month}</span>
-                        <div className="flex-1 h-8 bg-slate-100 dark:bg-slate-800 rounded-lg overflow-hidden">
+                        <span className="w-12 text-sm font-medium text-slate-600 dark:text-slate-400">{item.month}</span>
+                        <div className="flex-1 h-8 bg-slate-100 rounded-lg overflow-hidden dark:bg-slate-700">
                           <div 
                             className="h-full bg-gradient-to-r from-blue-500 to-blue-600 rounded-lg transition-all"
                             style={{ width: `${(item.count / 100) * 100}%` }}
                           />
                         </div>
-                        <span className="w-12 text-sm text-slate-600 dark:text-slate-300">{item.count}</span>
+                        <span className="w-12 text-sm text-slate-600 dark:text-slate-400">{item.count}</span>
                       </div>
                     ))}
                   </div>
@@ -611,26 +611,26 @@ export default function AdminDashboard() {
               </Card>
 
               {/* Prescriptions Chart */}
-              <Card className="bg-white dark:bg-slate-900 shadow-lg border-0">
+              <Card className="bg-white shadow-lg border-0 dark:bg-slate-800">
                 <CardHeader>
-                  <CardTitle className="flex items-center gap-2 text-slate-800 dark:text-slate-100">
+                  <CardTitle className="flex items-center gap-2">
                     <Database className="w-5 h-5 text-emerald-500" />
                     Prescriptions Activity
                   </CardTitle>
-                  <CardDescription className="text-slate-600 dark:text-slate-400">Prescriptions created by month</CardDescription>
+                  <CardDescription className="dark:text-slate-400">Prescriptions created by month</CardDescription>
                 </CardHeader>
                 <CardContent>
                   <div className="space-y-3">
                     {analytics.prescriptionsByMonth.map((item, i) => (
                       <div key={item.month} className="flex items-center gap-4">
-                        <span className="w-12 text-sm font-medium text-slate-600 dark:text-slate-300">{item.month}</span>
-                        <div className="flex-1 h-8 bg-slate-100 dark:bg-slate-800 rounded-lg overflow-hidden">
+                        <span className="w-12 text-sm font-medium text-slate-600 dark:text-slate-400">{item.month}</span>
+                        <div className="flex-1 h-8 bg-slate-100 rounded-lg overflow-hidden dark:bg-slate-700">
                           <div 
                             className="h-full bg-gradient-to-r from-emerald-500 to-emerald-600 rounded-lg transition-all"
                             style={{ width: `${(item.count / 250) * 100}%` }}
                           />
                         </div>
-                        <span className="w-12 text-sm text-slate-600 dark:text-slate-300">{item.count}</span>
+                        <span className="w-12 text-sm text-slate-600 dark:text-slate-400">{item.count}</span>
                       </div>
                     ))}
                   </div>
@@ -638,13 +638,13 @@ export default function AdminDashboard() {
               </Card>
 
               {/* Role Distribution */}
-              <Card className="bg-white dark:bg-slate-900 shadow-lg border-0">
+              <Card className="bg-white shadow-lg border-0 dark:bg-slate-800">
                 <CardHeader>
-                  <CardTitle className="flex items-center gap-2 text-slate-800 dark:text-slate-100">
+                  <CardTitle className="flex items-center gap-2">
                     <PieChart className="w-5 h-5 text-violet-500" />
                     Role Distribution
                   </CardTitle>
-                  <CardDescription className="text-slate-600 dark:text-slate-400">User distribution by role</CardDescription>
+                  <CardDescription className="dark:text-slate-400">User distribution by role</CardDescription>
                 </CardHeader>
                 <CardContent>
                   <div className="space-y-4">
@@ -660,10 +660,10 @@ export default function AdminDashboard() {
                         </div>
                         <div className="flex-1">
                           <div className="flex justify-between mb-1">
-                            <span className="font-medium text-slate-700 dark:text-slate-200">{item.role}</span>
+                            <span className="font-medium text-slate-700 dark:text-slate-300">{item.role}</span>
                             <span className="text-sm text-slate-500 dark:text-slate-400">{item.count}</span>
                           </div>
-                          <div className="h-2 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+                          <div className="h-2 bg-slate-100 rounded-full overflow-hidden dark:bg-slate-700">
                             <div 
                               className="h-full rounded-full"
                               style={{ 
@@ -681,13 +681,13 @@ export default function AdminDashboard() {
               </Card>
 
               {/* Activity by Day */}
-              <Card className="bg-white dark:bg-slate-900 shadow-lg border-0">
+              <Card className="bg-white shadow-lg border-0 dark:bg-slate-800">
                 <CardHeader>
-                  <CardTitle className="flex items-center gap-2 text-slate-800 dark:text-slate-100">
+                  <CardTitle className="flex items-center gap-2">
                     <Activity className="w-5 h-5 text-amber-500" />
                     Weekly Activity
                   </CardTitle>
-                  <CardDescription className="text-slate-600 dark:text-slate-400">Active users by day of week</CardDescription>
+                  <CardDescription className="dark:text-slate-400">Active users by day of week</CardDescription>
                 </CardHeader>
                 <CardContent>
                   <div className="flex items-end justify-between h-40">
@@ -711,19 +711,19 @@ export default function AdminDashboard() {
           {/* Users Tab */}
           <TabsContent value="users" className="space-y-6">
             <div className="mb-8">
-              <h1 className="text-3xl font-bold text-slate-800 dark:text-slate-50 mb-2">User Management</h1>
-              <p className="text-slate-600 dark:text-slate-300">Search and manage system users</p>
+              <h1 className="text-3xl font-bold text-slate-800 dark:text-slate-100 mb-2">User Management</h1>
+              <p className="text-slate-600 dark:text-slate-400">Search and manage system users</p>
             </div>
 
-            <Card className="shadow-xl border-0">
-              <div className="bg-gradient-to-r from-slate-700 to-slate-900 text-white p-6">
+            <Card className="shadow-xl border-0 dark:bg-slate-800">
+              <div className="bg-gradient-to-r from-slate-700 to-slate-900 text-white p-6 dark:from-slate-800 dark:to-slate-950">
                 <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
                   <div>
                     <h2 className="text-xl font-bold flex items-center gap-2">
                       <UserCog className="w-5 h-5" />
                       All Users
                     </h2>
-                    <p className="text-slate-300 text-sm mt-1">Manage user accounts and permissions</p>
+                    <p className="text-slate-200 text-sm mt-1">Manage user accounts and permissions</p>
                   </div>
                   <form onSubmit={handleSearch} className="flex gap-2">
                     <Input
@@ -731,9 +731,9 @@ export default function AdminDashboard() {
                       placeholder="Search by email..."
                       value={searchEmail}
                       onChange={(e) => setSearchEmail(e.target.value)}
-                      className="bg-white/10 border-white/20 text-white placeholder:text-slate-400 w-64 dark:bg-slate-800 dark:border-slate-700"
+                      className="bg-white/10 border-white/20 text-white placeholder:text-slate-300 w-64"
                     />
-                    <Button type="submit" className="bg-white text-slate-900 hover:bg-slate-100 dark:bg-slate-700 dark:text-slate-100 dark:hover:bg-slate-600">
+                    <Button type="submit" className="bg-white text-slate-900 hover:bg-slate-100">
                       <Search className="w-4 h-4" />
                     </Button>
                   </form>
@@ -742,27 +742,32 @@ export default function AdminDashboard() {
               <CardContent className="p-6">
                 {users.length === 0 ? (
                   <div className="p-8 text-center">
-                    <Users className="w-12 h-12 text-slate-300 mx-auto mb-3" />
-                    <p className="text-slate-500 dark:text-slate-400">No users found.</p>
+                    <Users className="w-12 h-12 text-slate-400 mx-auto mb-3" />
+                    <p className="text-slate-600 dark:text-slate-300">No users found.</p>
                   </div>
                 ) : (
                   <div className="overflow-x-auto">
                     <table className="w-full relative">
-                      <thead className="bg-slate-50 dark:bg-slate-800 border-b">
+                      <thead className="bg-slate-50 border-b dark:bg-slate-900">
                         <tr>
-                          <th className="text-left py-4 px-6 font-semibold text-slate-700 dark:text-slate-200">User</th>
-                          <th className="text-left py-4 px-6 font-semibold text-slate-700 dark:text-slate-200">Email</th>
-                          <th className="text-left py-4 px-6 font-semibold text-slate-700 dark:text-slate-200">Role</th>
-                          <th className="text-left py-4 px-6 font-semibold text-slate-700 dark:text-slate-200">Status</th>
-                          <th className="text-left py-4 px-6 font-semibold text-slate-700 dark:text-slate-200">Joined</th>
-                          <th className="text-left py-4 px-6 font-semibold text-slate-700 dark:text-slate-200">Actions</th>
+                          <th className="text-left py-4 px-6 font-semibold text-slate-700 dark:text-slate-300">User</th>
+                          <th className="text-left py-4 px-6 font-semibold text-slate-700 dark:text-slate-300">Email</th>
+                          <th className="text-left py-4 px-6 font-semibold text-slate-700 dark:text-slate-300">Role</th>
+                          <th className="text-left py-4 px-6 font-semibold text-slate-700 dark:text-slate-300">Status</th>
+                          <th className="text-left py-4 px-6 font-semibold text-slate-700 dark:text-slate-300">Joined</th>
+                          <th className="text-left py-4 px-6 font-semibold text-slate-700 dark:text-slate-300">Actions</th>
                         </tr>
                       </thead>
                       <tbody>
                         {users.map((u, index) => (
-                          <tr key={u._id} className={`border-b hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors ${index % 2 === 0 ? 'bg-white dark:bg-slate-900' : 'bg-slate-50/50 dark:bg-slate-800/50'}`}>
+                          <tr key={u._id} className={`border-b hover:bg-slate-50 transition-colors dark:hover:bg-slate-700/50 ${index % 2 === 0 ? 'bg-white dark:bg-slate-800' : 'bg-slate-50/50 dark:bg-slate-800/50'}`}>
                             <td className="py-4 px-6">
-                              <span className="font-medium text-slate-800 dark:text-slate-100">{capitalizeName(u.name)}</span>
+                              <div className="flex items-center gap-3">
+                                <div className="w-10 h-10 bg-gradient-to-br from-slate-500 to-slate-700 rounded-full flex items-center justify-center text-white font-semibold">
+                                  {capitalizeName(u.name)}
+                                </div>
+                                <span className="font-medium text-slate-800 dark:text-slate-200">{capitalizeName(u.name)}</span>
+                              </div>
                             </td>
                             <td className="py-4 px-6 text-slate-600 dark:text-slate-300">{u.email}</td>
                             <td className="py-4 px-6">
@@ -784,12 +789,12 @@ export default function AdminDashboard() {
                             <td className="py-4 px-6 text-slate-600 dark:text-slate-300">
                               {new Date(u.created_at).toLocaleDateString()}
                             </td>
-                            <td className="py-4 px-6">
-                              <div className="flex gap-2">
+                            <td className="py-4 px-6 relative">
+                              <div className="flex gap-2 relative z-10">
                                 <Button 
                                   variant="outline" 
                                   size="sm"
-                                  className="border-slate-300 hover:bg-slate-100 dark:border-slate-600 dark:bg-slate-800 dark:hover:bg-slate-700 dark:text-slate-200"
+                                  className="border-slate-300 hover:bg-slate-100 shadow-sm dark:border-slate-600 dark:hover:bg-slate-700"
                                   onClick={() => handleViewUser(u)}
                                 >
                                   <Eye className="w-4 h-4 mr-1" />
@@ -798,7 +803,7 @@ export default function AdminDashboard() {
                                 <Button 
                                   variant="outline" 
                                   size="sm"
-                                  className="border-slate-300 hover:bg-slate-100 dark:border-slate-600 dark:bg-slate-800 dark:hover:bg-slate-700 dark:text-slate-200"
+                                  className="border-slate-300 hover:bg-slate-100 shadow-sm dark:border-slate-600 dark:hover:bg-slate-700"
                                   onClick={() => handleEditUser(u)}
                                 >
                                   <Edit className="w-4 h-4 mr-1" />
@@ -808,9 +813,7 @@ export default function AdminDashboard() {
                                   variant={u.is_active ? 'destructive' : 'default'}
                                   size="sm"
                                   onClick={() => toggleUserStatus(u._id, u.is_active)}
-                                  className={u.is_active 
-                                    ? 'shadow-sm dark:bg-red-700 dark:hover:bg-red-600 dark:text-red-100' 
-                                    : 'bg-green-600 hover:bg-green-700 text-white shadow-sm dark:bg-green-700 dark:hover:bg-green-600'}
+                                  className={u.is_active ? 'shadow-sm' : 'bg-green-600 hover:bg-green-700 text-white shadow-sm'}
                                 >
                                   {u.is_active ? <Lock className="w-4 h-4 mr-1" /> : <Unlock className="w-4 h-4 mr-1" />}
                                   {u.is_active ? 'Disable' : 'Enable'}
@@ -830,13 +833,13 @@ export default function AdminDashboard() {
           {/* Assignments Tab */}
           <TabsContent value="assignments" className="space-y-6">
             <div className="mb-8">
-              <h1 className="text-3xl font-bold text-slate-800 dark:text-slate-50 mb-2">Patient Assignments</h1>
-              <p className="text-slate-600 dark:text-slate-300">Assign patients to physicians for care management</p>
+              <h1 className="text-3xl font-bold text-slate-800 dark:text-slate-100 mb-2">Patient Assignments</h1>
+              <p className="text-slate-600 dark:text-slate-400">Assign patients to physicians for care management</p>
             </div>
 
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
               {/* Assignment Form */}
-              <Card className="shadow-xl border-0">
+              <Card className="shadow-xl border-0 dark:bg-slate-800">
                 <div className="bg-gradient-to-r from-emerald-600 to-teal-600 text-white p-6">
                   <CardTitle className="text-lg flex items-center gap-3">
                     <div className="w-10 h-10 bg-white/20 backdrop-blur rounded-lg flex items-center justify-center">
@@ -849,9 +852,9 @@ export default function AdminDashboard() {
                 <CardContent className="pt-6">
                   <div className="space-y-4">
                     <div className="space-y-2">
-                      <label className="text-sm font-semibold text-slate-700 dark:text-slate-200">Select Patient</label>
+                      <label className="text-sm font-semibold text-slate-700">Select Patient</label>
                       <select 
-                        className="w-full p-2 border rounded-lg bg-white dark:bg-slate-800 dark:border-slate-600 dark:text-slate-100"
+                        className="w-full p-2 border rounded-lg bg-white"
                         value={selectedPatient}
                         onChange={(e) => setSelectedPatient(e.target.value)}
                       >
@@ -862,14 +865,14 @@ export default function AdminDashboard() {
                           </option>
                         ))}
                       </select>
-                      <p className="text-xs text-slate-500 dark:text-slate-400">
+                      <p className="text-xs text-slate-500">
                         {patients.filter(p => !p.assigned_physician).length} unassigned patients available
                       </p>
                     </div>
                     <div className="space-y-2">
-                      <label className="text-sm font-semibold text-slate-700 dark:text-slate-200">Select Physician</label>
+                      <label className="text-sm font-semibold text-slate-700">Select Physician</label>
                       <select 
-                        className="w-full p-2 border rounded-lg bg-white dark:bg-slate-800 dark:border-slate-600 dark:text-slate-100"
+                        className="w-full p-2 border rounded-lg bg-white"
                         value={selectedPhysician}
                         onChange={(e) => setSelectedPhysician(e.target.value)}
                       >
@@ -894,31 +897,31 @@ export default function AdminDashboard() {
               </Card>
 
               {/* Current Assignments Summary */}
-              <Card className="shadow-xl border-0">
-                <div className="bg-gradient-to-r from-blue-600 to-indigo-600 text-white p-6">
+              <Card className="shadow-xl border-0 dark:bg-slate-800">
+                <div className="bg-gradient-to-r from-blue-600 to-indigo-600 text-white p-6 dark:from-blue-700 dark:to-indigo-700">
                   <CardTitle className="text-lg flex items-center gap-3">
                     <div className="w-10 h-10 bg-white/20 backdrop-blur rounded-lg flex items-center justify-center">
                       <Users className="w-5 h-5" />
                     </div>
                     Assignment Overview
                   </CardTitle>
-                  <CardDescription className="text-blue-100 mt-1">Current physician-patient assignments</CardDescription>
+                  <CardDescription className="text-blue-100 mt-1 dark:text-blue-200">Current physician-patient assignments</CardDescription>
                 </div>
                 <CardContent className="pt-6">
                   <div className="space-y-4">
                     {physicians.map((physician) => {
                       const physicianPatients = assignmentMap[physician._id] || [];
                       return (
-                        <div key={physician._id} className="p-4 bg-slate-50 dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700">
+                        <div key={physician._id} className="p-4 bg-slate-50 rounded-xl border border-slate-200 dark:bg-slate-700 dark:border-slate-600">
                           <div className="flex items-center gap-3 mb-3">
                             <div className="w-10 h-10 bg-gradient-to-br from-emerald-500 to-teal-500 rounded-full flex items-center justify-center text-white font-semibold">
                               {physician.name[0]}
                             </div>
                             <div>
-                              <p className="font-semibold text-slate-800 dark:text-slate-100">Dr. {physician.name}</p>
+                              <p className="font-semibold text-slate-800 dark:text-slate-200">Dr. {physician.name}</p>
                               <p className="text-sm text-slate-500 dark:text-slate-400">{physician.email}</p>
                             </div>
-                            <span className="ml-auto bg-blue-100 text-blue-700 dark:bg-blue-900/50 dark:text-blue-300 px-3 py-1 rounded-full text-sm font-medium">
+                            <span className="ml-auto bg-blue-100 text-blue-700 px-3 py-1 rounded-full text-sm font-medium dark:bg-blue-900/50 dark:text-blue-300">
                               {physicianPatients.length} patients
                             </span>
                           </div>
@@ -927,11 +930,11 @@ export default function AdminDashboard() {
                               {physicianPatients.map((patientId) => {
                                 const patient = patients.find(p => p._id === patientId);
                                 return patient ? (
-                                  <div key={patientId} className="flex items-center gap-2 bg-white dark:bg-slate-700 px-3 py-1 rounded-lg border border-slate-200 dark:border-slate-600">
-                                    <span className="text-sm text-slate-700 dark:text-slate-200">{patient.name}</span>
+                                  <div key={patientId} className="flex items-center gap-2 bg-white px-3 py-1 rounded-lg border border-slate-200">
+                                    <span className="text-sm text-slate-700">{patient.name}</span>
                                     <button 
                                       onClick={() => handleUnassignPatient(patient.email, physician._id)}
-                                      className="text-red-500 hover:text-red-700 dark:text-red-400 dark:hover:text-red-300"
+                                      className="text-red-500 hover:text-red-700"
                                     >
                                       <Trash2 className="w-3 h-3" />
                                     </button>
@@ -947,7 +950,7 @@ export default function AdminDashboard() {
                     {physicians.length === 0 && (
                       <div className="text-center py-8">
                         <Users className="w-12 h-12 text-slate-300 mx-auto mb-3" />
-                        <p className="text-slate-500 dark:text-slate-400">No physicians registered yet.</p>
+                        <p className="text-slate-500">No physicians registered yet.</p>
                       </div>
                     )}
                   </div>
@@ -956,55 +959,55 @@ export default function AdminDashboard() {
             </div>
 
             {/* All Patients Table */}
-            <Card className="shadow-xl border-0">
-              <div className="bg-gradient-to-r from-slate-700 to-slate-900 text-white p-6">
+            <Card className="shadow-xl border-0 dark:bg-slate-800">
+              <div className="bg-gradient-to-r from-slate-700 to-slate-900 text-white p-6 dark:from-slate-800 dark:to-slate-950">
                 <h2 className="text-xl font-bold flex items-center gap-2">
                   <Users className="w-5 h-5" />
                   All Patients
                 </h2>
-                <p className="text-slate-300 text-sm mt-1">View assignment status for all patients</p>
+                <p className="text-slate-300 text-sm mt-1 dark:text-slate-400">View assignment status for all patients</p>
               </div>
               <CardContent className="p-0">
                 <div className="overflow-x-auto">
                   <table className="w-full">
-                    <thead className="bg-slate-50 dark:bg-slate-800 border-b">
+                    <thead className="bg-slate-50 border-b dark:bg-slate-900">
                       <tr>
-                        <th className="text-left py-4 px-6 font-semibold text-slate-700 dark:text-slate-200">Patient</th>
-                        <th className="text-left py-4 px-6 font-semibold text-slate-700 dark:text-slate-200">Email</th>
-                        <th className="text-left py-4 px-6 font-semibold text-slate-700 dark:text-slate-200">Phone</th>
-                        <th className="text-left py-4 px-6 font-semibold text-slate-700 dark:text-slate-200">Assigned Physician</th>
-                        <th className="text-left py-4 px-6 font-semibold text-slate-700 dark:text-slate-200">Status</th>
+                        <th className="text-left py-4 px-6 font-semibold text-slate-700 dark:text-slate-300">Patient</th>
+                        <th className="text-left py-4 px-6 font-semibold text-slate-700 dark:text-slate-300">Email</th>
+                        <th className="text-left py-4 px-6 font-semibold text-slate-700 dark:text-slate-300">Phone</th>
+                        <th className="text-left py-4 px-6 font-semibold text-slate-700 dark:text-slate-300">Assigned Physician</th>
+                        <th className="text-left py-4 px-6 font-semibold text-slate-700 dark:text-slate-300">Status</th>
                       </tr>
                     </thead>
                     <tbody>
                       {patients.map((patient, index) => {
                         const assignedPhysician = physicians.find(p => p._id === patient.assigned_physician);
                         return (
-                          <tr key={patient._id} className={`border-b hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors ${index % 2 === 0 ? 'bg-white dark:bg-slate-900' : 'bg-slate-50/50 dark:bg-slate-800/50'}`}>
+                          <tr key={patient._id} className={`border-b hover:bg-slate-50 transition-colors dark:hover:bg-slate-700/50 ${index % 2 === 0 ? 'bg-white dark:bg-slate-800' : 'bg-slate-50/50 dark:bg-slate-800/50'}`}>
                             <td className="py-4 px-6">
                               <div className="flex items-center gap-3">
                                 <div className="w-10 h-10 bg-gradient-to-br from-blue-500 to-indigo-500 rounded-full flex items-center justify-center text-white font-semibold">
                                   {capitalizeName(patient.name[0]?.toUpperCase())}
                                 </div>
-                                <span className="font-medium text-slate-800 dark:text-slate-100">{capitalizeName(patient.name)}</span>
+                                <span className="font-medium text-slate-800 dark:text-slate-200">{capitalizeName(patient.name)}</span>
                               </div>
                             </td>
-                            <td className="py-4 px-6 text-slate-600 dark:text-slate-300">{patient.email}</td>
-                            <td className="py-4 px-6 text-slate-600 dark:text-slate-300">{patient.phone || 'N/A'}</td>
+                            <td className="py-4 px-6 text-slate-600 dark:text-slate-400">{patient.email}</td>
+                            <td className="py-4 px-6 text-slate-600 dark:text-slate-400">{patient.phone || 'N/A'}</td>
                             <td className="py-4 px-6">
                               {assignedPhysician ? (
-                                <span className="font-medium text-emerald-700 dark:text-emerald-300">
+                                <span className="font-medium text-emerald-700 dark:text-emerald-400">
                                   Dr. {assignedPhysician.name}
                                 </span>
                               ) : (
-                                <span className="text-slate-400 dark:text-slate-500 italic">Unassigned</span>
+                                <span className="text-slate-400 italic">Unassigned</span>
                               )}
                             </td>
                             <td className="py-4 px-6">
                               <span className={`px-3 py-1 rounded-full text-xs font-medium ${
                                 patient.assigned_physician 
-                                  ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-900/50 dark:text-emerald-300' 
-                                  : 'bg-amber-100 text-amber-700 dark:bg-amber-900/50 dark:text-amber-300'
+                                  ? 'bg-emerald-100 text-emerald-700' 
+                                  : 'bg-amber-100 text-amber-700'
                               }`}>
                                 {patient.assigned_physician ? 'Assigned' : 'Unassigned'}
                               </span>
@@ -1022,42 +1025,42 @@ export default function AdminDashboard() {
           {/* Reports Tab */}
           <TabsContent value="reports" className="space-y-6">
             <div className="mb-8">
-              <h1 className="text-3xl font-bold text-slate-800 dark:text-slate-50 mb-2">Reports & Exports</h1>
-              <p className="text-slate-600 dark:text-slate-300">Generate and download system reports</p>
+              <h1 className="text-3xl font-bold text-slate-800 mb-2">Reports & Exports</h1>
+              <p className="text-slate-600">Generate and download system reports</p>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              <Card className="bg-white dark:bg-slate-900 shadow-lg border-0 hover:shadow-xl transition-shadow cursor-pointer group">
+              <Card className="bg-white shadow-lg border-0 hover:shadow-xl transition-shadow cursor-pointer group">
                 <CardContent className="pt-6">
                   <div className="flex items-center gap-4 mb-4">
-                    <div className="w-12 h-12 bg-blue-100 dark:bg-blue-900/30 rounded-xl flex items-center justify-center group-hover:bg-blue-500 transition-colors">
+                    <div className="w-12 h-12 bg-blue-100 rounded-xl flex items-center justify-center group-hover:bg-blue-500 transition-colors">
                       <Users className="w-6 h-6 text-blue-500 group-hover:text-white transition-colors" />
                     </div>
                     <div>
-                      <h3 className="font-semibold text-slate-800 dark:text-slate-100">User Report</h3>
-                      <p className="text-sm text-slate-500 dark:text-slate-400">All registered users</p>
+                      <h3 className="font-semibold text-slate-800">User Report</h3>
+                      <p className="text-sm text-slate-500">All registered users</p>
                     </div>
                   </div>
-                  <p className="text-sm text-slate-600 dark:text-slate-300 mb-4">Export complete user list with roles, status, and registration dates.</p>
-                  <Button className="w-full bg-slate-800 hover:bg-slate-700 dark:bg-slate-700 dark:hover:bg-slate-600">
+                  <p className="text-sm text-slate-600 mb-4">Export complete user list with roles, status, and registration dates.</p>
+                  <Button className="w-full bg-slate-800 hover:bg-slate-700">
                     <Download className="w-4 h-4 mr-2" />
                     Generate Report
                   </Button>
                 </CardContent>
               </Card>
 
-              <Card className="bg-white dark:bg-slate-900 shadow-lg border-0 hover:shadow-xl transition-shadow cursor-pointer group">
+              <Card className="bg-white shadow-lg border-0 hover:shadow-xl transition-shadow cursor-pointer group dark:bg-slate-800">
                 <CardContent className="pt-6">
                   <div className="flex items-center gap-4 mb-4">
-                    <div className="w-12 h-12 bg-emerald-100 dark:bg-emerald-900/30 rounded-xl flex items-center justify-center group-hover:bg-emerald-500 transition-colors">
-                      <Database className="w-6 h-6 text-emerald-500 group-hover:text-white transition-colors" />
+                    <div className="w-12 h-12 bg-emerald-100 rounded-xl flex items-center justify-center group-hover:bg-emerald-500 transition-colors dark:bg-emerald-900/30">
+                      <Database className="w-6 h-6 text-emerald-500 group-hover:text-white transition-colors dark:group-hover:text-white" />
                     </div>
                     <div>
-                      <h3 className="font-semibold text-slate-800 dark:text-slate-100">Prescriptions Report</h3>
+                      <h3 className="font-semibold text-slate-800 dark:text-slate-200">Prescriptions Report</h3>
                       <p className="text-sm text-slate-500 dark:text-slate-400">All prescriptions</p>
                     </div>
                   </div>
-                  <p className="text-sm text-slate-600 dark:text-slate-300 mb-4">Export detailed prescription data including medications and prescriber info.</p>
+                  <p className="text-sm text-slate-600 mb-4 dark:text-slate-400">Export detailed prescription data including medications and prescriber info.</p>
                   <Button className="w-full bg-slate-800 hover:bg-slate-700 dark:bg-slate-700 dark:hover:bg-slate-600">
                     <Download className="w-4 h-4 mr-2" />
                     Generate Report
@@ -1065,18 +1068,18 @@ export default function AdminDashboard() {
                 </CardContent>
               </Card>
 
-              <Card className="bg-white dark:bg-slate-900 shadow-lg border-0 hover:shadow-xl transition-shadow cursor-pointer group">
+              <Card className="bg-white shadow-lg border-0 hover:shadow-xl transition-shadow cursor-pointer group dark:bg-slate-800">
                 <CardContent className="pt-6">
                   <div className="flex items-center gap-4 mb-4">
-                    <div className="w-12 h-12 bg-violet-100 dark:bg-violet-900/30 rounded-xl flex items-center justify-center group-hover:bg-violet-500 transition-colors">
-                      <BarChart3 className="w-6 h-6 text-violet-500 group-hover:text-white transition-colors" />
+                    <div className="w-12 h-12 bg-violet-100 rounded-xl flex items-center justify-center group-hover:bg-violet-500 transition-colors dark:bg-violet-900/30">
+                      <BarChart3 className="w-6 h-6 text-violet-500 group-hover:text-white transition-colors dark:group-hover:text-white" />
                     </div>
                     <div>
-                      <h3 className="font-semibold text-slate-800 dark:text-slate-100">Analytics Summary</h3>
+                      <h3 className="font-semibold text-slate-800 dark:text-slate-200">Analytics Summary</h3>
                       <p className="text-sm text-slate-500 dark:text-slate-400">Platform statistics</p>
                     </div>
                   </div>
-                  <p className="text-sm text-slate-600 dark:text-slate-300 mb-4">Comprehensive analytics report with charts and trends.</p>
+                  <p className="text-sm text-slate-600 mb-4 dark:text-slate-400">Comprehensive analytics report with charts and trends.</p>
                   <Button className="w-full bg-slate-800 hover:bg-slate-700 dark:bg-slate-700 dark:hover:bg-slate-600">
                     <Download className="w-4 h-4 mr-2" />
                     Generate Report
@@ -1084,18 +1087,18 @@ export default function AdminDashboard() {
                 </CardContent>
               </Card>
 
-              <Card className="bg-white dark:bg-slate-900 shadow-lg border-0 hover:shadow-xl transition-shadow cursor-pointer group">
+              <Card className="bg-white shadow-lg border-0 hover:shadow-xl transition-shadow cursor-pointer group dark:bg-slate-800">
                 <CardContent className="pt-6">
                   <div className="flex items-center gap-4 mb-4">
-                    <div className="w-12 h-12 bg-amber-100 dark:bg-amber-900/30 rounded-xl flex items-center justify-center group-hover:bg-amber-500 transition-colors">
-                      <Activity className="w-6 h-6 text-amber-500 group-hover:text-white transition-colors" />
+                    <div className="w-12 h-12 bg-amber-100 rounded-xl flex items-center justify-center group-hover:bg-amber-500 transition-colors dark:bg-amber-900/30">
+                      <Activity className="w-6 h-6 text-amber-500 group-hover:text-white transition-colors dark:group-hover:text-white" />
                     </div>
                     <div>
-                      <h3 className="font-semibold text-slate-800 dark:text-slate-100">Adherence Report</h3>
+                      <h3 className="font-semibold text-slate-800 dark:text-slate-200">Adherence Report</h3>
                       <p className="text-sm text-slate-500 dark:text-slate-400">Medication compliance</p>
                     </div>
                   </div>
-                  <p className="text-sm text-slate-600 dark:text-slate-300 mb-4">Patient adherence rates and missed dose statistics.</p>
+                  <p className="text-sm text-slate-600 mb-4 dark:text-slate-400">Patient adherence rates and missed dose statistics.</p>
                   <Button className="w-full bg-slate-800 hover:bg-slate-700 dark:bg-slate-700 dark:hover:bg-slate-600">
                     <Download className="w-4 h-4 mr-2" />
                     Generate Report
@@ -1103,18 +1106,18 @@ export default function AdminDashboard() {
                 </CardContent>
               </Card>
 
-              <Card className="bg-white dark:bg-slate-900 shadow-lg border-0 hover:shadow-xl transition-shadow cursor-pointer group">
+              <Card className="bg-white shadow-lg border-0 hover:shadow-xl transition-shadow cursor-pointer group dark:bg-slate-800">
                 <CardContent className="pt-6">
                   <div className="flex items-center gap-4 mb-4">
-                    <div className="w-12 h-12 bg-red-100 dark:bg-red-900/30 rounded-xl flex items-center justify-center group-hover:bg-red-500 transition-colors">
-                      <AlertTriangle className="w-6 h-6 text-red-500 group-hover:text-white transition-colors" />
+                    <div className="w-12 h-12 bg-red-100 rounded-xl flex items-center justify-center group-hover:bg-red-500 transition-colors dark:bg-red-900/30">
+                      <AlertTriangle className="w-6 h-6 text-red-500 group-hover:text-white transition-colors dark:group-hover:text-white" />
                     </div>
                     <div>
-                      <h3 className="font-semibold text-slate-800 dark:text-slate-100">Audit Log</h3>
+                      <h3 className="font-semibold text-slate-800 dark:text-slate-200">Audit Log</h3>
                       <p className="text-sm text-slate-500 dark:text-slate-400">System activity</p>
                     </div>
                   </div>
-                  <p className="text-sm text-slate-600 dark:text-slate-300 mb-4">Complete audit trail of all system activities and changes.</p>
+                  <p className="text-sm text-slate-600 mb-4 dark:text-slate-400">Complete audit trail of all system activities and changes.</p>
                   <Button className="w-full bg-slate-800 hover:bg-slate-700 dark:bg-slate-700 dark:hover:bg-slate-600">
                     <Download className="w-4 h-4 mr-2" />
                     Generate Report
@@ -1122,18 +1125,18 @@ export default function AdminDashboard() {
                 </CardContent>
               </Card>
 
-              <Card className="bg-white dark:bg-slate-900 shadow-lg border-0 hover:shadow-xl transition-shadow cursor-pointer group">
+              <Card className="bg-white shadow-lg border-0 hover:shadow-xl transition-shadow cursor-pointer group dark:bg-slate-800">
                 <CardContent className="pt-6">
                   <div className="flex items-center gap-4 mb-4">
-                    <div className="w-12 h-12 bg-slate-100 dark:bg-slate-800 rounded-xl flex items-center justify-center group-hover:bg-slate-500 transition-colors">
-                      <RefreshCw className="w-6 h-6 text-slate-500 group-hover:text-white transition-colors" />
+                    <div className="w-12 h-12 bg-slate-100 rounded-xl flex items-center justify-center group-hover:bg-slate-500 transition-colors dark:bg-slate-700">
+                      <RefreshCw className="w-6 h-6 text-slate-500 group-hover:text-white transition-colors dark:text-slate-400 dark:group-hover:text-white" />
                     </div>
                     <div>
-                      <h3 className="font-semibold text-slate-800 dark:text-slate-100">Full System Backup</h3>
+                      <h3 className="font-semibold text-slate-800 dark:text-slate-200">Full System Backup</h3>
                       <p className="text-sm text-slate-500 dark:text-slate-400">Complete data export</p>
                     </div>
                   </div>
-                  <p className="text-sm text-slate-600 dark:text-slate-300 mb-4">Export entire system database for backup or migration.</p>
+                  <p className="text-sm text-slate-600 mb-4 dark:text-slate-400">Export entire system database for backup or migration.</p>
                   <Button className="w-full bg-red-600 hover:bg-red-700 dark:bg-red-700 dark:hover:bg-red-600">
                     <Download className="w-4 h-4 mr-2" />
                     Download Backup
@@ -1146,25 +1149,25 @@ export default function AdminDashboard() {
           {/* Register User Tab */}
           <TabsContent value="register" className="space-y-6">
             <div className="mb-8">
-              <h1 className="text-3xl font-bold text-slate-800 dark:text-slate-50 mb-2 flex items-center gap-3">
+              <h1 className="text-3xl font-bold text-slate-800 dark:text-slate-100 mb-2 flex items-center gap-3">
                 <div className="w-10 h-10 bg-gradient-to-br from-violet-500 to-indigo-500 rounded-xl flex items-center justify-center">
                   <UserPlus className="w-5 h-5 text-white" />
                 </div>
                 Register New User
               </h1>
-              <p className="text-slate-600 dark:text-slate-300 ml-13">Create new accounts for patients, physicians, or administrators</p>
+              <p className="text-slate-600 dark:text-slate-400 ml-13">Create new accounts for patients, physicians, or administrators</p>
             </div>
 
-            <Card className="bg-white dark:bg-slate-900 shadow-xl border-0 overflow-hidden">
+            <Card className="bg-white shadow-xl border-0 overflow-hidden dark:bg-slate-800">
               <div className="h-2 bg-gradient-to-r from-violet-500 via-purple-500 to-indigo-500"></div>
               <CardHeader className="pb-4">
-                <CardTitle className="flex items-center gap-2 text-xl text-slate-800 dark:text-slate-100">
-                  <div className="w-8 h-8 bg-violet-100 dark:bg-violet-900/30 rounded-lg flex items-center justify-center">
+                <CardTitle className="flex items-center gap-2 text-xl dark:text-slate-100">
+                  <div className="w-8 h-8 bg-violet-100 rounded-lg flex items-center justify-center dark:bg-violet-900/30">
                     <UserPlus className="w-4 h-4 text-violet-600 dark:text-violet-400" />
                   </div>
                   User Registration
                 </CardTitle>
-                <CardDescription className="text-base text-slate-600 dark:text-slate-400">
+                <CardDescription className="text-base dark:text-slate-400">
                   Fill in the details below to create a new user account. The user will receive login credentials.
                 </CardDescription>
               </CardHeader>
@@ -1172,7 +1175,7 @@ export default function AdminDashboard() {
                 <form onSubmit={handleRegisterUser} className="space-y-6">
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                     <div className="space-y-2">
-                      <Label htmlFor="regName" className="text-sm font-semibold text-slate-700 dark:text-slate-200 flex items-center gap-2">
+                      <Label htmlFor="regName" className="text-sm font-semibold text-slate-700 dark:text-slate-300 flex items-center gap-2">
                         <User className="w-4 h-4 text-violet-500" />
                         Full Name
                       </Label>
@@ -1184,13 +1187,13 @@ export default function AdminDashboard() {
                           value={regFormData.name}
                           onChange={(e) => setRegFormData({ ...regFormData, name: e.target.value })}
                           required
-                          className="pl-10 h-11 bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-700 focus:border-violet-500 focus:ring-violet-500 transition-all dark:text-slate-100"
+                          className="pl-10 h-11 bg-slate-50 border-slate-200 focus:border-violet-500 focus:ring-violet-500 transition-all dark:bg-slate-700 dark:border-slate-600 dark:text-white"
                         />
                         <User className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
                       </div>
                     </div>
                     <div className="space-y-2">
-                      <Label htmlFor="regEmail" className="text-sm font-semibold text-slate-700 dark:text-slate-200 flex items-center gap-2">
+                      <Label htmlFor="regEmail" className="text-sm font-semibold text-slate-700 dark:text-slate-300 flex items-center gap-2">
                         <Mail className="w-4 h-4 text-violet-500" />
                         Email Address
                       </Label>
@@ -1202,7 +1205,7 @@ export default function AdminDashboard() {
                           value={regFormData.email}
                           onChange={(e) => setRegFormData({ ...regFormData, email: e.target.value })}
                           required
-                          className="pl-10 h-11 bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-700 focus:border-violet-500 focus:ring-violet-500 transition-all dark:text-slate-100"
+                          className="pl-10 h-11 bg-slate-50 border-slate-200 focus:border-violet-500 focus:ring-violet-500 transition-all dark:bg-slate-700 dark:border-slate-600 dark:text-white"
                         />
                         <Mail className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
                       </div>
@@ -1211,7 +1214,7 @@ export default function AdminDashboard() {
 
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                     <div className="space-y-2">
-                      <Label htmlFor="regPassword" className="text-sm font-semibold text-slate-700 dark:text-slate-200 flex items-center gap-2">
+                      <Label htmlFor="regPassword" className="text-sm font-semibold text-slate-700 dark:text-slate-300 flex items-center gap-2">
                         <Lock className="w-4 h-4 text-violet-500" />
                         Password
                       </Label>
@@ -1224,14 +1227,14 @@ export default function AdminDashboard() {
                           onChange={(e) => setRegFormData({ ...regFormData, password: e.target.value })}
                           required
                           minLength={6}
-                          className="pl-10 h-11 bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-700 focus:border-violet-500 focus:ring-violet-500 transition-all dark:text-slate-100"
+                          className="pl-10 h-11 bg-slate-50 border-slate-200 focus:border-violet-500 focus:ring-violet-500 transition-all dark:bg-slate-700 dark:border-slate-600 dark:text-white"
                         />
                         <Lock className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
                       </div>
-                      <p className="text-xs text-slate-400 dark:text-slate-500">Must be at least 6 characters</p>
+                      <p className="text-xs text-slate-400">Must be at least 6 characters</p>
                     </div>
                     <div className="space-y-2">
-                      <Label htmlFor="regRole" className="text-sm font-semibold text-slate-700 dark:text-slate-200 flex items-center gap-2">
+                      <Label htmlFor="regRole" className="text-sm font-semibold text-slate-700 dark:text-slate-300 flex items-center gap-2">
                         <Shield className="w-4 h-4 text-violet-500" />
                         Account Type
                       </Label>
@@ -1239,7 +1242,7 @@ export default function AdminDashboard() {
                         value={regFormData.role}
                         onValueChange={(value: string) => setRegFormData({ ...regFormData, role: value })}
                       >
-                        <SelectTrigger className="h-11 bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-700 focus:border-violet-500 focus:ring-violet-500">
+                        <SelectTrigger className="h-11 bg-slate-50 border-slate-200 focus:border-violet-500 focus:ring-violet-500 dark:bg-slate-700 dark:border-slate-600 dark:text-white">
                           <div className="flex items-center gap-2">
                             {regFormData.role === 'patient' && <User className="w-4 h-4 text-blue-500" />}
                             {regFormData.role === 'physician' && <Stethoscope className="w-4 h-4 text-emerald-500" />}
@@ -1251,19 +1254,19 @@ export default function AdminDashboard() {
                           <SelectItem value="patient">
                             <div className="flex items-center gap-2">
                               <User className="w-4 h-4 text-blue-500" />
-                              <span className="dark:text-slate-100">Patient</span>
+                              <span>Patient</span>
                             </div>
                           </SelectItem>
                           <SelectItem value="physician">
                             <div className="flex items-center gap-2">
                               <Stethoscope className="w-4 h-4 text-emerald-500" />
-                              <span className="dark:text-slate-100">Physician</span>
+                              <span>Physician</span>
                             </div>
                           </SelectItem>
                           <SelectItem value="admin">
                             <div className="flex items-center gap-2">
                               <Shield className="w-4 h-4 text-violet-500" />
-                              <span className="dark:text-slate-100">Administrator</span>
+                              <span>Administrator</span>
                             </div>
                           </SelectItem>
                         </SelectContent>
@@ -1272,15 +1275,15 @@ export default function AdminDashboard() {
                   </div>
 
                   {regError && (
-                    <div className="p-4 bg-red-50 dark:bg-red-950/30 border border-red-200 dark:border-red-800 text-red-600 dark:text-red-400 rounded-xl flex items-center gap-3 animate-pulse">
+                    <div className="p-4 bg-red-50 border border-red-200 text-red-600 rounded-xl flex items-center gap-3 animate-pulse dark:bg-red-900/20 dark:border-red-800 dark:text-red-400">
                       <AlertTriangle className="w-5 h-5" />
                       <span className="font-medium">{regError}</span>
                     </div>
                   )}
 
                   {regSuccess && (
-                    <div className="p-4 bg-gradient-to-r from-green-50 to-emerald-50 dark:from-green-950/30 dark:to-emerald-950/30 border border-green-200 dark:border-green-800 text-green-700 dark:text-green-400 rounded-xl flex items-center gap-3 animate-fade-in">
-                      <div className="w-8 h-8 bg-green-100 dark:bg-green-900/50 rounded-full flex items-center justify-center">
+                    <div className="p-4 bg-gradient-to-r from-green-50 to-emerald-50 border border-green-200 text-green-700 rounded-xl flex items-center gap-3 animate-fade-in dark:from-green-900/20 dark:to-emerald-900/20 dark:border-green-800 dark:text-green-400">
+                      <div className="w-8 h-8 bg-green-100 rounded-full flex items-center justify-center dark:bg-green-800">
                         <CheckCircle2 className="w-5 h-5 text-green-600 dark:text-green-400" />
                       </div>
                       <div>
@@ -1316,7 +1319,7 @@ export default function AdminDashboard() {
                         setRegError('');
                         setRegSuccess('');
                       }}
-                      className="h-11 px-6 border-slate-200 hover:bg-slate-50"
+                      className="h-11 px-6 border-slate-200 hover:bg-slate-50 dark:border-slate-600 dark:hover:bg-slate-700 dark:text-slate-300"
                     >
                       Clear Form
                     </Button>

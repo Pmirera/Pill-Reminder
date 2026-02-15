@@ -5,10 +5,12 @@ import { useRouter } from 'next/navigation';
 import DashboardHeader from '@/components/DashboardHeader';
 import HealthAnalytics from '@/components/HealthAnalytics';
 import AdherenceChart from '@/components/AdherenceChart';
+import AIInsightsCard from '@/components/AIInsightsCard';
+import AIChat from '@/components/AIChat';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer } from 'recharts';
-import { ArrowLeft, RefreshCw } from 'lucide-react';
+import { ArrowLeft, RefreshCw, Sparkles } from 'lucide-react';
 import Link from 'next/link';
 
 export default function AnalyticsPage() {
@@ -25,7 +27,7 @@ export default function AnalyticsPage() {
         if (response.status === 401) {
           router.push('/login');
         } else {
-          setUser({ name: 'User' });
+          setUser({ name: 'User', id: 'user123' }); // In production, get from auth
 
           // Fetch side effects data
           const insightsData = await response.json();
@@ -83,10 +85,43 @@ export default function AnalyticsPage() {
           </Button>
         </div>
 
+        {/* AI Insights Section */}
+        <div className="mb-8">
+          <div className="flex items-center gap-2 mb-4">
+            <Sparkles className="h-6 w-6 text-purple-500" />
+            <h2 className="text-2xl font-bold">AI-Powered Insights</h2>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+            <AIInsightsCard
+              userId={user?.id}
+              type="insights"
+              title="Medication Insights"
+              description="Get AI-powered analysis of your medication regimen and adherence patterns"
+            />
+            <AIInsightsCard
+              userId={user?.id}
+              type="recommendations"
+              title="Health Recommendations"
+              description="Personalized wellness tips based on your health metrics and medications"
+            />
+            <AIInsightsCard
+              userId={user?.id}
+              type="interactions"
+              title="Drug Interaction Analysis"
+              description="AI analysis of potential interactions between your medications"
+            />
+          </div>
+        </div>
+
         {/* Main Charts */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
           <AdherenceChart refresh={refreshKey} />
           <HealthAnalytics refresh={refreshKey} />
+        </div>
+
+        {/* AI Chat Section */}
+        <div className="mb-8">
+          <AIChat userId={user?.id} />
         </div>
 
         {/* Side Effects Analysis */}

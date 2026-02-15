@@ -56,8 +56,8 @@ export default function MedicationForm({ onMedicationAdded }: MedicationFormProp
       <div className="h-2 bg-gradient-to-r from-blue-500 via-indigo-500 to-purple-500"></div>
       <CardHeader className="pb-4">
         <CardTitle className="text-lg flex items-center gap-2">
-          <div className="w-8 h-8 bg-blue-100 dark:bg-blue-900/40 rounded-lg flex items-center justify-center">
-            <Plus className="w-4 h-4 text-blue-600 dark:text-blue-400" />
+          <div className="w-8 h-8 bg-blue-100 rounded-lg flex items-center justify-center">
+            <Plus className="w-4 h-4 text-blue-600" />
           </div>
           Add Medication
         </CardTitle>
@@ -67,7 +67,7 @@ export default function MedicationForm({ onMedicationAdded }: MedicationFormProp
         <form onSubmit={handleSubmit} className="space-y-5">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
             <div className="space-y-2">
-              <label className="text-sm font-semibold text-gray-700 dark:text-slate-200 flex items-center gap-2">
+              <label className="text-sm font-semibold text-gray-700 flex items-center gap-2">
                 <Pill className="w-4 h-4 text-blue-500" />
                 Medication Name
               </label>
@@ -83,7 +83,7 @@ export default function MedicationForm({ onMedicationAdded }: MedicationFormProp
               </div>
             </div>
             <div className="space-y-2">
-              <label className="text-sm font-semibold text-gray-700 dark:text-slate-200 flex items-center gap-2">
+              <label className="text-sm font-semibold text-gray-700 flex items-center gap-2">
                 <Clock className="w-4 h-4 text-blue-500" />
                 Dosage
               </label>
@@ -101,7 +101,7 @@ export default function MedicationForm({ onMedicationAdded }: MedicationFormProp
           </div>
 
           <div className="space-y-2">
-            <label className="text-sm font-semibold text-gray-700 dark:text-slate-200 flex items-center gap-2">
+            <label className="text-sm font-semibold text-gray-700 flex items-center gap-2">
               <Clock className="w-4 h-4 text-blue-500" />
               Frequency
             </label>
@@ -118,7 +118,7 @@ export default function MedicationForm({ onMedicationAdded }: MedicationFormProp
           </div>
 
           <div className="space-y-2">
-            <label className="text-sm font-semibold text-gray-700 dark:text-slate-200 flex items-center gap-2">
+            <label className="text-sm font-semibold text-gray-700 flex items-center gap-2">
               <FileText className="w-4 h-4 text-blue-500" />
               Notes (Optional)
             </label>
@@ -134,16 +134,16 @@ export default function MedicationForm({ onMedicationAdded }: MedicationFormProp
           </div>
 
           {error && (
-            <div className="p-4 bg-red-50 dark:bg-red-950/30 border border-red-200 dark:border-red-800 text-red-600 dark:text-red-400 rounded-xl flex items-center gap-3 animate-pulse">
+            <div className="p-4 bg-red-50 border border-red-200 text-red-600 rounded-xl flex items-center gap-3 animate-pulse">
               <AlertTriangle className="w-5 h-5" />
               <span className="font-medium">{error}</span>
             </div>
           )}
 
           {success && (
-            <div className="p-4 bg-gradient-to-r from-green-50 to-emerald-50 dark:from-green-950/30 dark:to-emerald-950/30 border border-green-200 dark:border-green-800 text-green-700 dark:text-green-400 rounded-xl flex items-center gap-3 animate-fade-in">
-              <div className="w-8 h-8 bg-green-100 dark:bg-green-900/50 rounded-full flex items-center justify-center">
-                <CheckCircle2 className="w-5 h-5 text-green-600 dark:text-green-400" />
+            <div className="p-4 bg-gradient-to-r from-green-50 to-emerald-50 border border-green-200 text-green-700 rounded-xl flex items-center gap-3 animate-fade-in">
+              <div className="w-8 h-8 bg-green-100 rounded-full flex items-center justify-center">
+                <CheckCircle2 className="w-5 h-5 text-green-600" />
               </div>
               <span className="font-medium">{success}</span>
             </div>

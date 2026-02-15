@@ -15,13 +15,13 @@ interface RemindersManagerProps {
 }
 
 const dayConfig = [
-  { abbrev: 'sun', full: 'Sunday', short: 'Sun', color: 'from-red-500 to-pink-600', bg: 'bg-red-100 dark:bg-red-900/40', text: 'text-red-700 dark:text-red-300', border: 'border-red-200 dark:border-red-800' },
-  { abbrev: 'mon', full: 'Monday', short: 'Mon', color: 'from-pink-500 to-rose-600', bg: 'bg-rose-100 dark:bg-rose-900/40', text: 'text-rose-700 dark:text-rose-300', border: 'border-rose-200 dark:border-rose-800' },
-  { abbrev: 'tue', full: 'Tuesday', short: 'Tue', color: 'from-purple-500 to-violet-600', bg: 'bg-purple-100 dark:bg-purple-900/40', text: 'text-purple-700 dark:text-purple-300', border: 'border-purple-200 dark:border-purple-800' },
-  { abbrev: 'wed', full: 'Wednesday', short: 'Wed', color: 'from-indigo-500 to-blue-600', bg: 'bg-indigo-100 dark:bg-indigo-900/40', text: 'text-indigo-700 dark:text-indigo-300', border: 'border-indigo-200 dark:border-indigo-800' },
-  { abbrev: 'thu', full: 'Thursday', short: 'Thu', color: 'from-cyan-500 to-teal-600', bg: 'bg-cyan-100 dark:bg-cyan-900/40', text: 'text-cyan-700 dark:text-cyan-300', border: 'border-cyan-200 dark:border-cyan-800' },
-  { abbrev: 'fri', full: 'Friday', short: 'Fri', color: 'from-emerald-500 to-green-600', bg: 'bg-emerald-100 dark:bg-emerald-900/40', text: 'text-emerald-700 dark:text-emerald-300', border: 'border-emerald-200 dark:border-emerald-800' },
-  { abbrev: 'sat', full: 'Saturday', short: 'Sat', color: 'from-amber-500 to-orange-600', bg: 'bg-amber-100 dark:bg-amber-900/40', text: 'text-amber-700 dark:text-amber-300', border: 'border-amber-200 dark:border-amber-800' },
+  { abbrev: 'sun', full: 'Sunday', short: 'Sun', color: 'from-red-500 to-pink-600', bg: 'bg-red-100', text: 'text-red-700', border: 'border-red-200' },
+  { abbrev: 'mon', full: 'Monday', short: 'Mon', color: 'from-pink-500 to-rose-600', bg: 'bg-rose-100', text: 'text-rose-700', border: 'border-rose-200' },
+  { abbrev: 'tue', full: 'Tuesday', short: 'Tue', color: 'from-purple-500 to-violet-600', bg: 'bg-purple-100', text: 'text-purple-700', border: 'border-purple-200' },
+  { abbrev: 'wed', full: 'Wednesday', short: 'Wed', color: 'from-indigo-500 to-blue-600', bg: 'bg-indigo-100', text: 'text-indigo-700', border: 'border-indigo-200' },
+  { abbrev: 'thu', full: 'Thursday', short: 'Thu', color: 'from-cyan-500 to-teal-600', bg: 'bg-cyan-100', text: 'text-cyan-700', border: 'border-cyan-200' },
+  { abbrev: 'fri', full: 'Friday', short: 'Fri', color: 'from-emerald-500 to-green-600', bg: 'bg-emerald-100', text: 'text-emerald-700', border: 'border-emerald-200' },
+  { abbrev: 'sat', full: 'Saturday', short: 'Sat', color: 'from-amber-500 to-orange-600', bg: 'bg-amber-100', text: 'text-amber-700', border: 'border-amber-200' },
 ];
 
 // dayIndex: 0=Sunday, 1=Monday, 2=Tuesday, 3=Wednesday, 4=Thursday, 5=Friday, 6=Saturday
@@ -108,19 +108,19 @@ export default function RemindersManager({ medicationId, medicationName, onRemin
     <Card className="bg-white dark:bg-slate-900 shadow-xl border-0 dark:border-slate-800 overflow-hidden">
       <div className={`h-2 bg-gradient-to-r ${getMedicationColor()}`}></div>
       <CardHeader className="pb-4">
-        <CardTitle className="text-lg flex items-center gap-2 text-slate-800 dark:text-slate-100">
+        <CardTitle className="text-lg flex items-center gap-2">
           <div className={`w-8 h-8 bg-gradient-to-br ${getMedicationColor()} rounded-lg flex items-center justify-center`}>
             <Bell className="w-4 h-4 text-white" />
           </div>
           {medicationName}
         </CardTitle>
-        <CardDescription className="text-slate-600 dark:text-slate-400">Medication Reminder</CardDescription>
+        <CardDescription>Medication Reminder</CardDescription>
       </CardHeader>
       
       <CardContent className="pt-2 space-y-5">
         <form onSubmit={handleAddReminder} className="space-y-5">
           <div className="space-y-2">
-            <label className="text-sm font-semibold text-gray-700 dark:text-slate-200 flex items-center gap-2">
+            <label className="text-sm font-semibold text-gray-700 flex items-center gap-2">
               <Clock className="w-4 h-4 text-gray-400" />
               Reminder Time
             </label>
@@ -136,7 +136,7 @@ export default function RemindersManager({ medicationId, medicationName, onRemin
           </div>
 
           <div className="space-y-3">
-            <label className="text-sm font-semibold text-gray-700 dark:text-slate-200 flex items-center gap-2">
+            <label className="text-sm font-semibold text-gray-700 flex items-center gap-2">
               <Calendar className="w-4 h-4 text-gray-400" />
               Repeat On
             </label>
@@ -163,21 +163,21 @@ export default function RemindersManager({ medicationId, medicationName, onRemin
             </div>
             <div className="flex items-center gap-2 p-3 bg-gray-50 dark:bg-slate-800 rounded-lg border border-gray-200 dark:border-slate-700">
               <div className={`w-2 h-2 rounded-full ${getMedicationColor().split(' ')[0]}`} />
-              <span className="text-sm font-medium text-gray-600 dark:text-slate-300">{formatDays(daysOfWeek)}</span>
+              <span className="text-sm font-medium text-gray-600">{formatDays(daysOfWeek)}</span>
             </div>
           </div>
 
           {error && (
-            <div className="p-4 bg-red-50 dark:bg-red-950/30 border border-red-200 dark:border-red-800 text-red-600 dark:text-red-400 rounded-xl flex items-center gap-3 animate-pulse">
+            <div className="p-4 bg-red-50 border border-red-200 text-red-600 rounded-xl flex items-center gap-3 animate-pulse">
               <AlertTriangle className="w-5 h-5" />
               <span className="font-medium">{error}</span>
             </div>
           )}
 
           {success && (
-            <div className="p-4 bg-gradient-to-r from-green-50 to-emerald-50 dark:from-green-950/30 dark:to-emerald-950/30 border border-green-200 dark:border-green-800 text-green-700 dark:text-green-400 rounded-xl flex items-center gap-3 animate-fade-in">
-              <div className="w-8 h-8 bg-green-100 dark:bg-green-900/50 rounded-full flex items-center justify-center">
-                <CheckCircle2 className="w-5 h-5 text-green-600 dark:text-green-400" />
+            <div className="p-4 bg-gradient-to-r from-green-50 to-emerald-50 border border-green-200 text-green-700 rounded-xl flex items-center gap-3 animate-fade-in">
+              <div className="w-8 h-8 bg-green-100 rounded-full flex items-center justify-center">
+                <CheckCircle2 className="w-5 h-5 text-green-600" />
               </div>
               <span className="font-medium">{success}</span>
             </div>
@@ -204,7 +204,7 @@ export default function RemindersManager({ medicationId, medicationName, onRemin
 
         {reminders.length > 0 && (
           <div className="space-y-3 pt-4 border-t">
-            <h4 className="text-sm font-bold text-gray-700 dark:text-slate-200 flex items-center gap-2 uppercase tracking-wide">
+            <h4 className="text-sm font-bold text-gray-700 flex items-center gap-2 uppercase tracking-wide">
               <Bell className="w-4 h-4" />
               Active Reminders
             </h4>
@@ -219,13 +219,13 @@ export default function RemindersManager({ medicationId, medicationName, onRemin
                       <Clock className="w-4 h-4 text-white" />
                     </div>
                     <div>
-                      <span className="text-lg font-bold text-gray-800 dark:text-slate-100">{reminder.reminder_time}</span>
-                      <p className="text-xs text-gray-500 dark:text-slate-400">
+                      <span className="text-lg font-bold text-gray-800">{reminder.reminder_time}</span>
+                      <p className="text-xs text-gray-500">
                         {formatDays(reminder.days_of_week?.join(',') || '')}
                       </p>
                     </div>
                   </div>
-                  <button className="p-2 text-gray-400 hover:text-red-500 hover:bg-red-50 dark:hover:bg-red-950 transition-colors">
+                  <button className="p-2 text-gray-400 hover:text-red-500 hover:bg-red-50 rounded-lg transition-colors">
                     <Trash2 className="w-4 h-4" />
                   </button>
                 </div>
