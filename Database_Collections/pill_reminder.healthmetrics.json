@@ -1,0 +1,92 @@
+[{
+  "_id": {
+    "$oid": "6989ddec4c0d8504b9889455"
+  },
+  "user": {
+    "$oid": "6984d37e41681ebead79c032"
+  },
+  "metric_type": "blood_pressure",
+  "value": 125,
+  "value_secondary": 70,
+  "unit": "mmHg",
+  "recorded_at": {
+    "$date": "2026-02-09T13:15:24.775Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "6989ddec4c0d8504b9889457"
+  },
+  "user": {
+    "$oid": "6984d37e41681ebead79c032"
+  },
+  "metric_type": "heart_rate",
+  "value": 68,
+  "unit": "bpm",
+  "recorded_at": {
+    "$date": "2026-02-09T13:15:24.817Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "6989ddec4c0d8504b9889459"
+  },
+  "user": {
+    "$oid": "6984d37e41681ebead79c032"
+  },
+  "metric_type": "temperature",
+  "value": 36.5,
+  "unit": "°C",
+  "recorded_at": {
+    "$date": "2026-02-09T13:15:24.849Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "6989fdf34c0d8504b9889492"
+  },
+  "user": {
+    "$oid": "6984d37e41681ebead79c032"
+  },
+  "metric_type": "blood_pressure",
+  "value": 120,
+  "value_secondary": 80,
+  "unit": "mmHg",
+  "recorded_at": {
+    "$date": "2026-02-09T15:32:03.479Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "6989fdf34c0d8504b9889494"
+  },
+  "user": {
+    "$oid": "6984d37e41681ebead79c032"
+  },
+  "metric_type": "heart_rate",
+  "value": 72,
+  "unit": "bpm",
+  "recorded_at": {
+    "$date": "2026-02-09T15:32:03.540Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "6989fdf34c0d8504b9889496"
+  },
+  "user": {
+    "$oid": "6984d37e41681ebead79c032"
+  },
+  "metric_type": "temperature",
+  "value": 36.5,
+  "unit": "°C",
+  "recorded_at": {
+    "$date": "2026-02-09T15:32:03.575Z"
+  },
+  "__v": 0
+}]
