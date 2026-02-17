@@ -130,11 +130,28 @@ export async function getHealthMetrics(userId: string, days: number = 30) {
 // SYMPTOMS
 export async function recordSymptom(userId: string, medicationId: any, description: string, severity: number) {
   await dbConnect();
-  const data: any = { user: userId, symptom_name: description, severity };
+  const data: any = { user: new Types.ObjectId(userId), symptom_name: description, severity };
   if (medicationId) {
-    data.medication = medicationId;
+    data.medication = new Types.ObjectId(medicationId);
   }
   return Symptom.create(data);
+}
+
+export async function getPatientSymptoms(userId: string, days: number = 30) {
+  await dbConnect();
+  const since = new Date(Date.now() - days * 86400 * 1000);
+  console.log('getPatientSymptoms - userId:', userId, 'days:', days);
+  
+  const symptoms = await Symptom.find({ user: new Types.ObjectId(userId), recorded_at: { $gte: since } })
+    .sort({ recorded_at: -1 })
+    .populate('medication', 'name')
+    .lean();
+    
+  console.log('getPatientSymptoms - found:', symptoms.length, 'symptoms');
+  if (symptoms.length > 0) {
+    console.log('First symptom:', JSON.stringify(symptoms[0]));
+  }
+  return symptoms;
 }
 
 export async function getSymptomsTrends(userId: string, days: number = 30) {

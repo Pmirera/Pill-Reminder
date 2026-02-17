@@ -1,12 +1,20 @@
 'use client';
 
-import React from "react"
-
-import { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { AlertTriangle, AlertCircle, Send, CheckCircle2 } from 'lucide-react';
+import { AlertTriangle, AlertCircle, Send, CheckCircle2, MessageSquare, Stethoscope, RefreshCw } from 'lucide-react';
+
+interface Symptom {
+  _id: string;
+  symptom_name: string;
+  severity: number;
+  recorded_at: string;
+  medication?: { name: string };
+  physician_response?: string;
+  responded_at?: string;
+}
 
 interface SymptomsTrackerProps {
   medicationId?: string;
@@ -20,6 +28,34 @@ export default function SymptomsTracker({ medicationId, medicationName, onSympto
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
   const [success, setSuccess] = useState('');
+  const [pastSymptoms, setPastSymptoms] = useState<Symptom[]>([]);
+  const [loadingSymptoms, setLoadingSymptoms] = useState(true);
+  const [refreshing, setRefreshing] = useState(false);
+
+  useEffect(() => {
+    fetchSymptoms();
+  }, []);
+
+  const fetchSymptoms = async () => {
+    try {
+      console.log('Fetching symptoms...');
+      const response = await fetch('/api/symptoms?days=30');
+      console.log('Fetching symptoms, status:', response.status);
+      if (response.ok) {
+        const data = await response.json();
+        console.log('Symptoms fetched:', JSON.stringify(data));
+        setPastSymptoms(data);
+      } else {
+        const error = await response.json();
+        console.error('Error fetching symptoms:', error);
+      }
+    } catch (err) {
+      console.error('Failed to fetch symptoms:', err);
+    } finally {
+      setLoadingSymptoms(false);
+      setRefreshing(false);
+    }
+  };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -50,6 +86,7 @@ export default function SymptomsTracker({ medicationId, medicationName, onSympto
       setSymptom('');
       setSeverity('5');
       onSymptomAdded?.();
+      fetchSymptoms();
 
       setTimeout(() => setSuccess(''), 3000);
     } catch (err) {
@@ -160,6 +197,76 @@ export default function SymptomsTracker({ medicationId, medicationName, onSympto
           </Button>
         </form>
       </CardContent>
+
+      {/* Past Symptoms Section */}
+      {pastSymptoms.length > 0 && (
+        <div className="border-t border-gray-100 dark:border-slate-800 p-6 bg-gray-50 dark:bg-slate-800/50">
+          <div className="flex items-center justify-between mb-4">
+            <h3 className="text-lg font-semibold text-gray-800 dark:text-slate-50 flex items-center gap-2">
+              <MessageSquare className="w-5 h-5 text-amber-500" />
+              Recent Symptoms & Responses
+            </h3>
+            <button
+              onClick={() => { setRefreshing(true); fetchSymptoms(); }}
+              disabled={refreshing}
+              className="p-2 rounded-lg hover:bg-gray-200 dark:hover:bg-slate-700 transition-colors"
+              title="Refresh symptoms"
+            >
+              <RefreshCw className={`w-4 h-4 text-gray-500 dark:text-slate-400 ${refreshing ? 'animate-spin' : ''}`} />
+            </button>
+          </div>
+          <div className="space-y-3 max-h-64 overflow-y-auto">
+            {pastSymptoms.map((s) => (
+              <div 
+                key={s._id} 
+                className="p-4 bg-white dark:bg-slate-900 rounded-xl border border-gray-100 dark:border-slate-700 shadow-sm"
+              >
+                <div className="flex items-start justify-between gap-2 mb-2">
+                  <div className="flex items-center gap-2">
+                    <AlertCircle className={`w-4 h-4 ${s.severity >= 7 ? 'text-red-500' : s.severity >= 4 ? 'text-yellow-500' : 'text-green-500'}`} />
+                    <span className="font-medium text-gray-800 dark:text-slate-50">{s.symptom_name}</span>
+                  </div>
+                  <span className={`px-2 py-1 rounded-full text-xs font-medium ${s.severity >= 7 ? 'bg-red-100 text-red-700 dark:bg-red-900/30 dark:text-red-400' : s.severity >= 4 ? 'bg-yellow-100 text-yellow-700 dark:bg-yellow-900/30 dark:text-yellow-400' : 'bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400'}`}>
+                    Severity: {s.severity}/10
+                  </span>
+                </div>
+                <div className="text-xs text-gray-500 dark:text-slate-400 mb-2">
+                  {s.medication ? `Medication: ${s.medication.name} • ` : ''}
+                  {new Date(s.recorded_at).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', hour: '2-digit', minute: '2-digit' })}
+                </div>
+                {s.physician_response ? (
+                  <div className="mt-3 p-3 bg-blue-50 dark:bg-blue-900/20 border border-blue-100 dark:border-blue-800 rounded-lg">
+                    <div className="flex items-center gap-2 mb-1">
+                      <Stethoscope className="w-4 h-4 text-blue-500" />
+                      <span className="text-sm font-semibold text-blue-700 dark:text-blue-400">Physician Response</span>
+                    </div>
+                    <p className="text-sm text-gray-700 dark:text-slate-300">{s.physician_response}</p>
+                    {s.responded_at && (
+                      <p className="text-xs text-gray-500 dark:text-slate-400 mt-1">
+                        {new Date(s.responded_at).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}
+                      </p>
+                    )}
+                  </div>
+                ) : (
+                  <div className="mt-2 p-2 bg-gray-50 dark:bg-slate-800 rounded-lg text-xs text-gray-500 dark:text-slate-400 flex items-center gap-2">
+                    <MessageSquare className="w-3 h-3" />
+                    Awaiting physician response...
+                  </div>
+                )}
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {loadingSymptoms && (
+        <div className="border-t border-gray-100 dark:border-slate-800 p-6 bg-gray-50 dark:bg-slate-800/50">
+          <div className="flex items-center justify-center py-4">
+            <div className="w-6 h-6 border-2 border-amber-500/30 border-t-amber-500 rounded-full animate-spin"></div>
+            <span className="ml-2 text-gray-500 dark:text-slate-400">Loading symptoms...</span>
+          </div>
+        </div>
+      )}
     </Card>
   );
 }

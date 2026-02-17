@@ -5,7 +5,7 @@ import { useRouter } from 'next/navigation';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/frontend/components/ui/card';
 import { Button } from '@/frontend/components/ui/button';
 import { Input } from '@/frontend/components/ui/input';
-import { Activity, Pill, FileText, User, Plus, Stethoscope, Heart, Thermometer, AlertTriangle, TrendingUp, Calendar } from 'lucide-react';
+import { Activity, Pill, FileText, User, Plus, Stethoscope, Heart, Thermometer, AlertTriangle, TrendingUp, Calendar, MessageSquare } from 'lucide-react';
 import { useToast } from '@/frontend/hooks/use-toast';
 import { Toaster } from '@/frontend/components/ui/toaster';
 import { capitalizeName } from '@/lib/utils';
@@ -53,6 +53,10 @@ interface Symptom {
   severity: number;
   recorded_at: string;
   patient: { name: string; email: string };
+  // Physician response fields
+  physician_response?: string;
+  responded_by_name?: string;
+  responded_at?: string;
 }
 
 function DashboardHeader({ user }: { user: User | null }) {
@@ -97,6 +101,9 @@ export default function PhysicianDashboard() {
   const [prescriptions, setPrescriptions] = useState<Prescription[]>([]);
   const [healthMetrics, setHealthMetrics] = useState<HealthMetric[]>([]);
   const [symptoms, setSymptoms] = useState<Symptom[]>([]);
+  const [respondingTo, setRespondingTo] = useState<string | null>(null);
+  const [responseText, setResponseText] = useState('');
+  const [submittingResponse, setSubmittingResponse] = useState(false);
   const [newPrescription, setNewPrescription] = useState({
     patientEmail: '',
     medicationName: '',
@@ -184,6 +191,51 @@ export default function PhysicianDashboard() {
       }
     } catch (error) {
       console.error('Failed to fetch symptoms:', error);
+    }
+  };
+
+  // Handle responding to a symptom
+  const handleRespondToSymptom = async (symptomId: string) => {
+    if (!responseText.trim()) return;
+    
+    setSubmittingResponse(true);
+    try {
+      const response = await fetch('/api/physician/symptoms/response', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ symptomId, response: responseText }),
+      });
+
+      if (response.ok) {
+        const data = await response.json();
+        // Update the symptom in the list with the response
+        setSymptoms(symptoms.map(s => 
+          s._id === symptomId 
+            ? { 
+                ...s, 
+                physician_response: responseText,
+                responded_by_name: user?.email?.split('@')[0] || 'Physician',
+                responded_at: new Date().toISOString() 
+              } 
+            : s
+        ));
+        setRespondingTo(null);
+        setResponseText('');
+        toast({
+          title: 'Response Sent',
+          description: 'Your response has been sent to the patient.',
+          variant: 'default',
+        });
+      }
+    } catch (error) {
+      console.error('Failed to respond to symptom:', error);
+      toast({
+        title: 'Error',
+        description: 'Failed to send response. Please try again.',
+        variant: 'destructive',
+      });
+    } finally {
+      setSubmittingResponse(false);
     }
   };
 
@@ -592,6 +644,67 @@ export default function PhysicianDashboard() {
                           <p className="text-xs text-gray-400 dark:text-slate-400 mt-1">Severity</p>
                         </div>
                       </div>
+                      
+                      {/* Physician Response Section */}
+                      {symptom.physician_response ? (
+                        <div className="mt-3 pt-3 border-t border-gray-200 dark:border-slate-600">
+                          <div className="bg-emerald-50 dark:bg-emerald-900/20 rounded-lg p-3 border border-emerald-200 dark:border-emerald-800">
+                            <p className="text-xs font-semibold text-emerald-700 dark:text-emerald-400 mb-1">
+                              ✓ Response from {symptom.responded_by_name || 'Physician'}
+                            </p>
+                            <p className="text-sm text-gray-700 dark:text-slate-200">{symptom.physician_response}</p>
+                            {symptom.responded_at && (
+                              <p className="text-xs text-gray-400 dark:text-slate-500 mt-1">
+                                {new Date(symptom.responded_at).toLocaleString()}
+                              </p>
+                            )}
+                          </div>
+                        </div>
+                      ) : respondingTo === symptom._id ? (
+                        <div className="mt-3 pt-3 border-t border-gray-200 dark:border-slate-600">
+                          <div className="space-y-2">
+                            <textarea
+                              className="w-full p-3 text-sm border border-gray-300 dark:border-slate-600 rounded-lg bg-white dark:bg-slate-800 text-gray-800 dark:text-slate-100 focus:ring-2 focus:ring-emerald-500 focus:border-transparent"
+                              placeholder="Type your response to the patient..."
+                              value={responseText}
+                              onChange={(e) => setResponseText(e.target.value)}
+                              rows={2}
+                            />
+                            <div className="flex gap-2">
+                              <Button
+                                size="sm"
+                                onClick={() => handleRespondToSymptom(symptom._id)}
+                                disabled={submittingResponse || !responseText.trim()}
+                                className="bg-emerald-600 hover:bg-emerald-700"
+                              >
+                                {submittingResponse ? 'Sending...' : 'Send Response'}
+                              </Button>
+                              <Button
+                                size="sm"
+                                variant="outline"
+                                onClick={() => {
+                                  setRespondingTo(null);
+                                  setResponseText('');
+                                }}
+                              >
+                                Cancel
+                              </Button>
+                            </div>
+                          </div>
+                        </div>
+                      ) : (
+                        <div className="mt-3 pt-3 border-t border-gray-200 dark:border-slate-600">
+                          <Button
+                            size="sm"
+                            variant="outline"
+                            onClick={() => setRespondingTo(symptom._id)}
+                            className="text-emerald-600 border-emerald-300 hover:bg-emerald-50 dark:border-emerald-700 dark:text-emerald-400 dark:hover:bg-emerald-900/20"
+                          >
+                            <MessageSquare className="w-4 h-4 mr-1" />
+                            Respond to Patient
+                          </Button>
+                        </div>
+                      )}
                     </div>
                   ))}
                 </div>

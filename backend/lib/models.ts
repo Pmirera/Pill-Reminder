@@ -145,6 +145,11 @@ export interface ISymptom extends Document {
   duration_minutes?: number;
   notes?: string;
   recorded_at?: Date;
+  // Physician response fields
+  physician_response?: string;
+  responded_by?: string;
+  responded_by_name?: string;
+  responded_at?: Date;
 }
 const SymptomSchema = new Schema<ISymptom>({
   user: { type: Schema.Types.ObjectId, ref: 'User', required: true },
@@ -154,6 +159,11 @@ const SymptomSchema = new Schema<ISymptom>({
   duration_minutes: Number,
   notes: String,
   recorded_at: { type: Date, default: Date.now },
+  // Physician response fields
+  physician_response: String,
+  responded_by: { type: Schema.Types.ObjectId, ref: 'User' },
+  responded_by_name: String,
+  responded_at: Date,
 });
 export const Symptom = mongoose.models.Symptom || mongoose.model<ISymptom>('Symptom', SymptomSchema);
 

@@ -1,12 +1,12 @@
 'use client';
 
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useState, useCallback } from 'react';
 import { useRouter } from 'next/navigation';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/frontend/components/ui/card';
 import { Button } from '@/frontend/components/ui/button';
 import { Input } from '@/frontend/components/ui/input';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/frontend/components/ui/tabs';
-import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from '@/frontend/components/ui/dialog';
+import AdminDialog from '@/frontend/components/AdminDialog';
 import { Label } from '@/frontend/components/ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/frontend/components/ui/select';
 import { cn, capitalizeName } from '@/lib/utils';
@@ -135,6 +135,26 @@ export default function AdminDashboard() {
   const [isViewDialogOpen, setIsViewDialogOpen] = useState(false);
   const [isEditDialogOpen, setIsEditDialogOpen] = useState(false);
   const [editFormData, setEditFormData] = useState({ name: '', email: '', role: '' });
+  const [editSaving, setEditSaving] = useState(false);
+  const [editError, setEditError] = useState('');
+  const [editSuccess, setEditSuccess] = useState('');
+  
+  // Report generation state
+  const [generatingReport, setGeneratingReport] = useState<string | null>(null);
+
+  // Wrapper to track dialog state changes
+  const handleViewDialogChange = (open: boolean) => {
+    setIsViewDialogOpen(open);
+  };
+
+  const handleEditDialogChange = (open: boolean) => {
+    setIsEditDialogOpen(open);
+    if (!open) {
+      setEditError('');
+      setEditSuccess('');
+      setEditSaving(false);
+    }
+  };
   
   // User registration form state
   const [regFormData, setRegFormData] = useState({ name: '', email: '', password: '', role: 'patient' });
@@ -344,32 +364,351 @@ export default function AdminDashboard() {
   };
 
   // View user details
-  const handleViewUser = (user: SystemUser) => {
+  const handleViewUser = useCallback((user: SystemUser) => {
+    console.log('handleViewUser called with user:', user);
     setSelectedUser(user);
     setIsViewDialogOpen(true);
-  };
+    console.log('Dialog should now be open - state set directly');
+  }, []);
 
   // Open edit dialog
-  const handleEditUser = (user: SystemUser) => {
+  const handleEditUser = useCallback((user: SystemUser) => {
     setSelectedUser(user);
     setEditFormData({ name: user.name, email: user.email, role: user.role });
+    setEditError('');
+    setEditSuccess('');
     setIsEditDialogOpen(true);
-  };
+  }, []);
 
   // Save edited user
   const handleSaveUser = async () => {
     if (!selectedUser) return;
-    
+    setEditError('');
+    setEditSuccess('');
+
+    const name = editFormData.name?.trim();
+    const email = editFormData.email?.trim().toLowerCase();
+    const role = editFormData.role?.trim().toLowerCase();
+
+    if (!name) {
+      setEditError('Name is required.');
+      return;
+    }
+    if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      setEditError('Please enter a valid email address.');
+      return;
+    }
+    if (!['admin', 'physician', 'patient'].includes(role)) {
+      setEditError('Please select a valid role.');
+      return;
+    }
+
+    setEditSaving(true);
     try {
-      // In a real app, you would call an API to update the user
-      console.log('Updating user:', selectedUser._id, editFormData);
+      const response = await fetch('/api/admin/users', {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          userId: selectedUser._id,
+          name,
+          email,
+          role,
+        }),
+      });
+
+      const data = await response.json();
+      if (!response.ok) {
+        throw new Error(data?.error || 'Failed to update user');
+      }
+
+      const updated = data?.user as SystemUser | undefined;
+      if (updated?._id) {
+        setUsers((prev) => prev.map((u) => (u._id === updated._id ? { ...u, ...updated } : u)));
+        setSelectedUser((prev) => (prev?._id === updated._id ? { ...prev, ...updated } : prev));
+      }
+
+      setEditSuccess('User updated successfully.');
       setIsEditDialogOpen(false);
-      alert('User updated successfully!');
-      fetchUsers(); // Refresh the user list
     } catch (error) {
       console.error('Failed to update user:', error);
-      alert('Failed to update user');
+      setEditError(error instanceof Error ? error.message : 'Failed to update user');
+    } finally {
+      setEditSaving(false);
     }
+  };
+
+  // Generate and download reports
+  const generateReport = async (reportType: string, format: 'pdf' | 'csv' | 'print' = 'pdf') => {
+    setGeneratingReport(reportType);
+    try {
+      let data;
+
+      // Fetch data first (common for all formats)
+      switch (reportType) {
+        case 'users':
+          const usersRes = await fetch('/api/admin/users');
+          const usersData = await usersRes.json();
+          // Handle both array and wrapped response
+          data = Array.isArray(usersData) ? usersData : (usersData.users || usersData.data || []);
+          break;
+        case 'prescriptions':
+          const presRes = await fetch('/api/prescriptions');
+          const presData = await presRes.json();
+          data = Array.isArray(presData) ? presData : (presData.prescriptions || presData.data || []);
+          break;
+        case 'analytics':
+          const analyticsRes = await fetch('/api/admin/stats');
+          const analyticsData = await analyticsRes.json();
+          data = Array.isArray(analyticsData) ? analyticsData : (analyticsData.stats || analyticsData.data || analyticsData);
+          break;
+        case 'adherence':
+          const adherenceRes = await fetch('/api/compliance');
+          const adherenceData = await adherenceRes.json();
+          data = Array.isArray(adherenceData) ? adherenceData : (adherenceData.compliance || adherenceData.data || []);
+          break;
+        case 'audit':
+          data = {
+            generated_at: new Date().toISOString(),
+            system: 'Pill Reminder System',
+            note: 'Audit log functionality requires backend implementation'
+          };
+          break;
+        case 'backup':
+          const [users, prescriptions, medications, reminders] = await Promise.all([
+            fetch('/api/admin/users').then(r => r.json()),
+            fetch('/api/prescriptions').then(r => r.json()),
+            fetch('/api/medications').then(r => r.json()),
+            fetch('/api/reminders').then(r => r.json())
+          ]);
+          // Extract arrays from responses
+          const extractArray = (resp: any) => Array.isArray(resp) ? resp : (resp.users || resp.data || resp.prescriptions || resp.medications || resp.reminders || []);
+          data = { 
+            users: extractArray(users), 
+            prescriptions: extractArray(prescriptions), 
+            medications: extractArray(medications), 
+            reminders: extractArray(reminders), 
+            exported_at: new Date().toISOString() 
+          };
+          break;
+        default:
+          throw new Error('Unknown report type');
+      }
+
+      // Handle print mode - open in new window and print
+      if (format === 'print') {
+        const printContent = generatePDFHTML(data, reportType, 'Report');
+        const printWindow = window.open('', '_blank');
+        if (printWindow) {
+          printWindow.document.write(printContent);
+          printWindow.document.close();
+          printWindow.onload = () => {
+            printWindow.print();
+          };
+        }
+        alert(`${reportType.charAt(0).toUpperCase() + reportType.slice(1)} report ready for printing!`);
+        return;
+      }
+
+      // Initialize filename for download modes
+      let filename: string = `${reportType}_report_${new Date().toISOString().split('T')[0]}`;
+      let mimeType: string;
+      let content: string;
+
+      // Generate content based on format
+      if (reportType === 'backup') {
+        // Full backup is always JSON
+        content = JSON.stringify(data, null, 2);
+        mimeType = 'application/json';
+        filename += '.json';
+      } else if (format === 'csv') {
+        // Convert data to CSV
+        content = convertToCSV(data, reportType);
+        mimeType = 'text/csv';
+        filename += '.csv';
+      } else {
+        // Generate PDF as printable HTML
+        content = generatePDFHTML(data, reportType, filename);
+        mimeType = 'text/html';
+        filename += '.html';
+      }
+
+      // Create and download the file
+      const blob = new Blob([content], { type: mimeType });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+
+      alert(`${reportType.charAt(0).toUpperCase() + reportType.slice(1)} report (${format.toUpperCase()}) downloaded successfully!\n\nTo print: Open the file and use Ctrl+P / Cmd+P`);
+    } catch (error) {
+      console.error('Failed to generate report:', error);
+      alert('Failed to generate report. Please try again.');
+    } finally {
+      setGeneratingReport(null);
+    }
+  };
+
+  // Convert JSON data to CSV format
+  const convertToCSV = (data: any, reportType: string): string => {
+    if (!Array.isArray(data)) {
+      // Wrap single object in array
+      data = [data];
+    }
+    
+    if (data.length === 0) return '';
+    
+    // Get all unique keys from all objects
+    const allKeys = new Set<string>();
+    data.forEach((item: any) => {
+      if (item && typeof item === 'object') {
+        Object.keys(item).forEach(key => allKeys.add(key));
+      }
+    });
+    
+    const headers = Array.from(allKeys);
+    const csvRows: string[] = [];
+    
+    // Add header row
+    csvRows.push(headers.join(','));
+    
+    // Add data rows
+    data.forEach((item: any) => {
+      const row = headers.map(header => {
+        const value = item[header];
+        // Handle special values
+        if (value === null || value === undefined) return '';
+        if (typeof value === 'object') return JSON.stringify(value);
+        // Escape quotes and wrap in quotes if contains comma
+        const strValue = String(value);
+        if (strValue.includes(',') || strValue.includes('"') || strValue.includes('\n')) {
+          return `"${strValue.replace(/"/g, '""')}"`;
+        }
+        return strValue;
+      });
+      csvRows.push(row.join(','));
+    });
+    
+    return csvRows.join('\n');
+  };
+
+  // Generate printable HTML for PDF
+  const generatePDFHTML = (data: any, reportType: string, title: string): string => {
+    const reportTitle = reportType.charAt(0).toUpperCase() + reportType.slice(1).replace('_', ' ');
+    const generatedDate = new Date().toLocaleDateString('en-US', { 
+      year: 'numeric', 
+      month: 'long', 
+      day: 'numeric',
+      hour: '2-digit',
+      minute: '2-digit'
+    });
+
+    let tableRows = '';
+    
+    if (Array.isArray(data) && data.length > 0) {
+      // Get headers from first object
+      const headers = Object.keys(data[0]);
+      
+      // Header row
+      tableRows += `<tr style="background-color: #f3f4f6;">`;
+      headers.forEach(header => {
+        tableRows += `<th style="padding: 12px; text-align: left; border-bottom: 2px solid #e5e7eb; font-weight: 600; color: #374151;">${header.replace(/_/g, ' ').replace(/\b\w/g, l => l.toUpperCase())}</th>`;
+      });
+      tableRows += `</tr>`;
+      
+      // Data rows (limit to first 100 for performance)
+      data.slice(0, 100).forEach((item: any, index: number) => {
+        tableRows += `<tr style="${index % 2 === 0 ? 'background-color: #ffffff;' : 'background-color: #f9fafb;'}">`;
+        headers.forEach(header => {
+          const value = item[header];
+          let displayValue = '';
+          if (value === null || value === undefined) {
+            displayValue = '-';
+          } else if (typeof value === 'boolean') {
+            displayValue = value ? 'Yes' : 'No';
+          } else if (typeof value === 'object') {
+            displayValue = JSON.stringify(value).substring(0, 50);
+          } else {
+            displayValue = String(value);
+          }
+          tableRows += `<td style="padding: 10px 12px; border-bottom: 1px solid #e5e7eb; color: #4b5563;">${displayValue}</td>`;
+        });
+        tableRows += `</tr>`;
+      });
+      
+      if (data.length > 100) {
+        tableRows += `<tr><td colspan="${headers.length}" style="padding: 12px; text-align: center; color: #6b7280; font-style: italic;">... and ${data.length - 100} more records (truncated for printing)</td></tr>`;
+      }
+    } else if (data && typeof data === 'object') {
+      // Single object - display as key-value pairs
+      Object.entries(data).forEach(([key, value]) => {
+        let displayValue = '';
+        if (value === null || value === undefined) {
+          displayValue = '-';
+        } else if (typeof value === 'object') {
+          displayValue = JSON.stringify(value, null, 2);
+        } else {
+          displayValue = String(value);
+        }
+        tableRows += `<tr>
+          <td style="padding: 10px 12px; border-bottom: 1px solid #e5e7eb; font-weight: 600; color: #374151; width: 30%;">${key.replace(/_/g, ' ').replace(/\b\w/g, l => l.toUpperCase())}</td>
+          <td style="padding: 10px 12px; border-bottom: 1px solid #e5e7eb; color: #4b5563;">${displayValue}</td>
+        </tr>`;
+      });
+    }
+
+    return `<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>${reportTitle} - Pill Reminder System</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Segoe UI', Arial, sans-serif; padding: 40px; color: #1f2937; }
+    .header { text-align: center; margin-bottom: 30px; padding-bottom: 20px; border-bottom: 2px solid #e5e7eb; }
+    .header h1 { font-size: 28px; color: #111827; margin-bottom: 8px; }
+    .header .subtitle { color: #6b7280; font-size: 14px; }
+    .meta { margin-top: 20px; padding: 15px; background-color: #f9fafb; border-radius: 8px; }
+    .meta p { margin: 5px 0; color: #4b5563; font-size: 13px; }
+    table { width: 100%; border-collapse: collapse; margin-top: 20px; font-size: 13px; }
+    .footer { margin-top: 40px; padding-top: 20px; border-top: 1px solid #e5e7eb; text-align: center; color: #9ca3af; font-size: 12px; }
+    @media print {
+      body { padding: 20px; }
+      .no-print { display: none; }
+    }
+    @page { margin: 1cm; }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <h1>${reportTitle}</h1>
+    <p class="subtitle">Pill Reminder System</p>
+    <div class="meta">
+      <p><strong>Generated:</strong> ${generatedDate}</p>
+      <p><strong>Report Type:</strong> ${reportType}</p>
+      <p><strong>Total Records:</strong> ${Array.isArray(data) ? data.length : 'N/A'}</p>
+    </div>
+  </div>
+  
+  <table>
+    ${tableRows}
+  </table>
+  
+  <div class="footer">
+    <p>This report was automatically generated by the Pill Reminder System Admin Dashboard</p>
+    <p>Page generated on ${generatedDate}</p>
+  </div>
+  
+  <div class="no-print" style="position: fixed; top: 20px; right: 20px;">
+    <button onclick="window.print()" style="padding: 12px 24px; background: #4f46e5; color: white; border: none; border-radius: 6px; cursor: pointer; font-size: 14px;">
+      🖨️ Print Report
+    </button>
+  </div>
+</body>
+</html>`;
   };
 
   // Handle user registration from admin panel
@@ -760,14 +1099,15 @@ export default function AdminDashboard() {
                       </thead>
                       <tbody>
                         {users.map((u, index) => (
-                          <tr key={u._id} className={`border-b hover:bg-slate-50 transition-colors dark:hover:bg-slate-700/50 ${index % 2 === 0 ? 'bg-white dark:bg-slate-800' : 'bg-slate-50/50 dark:bg-slate-800/50'}`}>
+                          <tr 
+                            key={u._id} 
+                            className={`border-b hover:bg-slate-50 transition-colors dark:hover:bg-slate-700/50 ${index % 2 === 0 ? 'bg-white dark:bg-slate-800' : 'bg-slate-50/50 dark:bg-slate-800/50'}`}
+                            onClick={(e) => e.stopPropagation()}
+                          >
                             <td className="py-4 px-6">
-                              <div className="flex items-center gap-3">
-                                <div className="w-10 h-10 bg-gradient-to-br from-slate-500 to-slate-700 rounded-full flex items-center justify-center text-white font-semibold">
-                                  {capitalizeName(u.name)}
-                                </div>
-                                <span className="font-medium text-slate-800 dark:text-slate-200">{capitalizeName(u.name)}</span>
-                              </div>
+                              <span className="font-medium text-slate-800 dark:text-slate-200">
+                                {capitalizeName(u.name)}
+                              </span>
                             </td>
                             <td className="py-4 px-6 text-slate-600 dark:text-slate-300">{u.email}</td>
                             <td className="py-4 px-6">
@@ -789,35 +1129,50 @@ export default function AdminDashboard() {
                             <td className="py-4 px-6 text-slate-600 dark:text-slate-300">
                               {new Date(u.created_at).toLocaleDateString()}
                             </td>
-                            <td className="py-4 px-6 relative">
-                              <div className="flex gap-2 relative z-10">
-                                <Button 
-                                  variant="outline" 
-                                  size="sm"
-                                  className="border-slate-300 hover:bg-slate-100 shadow-sm dark:border-slate-600 dark:hover:bg-slate-700"
-                                  onClick={() => handleViewUser(u)}
+                            <td className="py-4 px-6 relative" onClick={(e) => e.stopPropagation()}>
+                              <div className="flex gap-2 relative z-10 pointer-events-auto">
+                                <button
+                                  type="button"
+                                  className="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 h-9 px-3 border-2 border-slate-400 bg-white text-slate-800 hover:bg-slate-100 hover:text-slate-900 shadow-sm dark:border-slate-500 dark:bg-slate-700 dark:text-slate-100 dark:hover:bg-slate-600 dark:hover:text-white cursor-pointer"
+                                  onClick={(e) => {
+                                    e.preventDefault();
+                                    e.stopPropagation();
+                                    console.log('View button clicked for user:', u.email);
+                                    handleViewUser(u);
+                                  }}
                                 >
-                                  <Eye className="w-4 h-4 mr-1" />
+                                  <Eye className="w-4 h-4" />
                                   View
-                                </Button>
-                                <Button 
-                                  variant="outline" 
-                                  size="sm"
-                                  className="border-slate-300 hover:bg-slate-100 shadow-sm dark:border-slate-600 dark:hover:bg-slate-700"
-                                  onClick={() => handleEditUser(u)}
+                                </button>
+                                <button
+                                  type="button"
+                                  className="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 h-9 px-3 border-2 border-slate-400 bg-white text-slate-800 hover:bg-slate-100 hover:text-slate-900 shadow-sm dark:border-slate-500 dark:bg-slate-700 dark:text-slate-100 dark:hover:bg-slate-600 dark:hover:text-white cursor-pointer"
+                                  onClick={(e) => {
+                                    e.preventDefault();
+                                    e.stopPropagation();
+                                    console.log('Edit button clicked for user:', u.email);
+                                    handleEditUser(u);
+                                  }}
                                 >
-                                  <Edit className="w-4 h-4 mr-1" />
+                                  <Edit className="w-4 h-4" />
                                   Edit
-                                </Button>
-                                <Button
-                                  variant={u.is_active ? 'destructive' : 'default'}
-                                  size="sm"
-                                  onClick={() => toggleUserStatus(u._id, u.is_active)}
-                                  className={u.is_active ? 'shadow-sm' : 'bg-green-600 hover:bg-green-700 text-white shadow-sm'}
+                                </button>
+                                <button
+                                  type="button"
+                                  className={`inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 h-9 px-3 shadow-sm cursor-pointer ${
+                                    u.is_active 
+                                      ? 'bg-red-600 hover:bg-red-700 text-white dark:bg-red-700 dark:hover:bg-red-600' 
+                                      : 'bg-green-600 hover:bg-green-700 text-white dark:bg-green-600 dark:hover:bg-green-700'
+                                  }`}
+                                  onClick={(e) => {
+                                    e.preventDefault();
+                                    e.stopPropagation();
+                                    toggleUserStatus(u._id, u.is_active);
+                                  }}
                                 >
-                                  {u.is_active ? <Lock className="w-4 h-4 mr-1" /> : <Unlock className="w-4 h-4 mr-1" />}
+                                  {u.is_active ? <Lock className="w-4 h-4" /> : <Unlock className="w-4 h-4" />}
                                   {u.is_active ? 'Disable' : 'Enable'}
-                                </Button>
+                                </button>
                               </div>
                             </td>
                           </tr>
@@ -1025,27 +1380,51 @@ export default function AdminDashboard() {
           {/* Reports Tab */}
           <TabsContent value="reports" className="space-y-6">
             <div className="mb-8">
-              <h1 className="text-3xl font-bold text-slate-800 mb-2">Reports & Exports</h1>
-              <p className="text-slate-600">Generate and download system reports</p>
+              <div className="flex items-center justify-between">
+                <div>
+                  <h1 className="text-3xl font-bold text-slate-800 mb-2">Reports & Exports</h1>
+                  <p className="text-slate-600">Generate, print, or download system reports</p>
+                </div>
+              </div>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              <Card className="bg-white shadow-lg border-0 hover:shadow-xl transition-shadow cursor-pointer group">
+              <Card className="bg-white shadow-lg border-0 hover:shadow-xl transition-shadow cursor-pointer group dark:bg-slate-800">
                 <CardContent className="pt-6">
                   <div className="flex items-center gap-4 mb-4">
-                    <div className="w-12 h-12 bg-blue-100 rounded-xl flex items-center justify-center group-hover:bg-blue-500 transition-colors">
-                      <Users className="w-6 h-6 text-blue-500 group-hover:text-white transition-colors" />
+                    <div className="w-12 h-12 bg-blue-100 rounded-xl flex items-center justify-center group-hover:bg-blue-500 transition-colors dark:bg-blue-900/30">
+                      <Users className="w-6 h-6 text-blue-500 group-hover:text-white transition-colors dark:group-hover:text-white" />
                     </div>
                     <div>
-                      <h3 className="font-semibold text-slate-800">User Report</h3>
-                      <p className="text-sm text-slate-500">All registered users</p>
+                      <h3 className="font-semibold text-slate-800 dark:text-slate-200">User Report</h3>
+                      <p className="text-sm text-slate-500 dark:text-slate-400">All registered users</p>
                     </div>
                   </div>
-                  <p className="text-sm text-slate-600 mb-4">Export complete user list with roles, status, and registration dates.</p>
-                  <Button className="w-full bg-slate-800 hover:bg-slate-700">
-                    <Download className="w-4 h-4 mr-2" />
-                    Generate Report
-                  </Button>
+                  <p className="text-sm text-slate-600 mb-4 dark:text-slate-400">Export complete user list with roles, status, and registration dates.</p>
+                  <div className="flex gap-2">
+                    <Button 
+                      className="flex-1 bg-blue-600 hover:bg-blue-700"
+                      onClick={() => generateReport('users', 'print')}
+                      disabled={generatingReport === 'users'}
+                    >
+                      <FileText className="w-4 h-4 mr-1" />
+                      Print
+                    </Button>
+                    <Button 
+                      className="flex-1 bg-slate-800 hover:bg-slate-700 dark:bg-slate-700 dark:hover:bg-slate-600"
+                      onClick={() => generateReport('users', 'pdf')}
+                      disabled={generatingReport === 'users'}
+                    >
+                      PDF
+                    </Button>
+                    <Button 
+                      className="flex-1 bg-emerald-600 hover:bg-emerald-700"
+                      onClick={() => generateReport('users', 'csv')}
+                      disabled={generatingReport === 'users'}
+                    >
+                      CSV
+                    </Button>
+                  </div>
                 </CardContent>
               </Card>
 
@@ -1061,10 +1440,30 @@ export default function AdminDashboard() {
                     </div>
                   </div>
                   <p className="text-sm text-slate-600 mb-4 dark:text-slate-400">Export detailed prescription data including medications and prescriber info.</p>
-                  <Button className="w-full bg-slate-800 hover:bg-slate-700 dark:bg-slate-700 dark:hover:bg-slate-600">
-                    <Download className="w-4 h-4 mr-2" />
-                    Generate Report
-                  </Button>
+                  <div className="flex gap-2">
+                    <Button 
+                      className="flex-1 bg-blue-600 hover:bg-blue-700"
+                      onClick={() => generateReport('prescriptions', 'print')}
+                      disabled={generatingReport === 'prescriptions'}
+                    >
+                      <FileText className="w-4 h-4 mr-1" />
+                      Print
+                    </Button>
+                    <Button 
+                      className="flex-1 bg-slate-800 hover:bg-slate-700 dark:bg-slate-700 dark:hover:bg-slate-600"
+                      onClick={() => generateReport('prescriptions', 'pdf')}
+                      disabled={generatingReport === 'prescriptions'}
+                    >
+                      PDF
+                    </Button>
+                    <Button 
+                      className="flex-1 bg-emerald-600 hover:bg-emerald-700"
+                      onClick={() => generateReport('prescriptions', 'csv')}
+                      disabled={generatingReport === 'prescriptions'}
+                    >
+                      CSV
+                    </Button>
+                  </div>
                 </CardContent>
               </Card>
 
@@ -1080,10 +1479,30 @@ export default function AdminDashboard() {
                     </div>
                   </div>
                   <p className="text-sm text-slate-600 mb-4 dark:text-slate-400">Comprehensive analytics report with charts and trends.</p>
-                  <Button className="w-full bg-slate-800 hover:bg-slate-700 dark:bg-slate-700 dark:hover:bg-slate-600">
-                    <Download className="w-4 h-4 mr-2" />
-                    Generate Report
-                  </Button>
+                  <div className="flex gap-2">
+                    <Button 
+                      className="flex-1 bg-blue-600 hover:bg-blue-700"
+                      onClick={() => generateReport('analytics', 'print')}
+                      disabled={generatingReport === 'analytics'}
+                    >
+                      <FileText className="w-4 h-4 mr-1" />
+                      Print
+                    </Button>
+                    <Button 
+                      className="flex-1 bg-slate-800 hover:bg-slate-700 dark:bg-slate-700 dark:hover:bg-slate-600"
+                      onClick={() => generateReport('analytics', 'pdf')}
+                      disabled={generatingReport === 'analytics'}
+                    >
+                      PDF
+                    </Button>
+                    <Button 
+                      className="flex-1 bg-emerald-600 hover:bg-emerald-700"
+                      onClick={() => generateReport('analytics', 'csv')}
+                      disabled={generatingReport === 'analytics'}
+                    >
+                      CSV
+                    </Button>
+                  </div>
                 </CardContent>
               </Card>
 
@@ -1099,10 +1518,30 @@ export default function AdminDashboard() {
                     </div>
                   </div>
                   <p className="text-sm text-slate-600 mb-4 dark:text-slate-400">Patient adherence rates and missed dose statistics.</p>
-                  <Button className="w-full bg-slate-800 hover:bg-slate-700 dark:bg-slate-700 dark:hover:bg-slate-600">
-                    <Download className="w-4 h-4 mr-2" />
-                    Generate Report
-                  </Button>
+                  <div className="flex gap-2">
+                    <Button 
+                      className="flex-1 bg-blue-600 hover:bg-blue-700"
+                      onClick={() => generateReport('adherence', 'print')}
+                      disabled={generatingReport === 'adherence'}
+                    >
+                      <FileText className="w-4 h-4 mr-1" />
+                      Print
+                    </Button>
+                    <Button 
+                      className="flex-1 bg-slate-800 hover:bg-slate-700 dark:bg-slate-700 dark:hover:bg-slate-600"
+                      onClick={() => generateReport('adherence', 'pdf')}
+                      disabled={generatingReport === 'adherence'}
+                    >
+                      PDF
+                    </Button>
+                    <Button 
+                      className="flex-1 bg-emerald-600 hover:bg-emerald-700"
+                      onClick={() => generateReport('adherence', 'csv')}
+                      disabled={generatingReport === 'adherence'}
+                    >
+                      CSV
+                    </Button>
+                  </div>
                 </CardContent>
               </Card>
 
@@ -1118,10 +1557,30 @@ export default function AdminDashboard() {
                     </div>
                   </div>
                   <p className="text-sm text-slate-600 mb-4 dark:text-slate-400">Complete audit trail of all system activities and changes.</p>
-                  <Button className="w-full bg-slate-800 hover:bg-slate-700 dark:bg-slate-700 dark:hover:bg-slate-600">
-                    <Download className="w-4 h-4 mr-2" />
-                    Generate Report
-                  </Button>
+                  <div className="flex gap-2">
+                    <Button 
+                      className="flex-1 bg-blue-600 hover:bg-blue-700"
+                      onClick={() => generateReport('audit', 'print')}
+                      disabled={generatingReport === 'audit'}
+                    >
+                      <FileText className="w-4 h-4 mr-1" />
+                      Print
+                    </Button>
+                    <Button 
+                      className="flex-1 bg-slate-800 hover:bg-slate-700 dark:bg-slate-700 dark:hover:bg-slate-600"
+                      onClick={() => generateReport('audit', 'pdf')}
+                      disabled={generatingReport === 'audit'}
+                    >
+                      PDF
+                    </Button>
+                    <Button 
+                      className="flex-1 bg-emerald-600 hover:bg-emerald-700"
+                      onClick={() => generateReport('audit', 'csv')}
+                      disabled={generatingReport === 'audit'}
+                    >
+                      CSV
+                    </Button>
+                  </div>
                 </CardContent>
               </Card>
 
@@ -1137,9 +1596,13 @@ export default function AdminDashboard() {
                     </div>
                   </div>
                   <p className="text-sm text-slate-600 mb-4 dark:text-slate-400">Export entire system database for backup or migration.</p>
-                  <Button className="w-full bg-red-600 hover:bg-red-700 dark:bg-red-700 dark:hover:bg-red-600">
+                  <Button 
+                    className="w-full bg-red-600 hover:bg-red-700 dark:bg-red-700 dark:hover:bg-red-600"
+                    onClick={() => generateReport('backup')}
+                    disabled={generatingReport === 'backup'}
+                  >
                     <Download className="w-4 h-4 mr-2" />
-                    Download Backup
+                    {generatingReport === 'backup' ? 'Generating...' : 'Download Backup'}
                   </Button>
                 </CardContent>
               </Card>
@@ -1330,6 +1793,233 @@ export default function AdminDashboard() {
           </TabsContent>
         </Tabs>
       </main>
+
+      {/* DEBUG: Test overlay - Removed */}
+
+      {/* View User Dialog */}
+      <AdminDialog
+        open={isViewDialogOpen}
+        onOpenChange={handleViewDialogChange}
+        title="User Details"
+        description="View detailed information about this user account"
+      >
+        {selectedUser ? (
+          <div className="space-y-6 pt-2">
+            {/* Primary identity row */}
+            <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 rounded-xl border border-slate-200/70 bg-slate-50/60 px-4 py-3 dark:border-slate-700 dark:bg-slate-900/60">
+              <div>
+                <p className="text-xs font-semibold tracking-wide text-slate-500 dark:text-slate-400 uppercase">
+                  Full name
+                </p>
+                <p className="text-lg font-semibold text-slate-900 dark:text-slate-50">
+                  {capitalizeName(selectedUser.name)}
+                </p>
+                <p className="mt-1 text-sm text-slate-600 dark:text-slate-300">
+                  {selectedUser.email}
+                </p>
+              </div>
+              <div className="flex flex-wrap items-center gap-2 md:justify-end">
+                <span
+                  className={`inline-flex items-center rounded-full px-3 py-1 text-xs font-medium ${
+                    selectedUser.role === 'admin'
+                      ? 'bg-slate-900 text-slate-100 dark:bg-slate-100 dark:text-slate-900'
+                      : selectedUser.role === 'physician'
+                      ? 'bg-emerald-600/10 text-emerald-700 border border-emerald-500/40 dark:bg-emerald-500/10 dark:text-emerald-300'
+                      : 'bg-blue-600/10 text-blue-700 border border-blue-500/40 dark:bg-blue-500/10 dark:text-blue-300'
+                  }`}
+                >
+                  {selectedUser.role?.charAt(0).toUpperCase() + selectedUser.role?.slice(1)}
+                </span>
+                <span
+                  className={`inline-flex items-center rounded-full px-3 py-1 text-xs font-medium ${
+                    selectedUser.is_active
+                      ? 'bg-green-600/10 text-green-700 border border-green-500/40 dark:bg-green-500/10 dark:text-green-300'
+                      : 'bg-red-600/10 text-red-700 border border-red-500/40 dark:bg-red-500/10 dark:text-red-300'
+                  }`}
+                >
+                  {selectedUser.is_active ? 'Active' : 'Inactive'}
+                </span>
+              </div>
+            </div>
+
+            {/* Meta information grid */}
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2 border-t border-dashed border-slate-200 dark:border-slate-700">
+              <div className="space-y-1">
+                <p className="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase">
+                  User ID
+                </p>
+                <p className="rounded-md bg-slate-100 px-3 py-1 font-mono text-xs text-slate-800 dark:bg-slate-900 dark:text-slate-200">
+                  {selectedUser._id}
+                </p>
+              </div>
+              <div className="space-y-1">
+                <p className="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase">
+                  Joined
+                </p>
+                <p className="text-sm font-medium text-slate-800 dark:text-slate-100">
+                  {new Date(selectedUser.created_at).toLocaleDateString()}
+                </p>
+                <p className="text-xs text-slate-500 dark:text-slate-400">
+                  Account age helps you understand how long this user has been active on the
+                  platform.
+                </p>
+              </div>
+            </div>
+          </div>
+        ) : (
+          <div className="py-4">
+            <p className="text-slate-600 dark:text-slate-400">No user selected</p>
+          </div>
+        )}
+      </AdminDialog>
+
+      {/* Edit User Dialog */}
+      <AdminDialog
+        open={isEditDialogOpen}
+        onOpenChange={handleEditDialogChange}
+        title="Edit User"
+        description="Update user information. Changes will be saved immediately."
+      >
+        {selectedUser ? (
+          <div className="space-y-6">
+            {/* Context banner */}
+            <div className="rounded-xl border border-slate-200/70 bg-slate-50/60 px-4 py-3 dark:border-slate-700 dark:bg-slate-900/60">
+              <p className="text-xs font-semibold tracking-wide text-slate-500 dark:text-slate-400 uppercase">
+                Editing
+              </p>
+              <p className="text-sm font-semibold text-slate-900 dark:text-slate-50">
+                {capitalizeName(selectedUser.name)} <span className="text-slate-500 dark:text-slate-400 font-normal">•</span>{' '}
+                <span className="text-slate-600 dark:text-slate-300 font-medium">{selectedUser.email}</span>
+              </p>
+              <div className="mt-2 flex flex-wrap gap-2">
+                <span className="inline-flex items-center rounded-full px-3 py-1 text-xs font-medium border border-slate-300/60 text-slate-700 dark:border-slate-600 dark:text-slate-200">
+                  Current role: {selectedUser.role}
+                </span>
+                <span
+                  className={`inline-flex items-center rounded-full px-3 py-1 text-xs font-medium ${
+                    selectedUser.is_active
+                      ? 'bg-green-600/10 text-green-700 border border-green-500/40 dark:bg-green-500/10 dark:text-green-300'
+                      : 'bg-red-600/10 text-red-700 border border-red-500/40 dark:bg-red-500/10 dark:text-red-300'
+                  }`}
+                >
+                  {selectedUser.is_active ? 'Active' : 'Inactive'}
+                </span>
+              </div>
+            </div>
+
+            {/* Inline feedback */}
+            {editError && (
+              <div className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700 dark:border-red-900/50 dark:bg-red-900/20 dark:text-red-300">
+                {editError}
+              </div>
+            )}
+            {editSuccess && (
+              <div className="rounded-xl border border-green-200 bg-green-50 px-4 py-3 text-sm text-green-700 dark:border-green-900/50 dark:bg-green-900/20 dark:text-green-300">
+                {editSuccess}
+              </div>
+            )}
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+            <div className="space-y-2">
+              <Label htmlFor="editName" className="dark:text-slate-300">Full Name</Label>
+              <Input
+                id="editName"
+                type="text"
+                value={editFormData.name}
+                onChange={(e) => setEditFormData({ ...editFormData, name: e.target.value })}
+                className="dark:bg-slate-800 dark:border-slate-600 dark:text-slate-100"
+                disabled={editSaving}
+              />
+              <p className="text-xs text-slate-500 dark:text-slate-400">
+                Use the legal name that should appear in records.
+              </p>
+            </div>
+            <div className="space-y-2">
+              <Label htmlFor="editEmail" className="dark:text-slate-300">Email</Label>
+              <Input
+                id="editEmail"
+                type="email"
+                value={editFormData.email}
+                onChange={(e) => setEditFormData({ ...editFormData, email: e.target.value })}
+                className="dark:bg-slate-800 dark:border-slate-600 dark:text-slate-100"
+                disabled={editSaving}
+              />
+              <p className="text-xs text-slate-500 dark:text-slate-400">
+                Changing email affects login and notifications.
+              </p>
+            </div>
+            <div className="space-y-2 md:col-span-2">
+              <Label htmlFor="editRole" className="dark:text-slate-300">Role</Label>
+              <Select 
+                value={editFormData.role}
+                onValueChange={(value: string) => setEditFormData({ ...editFormData, role: value })}
+                disabled={editSaving}
+              >
+                <SelectTrigger className="dark:bg-slate-800 dark:border-slate-600 dark:text-slate-100">
+                  <SelectValue placeholder="Select role" />
+                </SelectTrigger>
+                <SelectContent className="dark:bg-slate-800 dark:border-slate-600">
+                  <SelectItem 
+                    value="patient" 
+                    className="dark:text-blue-300 dark:hover:bg-blue-900/30 cursor-pointer"
+                  >
+                    <div className="flex items-center gap-2">
+                      <span className="w-2 h-2 rounded-full bg-blue-500"></span>
+                      Patient - Access to patient dashboard
+                    </div>
+                  </SelectItem>
+                  <SelectItem 
+                    value="physician" 
+                    className="dark:text-emerald-300 dark:hover:bg-emerald-900/30 cursor-pointer"
+                  >
+                    <div className="flex items-center gap-2">
+                      <span className="w-2 h-2 rounded-full bg-emerald-500"></span>
+                      Physician - Access to physician dashboard
+                    </div>
+                  </SelectItem>
+                  <SelectItem 
+                    value="admin" 
+                    className="dark:text-slate-300 dark:hover:bg-slate-700 cursor-pointer"
+                  >
+                    <div className="flex items-center gap-2">
+                      <span className="w-2 h-2 rounded-full bg-slate-500"></span>
+                      Admin - Full system access
+                    </div>
+                  </SelectItem>
+                </SelectContent>
+              </Select>
+              <p className="text-xs text-slate-500 dark:text-slate-400">
+                Role controls which dashboard and permissions the user has.
+              </p>
+            </div>
+            </div>
+
+            <div className="flex justify-end gap-3 pt-4 border-t border-slate-200 dark:border-slate-700">
+              <Button 
+                type="button"
+                variant="outline" 
+                onClick={() => handleEditDialogChange(false)}
+                className="border-slate-300 hover:bg-slate-100 dark:border-slate-500 dark:bg-slate-800 dark:hover:bg-slate-700 dark:text-slate-200"
+                disabled={editSaving}
+              >
+                Cancel
+              </Button>
+              <Button 
+                type="button"
+                onClick={handleSaveUser}
+                disabled={editSaving}
+                className="bg-slate-800 hover:bg-slate-700 text-white dark:bg-slate-600 dark:hover:bg-slate-500 disabled:opacity-60"
+              >
+                {editSaving ? 'Saving…' : 'Save Changes'}
+              </Button>
+            </div>
+          </div>
+        ) : (
+          <div className="py-4">
+            <p className="text-slate-600 dark:text-slate-400">No user selected</p>
+          </div>
+        )}
+      </AdminDialog>
     </div>
   );
 }

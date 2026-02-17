@@ -84,8 +84,8 @@ export default function AIChat({ userId, context }: AIChatProps) {
           AI Health Assistant
         </CardTitle>
       </CardHeader>
-      <CardContent className="flex-1 flex flex-col">
-        <div className="flex-1 overflow-y-auto space-y-4 mb-4 p-4 bg-muted/20 dark:bg-slate-800 rounded-lg">
+      <CardContent className="flex-1 flex flex-col overflow-hidden">
+        <div className="flex-1 overflow-y-auto overflow-x-hidden space-y-4 mb-4 p-4 bg-muted/20 dark:bg-slate-800 rounded-lg">
           {messages.length === 0 && (
             <div className="text-center text-muted-foreground dark:text-slate-400 py-8">
               <Bot className="h-12 w-12 mx-auto mb-2 opacity-50" />
@@ -99,13 +99,13 @@ export default function AIChat({ userId, context }: AIChatProps) {
               className={`flex ${message.role === 'user' ? 'justify-end' : 'justify-start'}`}
             >
               <div
-                className={`max-w-[80%] rounded-lg p-3 ${
+                className={`max-w-[80%] rounded-lg p-3 break-words overflow-hidden ${
                   message.role === 'user'
                     ? 'bg-primary text-white dark:bg-primary/90'
                     : 'bg-muted dark:bg-slate-700 dark:text-slate-200'
                 }`}
               >
-                {message.content}
+                <p className="whitespace-pre-wrap break-words">{message.content}</p>
               </div>
             </div>
           ))}

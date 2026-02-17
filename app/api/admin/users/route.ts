@@ -36,17 +36,65 @@ export async function PATCH(request: NextRequest) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
     }
 
-    const { userId, is_active } = await request.json();
+    const body = await request.json();
+    const { userId } = body ?? {};
 
     if (!userId) {
       return NextResponse.json({ error: 'User ID is required' }, { status: 400 });
     }
 
+    if (!Types.ObjectId.isValid(userId)) {
+      return NextResponse.json({ error: 'Invalid user ID' }, { status: 400 });
+    }
+
+    const update: Record<string, any> = {};
+
+    // Backwards-compatible: allow status toggle payload { userId, is_active }
+    if (typeof body.is_active === 'boolean') {
+      update.is_active = body.is_active;
+    }
+
+    // Edit user payload: { userId, name, email, role }
+    if (typeof body.name === 'string') {
+      update.name = body.name.trim();
+    }
+
+    if (typeof body.email === 'string') {
+      update.email = body.email.trim().toLowerCase();
+    }
+
+    if (typeof body.role === 'string') {
+      const role = body.role.trim().toLowerCase();
+      const allowedRoles = new Set(['admin', 'physician', 'patient']);
+      if (!allowedRoles.has(role)) {
+        return NextResponse.json({ error: 'Invalid role' }, { status: 400 });
+      }
+      update.role = role;
+    }
+
+    if (Object.keys(update).length === 0) {
+      return NextResponse.json({ error: 'No updates provided' }, { status: 400 });
+    }
+
+    // If changing email, enforce uniqueness.
+    if (typeof update.email === 'string') {
+      const existing = await User.findOne({
+        email: update.email,
+        _id: { $ne: new Types.ObjectId(userId) },
+      })
+        .select('_id')
+        .lean();
+
+      if (existing) {
+        return NextResponse.json({ error: 'Email is already in use' }, { status: 409 });
+      }
+    }
+
     const user = await User.findByIdAndUpdate(
       userId,
-      { is_active },
-      { new: true }
-    );
+      { $set: update },
+      { new: true, runValidators: true }
+    ).select('name email role is_active created_at');
 
     if (!user) {
       return NextResponse.json({ error: 'User not found' }, { status: 404 });
