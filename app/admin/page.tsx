@@ -1106,7 +1106,7 @@ export default function AdminDashboard() {
                           >
                             <td className="py-4 px-6">
                               <span className="font-medium text-slate-800 dark:text-slate-200">
-                                {capitalizeName(u.name)}
+                                  {capitalizeName(u.name)}
                               </span>
                             </td>
                             <td className="py-4 px-6 text-slate-600 dark:text-slate-300">{u.email}</td>
@@ -1382,7 +1382,7 @@ export default function AdminDashboard() {
             <div className="mb-8">
               <div className="flex items-center justify-between">
                 <div>
-                  <h1 className="text-3xl font-bold text-slate-800 mb-2">Reports & Exports</h1>
+              <h1 className="text-3xl font-bold text-slate-800 mb-2">Reports & Exports</h1>
                   <p className="text-slate-600">Generate, print, or download system reports</p>
                 </div>
               </div>
@@ -1409,7 +1409,7 @@ export default function AdminDashboard() {
                     >
                       <FileText className="w-4 h-4 mr-1" />
                       Print
-                    </Button>
+                  </Button>
                     <Button 
                       className="flex-1 bg-slate-800 hover:bg-slate-700 dark:bg-slate-700 dark:hover:bg-slate-600"
                       onClick={() => generateReport('users', 'pdf')}
@@ -1448,7 +1448,7 @@ export default function AdminDashboard() {
                     >
                       <FileText className="w-4 h-4 mr-1" />
                       Print
-                    </Button>
+                  </Button>
                     <Button 
                       className="flex-1 bg-slate-800 hover:bg-slate-700 dark:bg-slate-700 dark:hover:bg-slate-600"
                       onClick={() => generateReport('prescriptions', 'pdf')}
@@ -1487,7 +1487,7 @@ export default function AdminDashboard() {
                     >
                       <FileText className="w-4 h-4 mr-1" />
                       Print
-                    </Button>
+                  </Button>
                     <Button 
                       className="flex-1 bg-slate-800 hover:bg-slate-700 dark:bg-slate-700 dark:hover:bg-slate-600"
                       onClick={() => generateReport('analytics', 'pdf')}
@@ -1526,7 +1526,7 @@ export default function AdminDashboard() {
                     >
                       <FileText className="w-4 h-4 mr-1" />
                       Print
-                    </Button>
+                  </Button>
                     <Button 
                       className="flex-1 bg-slate-800 hover:bg-slate-700 dark:bg-slate-700 dark:hover:bg-slate-600"
                       onClick={() => generateReport('adherence', 'pdf')}
@@ -1565,7 +1565,7 @@ export default function AdminDashboard() {
                     >
                       <FileText className="w-4 h-4 mr-1" />
                       Print
-                    </Button>
+                  </Button>
                     <Button 
                       className="flex-1 bg-slate-800 hover:bg-slate-700 dark:bg-slate-700 dark:hover:bg-slate-600"
                       onClick={() => generateReport('audit', 'pdf')}
@@ -1713,23 +1713,47 @@ export default function AdminDashboard() {
                             <SelectValue placeholder="Select role" />
                           </div>
                         </SelectTrigger>
-                        <SelectContent>
-                          <SelectItem value="patient">
-                            <div className="flex items-center gap-2">
-                              <User className="w-4 h-4 text-blue-500" />
-                              <span>Patient</span>
+                        <SelectContent className="bg-white border-slate-200 shadow-xl dark:bg-slate-900 dark:border-slate-700">
+                          <SelectItem
+                            value="patient"
+                            className="cursor-pointer py-2.5 pr-3 leading-snug focus:bg-blue-50 focus:text-slate-900 dark:focus:bg-blue-900/25 dark:focus:text-slate-50"
+                          >
+                            <div className="flex flex-col gap-0.5">
+                              <div className="flex items-center gap-2">
+                                <User className="h-4 w-4 text-blue-500" />
+                                <span className="font-medium text-slate-900 dark:text-slate-50">Patient</span>
+                              </div>
+                              <span className="text-xs text-slate-600 dark:text-slate-300">
+                                Access to patient dashboard
+                              </span>
                             </div>
                           </SelectItem>
-                          <SelectItem value="physician">
-                            <div className="flex items-center gap-2">
-                              <Stethoscope className="w-4 h-4 text-emerald-500" />
-                              <span>Physician</span>
+                          <SelectItem
+                            value="physician"
+                            className="cursor-pointer py-2.5 pr-3 leading-snug focus:bg-emerald-50 focus:text-slate-900 dark:focus:bg-emerald-900/25 dark:focus:text-slate-50"
+                          >
+                            <div className="flex flex-col gap-0.5">
+                              <div className="flex items-center gap-2">
+                                <Stethoscope className="h-4 w-4 text-emerald-500" />
+                                <span className="font-medium text-slate-900 dark:text-slate-50">Physician</span>
+                              </div>
+                              <span className="text-xs text-slate-600 dark:text-slate-300">
+                                Access to physician dashboard
+                              </span>
                             </div>
                           </SelectItem>
-                          <SelectItem value="admin">
-                            <div className="flex items-center gap-2">
-                              <Shield className="w-4 h-4 text-violet-500" />
-                              <span>Administrator</span>
+                          <SelectItem
+                            value="admin"
+                            className="cursor-pointer py-2.5 pr-3 leading-snug focus:bg-violet-50 focus:text-slate-900 dark:focus:bg-violet-900/25 dark:focus:text-slate-50"
+                          >
+                            <div className="flex flex-col gap-0.5">
+                              <div className="flex items-center gap-2">
+                                <Shield className="h-4 w-4 text-violet-500" />
+                                <span className="font-medium text-slate-900 dark:text-slate-50">Administrator</span>
+                              </div>
+                              <span className="text-xs text-slate-600 dark:text-slate-300">
+                                Full system access
+                              </span>
                             </div>
                           </SelectItem>
                         </SelectContent>
@@ -1958,32 +1982,47 @@ export default function AdminDashboard() {
                 <SelectTrigger className="dark:bg-slate-800 dark:border-slate-600 dark:text-slate-100">
                   <SelectValue placeholder="Select role" />
                 </SelectTrigger>
-                <SelectContent className="dark:bg-slate-800 dark:border-slate-600">
+                <SelectContent className="bg-white border-slate-200 shadow-xl dark:bg-slate-900 dark:border-slate-700">
                   <SelectItem 
                     value="patient" 
-                    className="dark:text-blue-300 dark:hover:bg-blue-900/30 cursor-pointer"
+                    className="cursor-pointer py-2.5 pr-3 leading-snug focus:bg-blue-50 focus:text-slate-900 dark:focus:bg-blue-900/25 dark:focus:text-slate-50"
                   >
-                    <div className="flex items-center gap-2">
-                      <span className="w-2 h-2 rounded-full bg-blue-500"></span>
-                      Patient - Access to patient dashboard
+                    <div className="flex flex-col gap-0.5">
+                      <div className="flex items-center gap-2">
+                        <span className="h-2 w-2 rounded-full bg-blue-500" />
+                        <span className="font-medium text-slate-900 dark:text-slate-50">Patient</span>
+                      </div>
+                      <span className="text-xs text-slate-600 dark:text-slate-300">
+                        Access to patient dashboard
+                      </span>
                     </div>
                   </SelectItem>
                   <SelectItem 
                     value="physician" 
-                    className="dark:text-emerald-300 dark:hover:bg-emerald-900/30 cursor-pointer"
+                    className="cursor-pointer py-2.5 pr-3 leading-snug focus:bg-emerald-50 focus:text-slate-900 dark:focus:bg-emerald-900/25 dark:focus:text-slate-50"
                   >
-                    <div className="flex items-center gap-2">
-                      <span className="w-2 h-2 rounded-full bg-emerald-500"></span>
-                      Physician - Access to physician dashboard
+                    <div className="flex flex-col gap-0.5">
+                      <div className="flex items-center gap-2">
+                        <span className="h-2 w-2 rounded-full bg-emerald-500" />
+                        <span className="font-medium text-slate-900 dark:text-slate-50">Physician</span>
+                      </div>
+                      <span className="text-xs text-slate-600 dark:text-slate-300">
+                        Access to physician dashboard
+                      </span>
                     </div>
                   </SelectItem>
                   <SelectItem 
                     value="admin" 
-                    className="dark:text-slate-300 dark:hover:bg-slate-700 cursor-pointer"
+                    className="cursor-pointer py-2.5 pr-3 leading-snug focus:bg-slate-100 focus:text-slate-900 dark:focus:bg-slate-800 dark:focus:text-slate-50"
                   >
-                    <div className="flex items-center gap-2">
-                      <span className="w-2 h-2 rounded-full bg-slate-500"></span>
-                      Admin - Full system access
+                    <div className="flex flex-col gap-0.5">
+                      <div className="flex items-center gap-2">
+                        <span className="h-2 w-2 rounded-full bg-slate-500" />
+                        <span className="font-medium text-slate-900 dark:text-slate-50">Admin</span>
+                      </div>
+                      <span className="text-xs text-slate-600 dark:text-slate-300">
+                        Full system access
+                      </span>
                     </div>
                   </SelectItem>
                 </SelectContent>
@@ -1999,7 +2038,7 @@ export default function AdminDashboard() {
                 type="button"
                 variant="outline" 
                 onClick={() => handleEditDialogChange(false)}
-                className="border-slate-300 hover:bg-slate-100 dark:border-slate-500 dark:bg-slate-800 dark:hover:bg-slate-700 dark:text-slate-200"
+                className="border-slate-300 hover:bg-slate-100 text-slate-800 dark:border-slate-500 dark:bg-slate-700 dark:hover:bg-slate-600 dark:text-slate-50"
                 disabled={editSaving}
               >
                 Cancel
