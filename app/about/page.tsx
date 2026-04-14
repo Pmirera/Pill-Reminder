@@ -26,15 +26,15 @@ export default function AboutPage() {
       icon: <Heart className="w-8 h-8" />, 
       title: 'Patient-Centered', 
       desc: 'Your health and wellbeing are at the core of everything we do',
-      color: 'from-red-400 to-rose-500',
+      color: 'from-red-400 to-orange-500',
       bg: 'bg-red-100'
     },
     { 
       icon: <Shield className="w-8 h-8" />, 
       title: 'Secure & Private', 
       desc: 'HIPAA-compliant with enterprise-grade security for your data',
-      color: 'from-violet-400 to-purple-500',
-      bg: 'bg-violet-100'
+      color: 'from-cyan-400 to-teal-500',
+      bg: 'bg-cyan-100'
     },
     { 
       icon: <Brain className="w-8 h-8" />, 
@@ -67,34 +67,34 @@ export default function AboutPage() {
   ];
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-indigo-50 via-purple-50 via-pink-50 to-rose-50 dark:from-slate-950 dark:via-slate-900 dark:to-slate-950 animate-gradient relative overflow-hidden">
+    <div className="min-h-screen bg-gradient-to-br from-cyan-50 via-teal-50 via-emerald-50 to-sky-50 dark:from-slate-950 dark:via-slate-900 dark:to-slate-950 animate-gradient relative overflow-hidden">
       {/* Animated Background Elements */}
       <div className="fixed inset-0 overflow-hidden pointer-events-none">
-        <div className="absolute top-20 left-10 w-72 h-72 bg-gradient-to-br from-violet-400/30 to-purple-500/30 rounded-full blur-3xl animate-float"></div>
-        <div className="absolute top-40 right-20 w-96 h-96 bg-gradient-to-br from-pink-400/30 to-rose-500/30 rounded-full blur-3xl animate-float" style={{ animationDelay: '2s' }}></div>
-        <div className="absolute bottom-20 left-1/4 w-80 h-80 bg-gradient-to-br from-indigo-400/30 to-blue-500/30 rounded-full blur-3xl animate-float" style={{ animationDelay: '4s' }}></div>
-        <div className="absolute top-1/2 right-1/3 w-64 h-64 bg-gradient-to-br from-purple-400/20 to-pink-500/20 rounded-full blur-3xl animate-pulse-glow"></div>
+        <div className="absolute top-20 left-10 w-72 h-72 bg-gradient-to-br from-cyan-400/30 to-teal-500/30 rounded-full blur-3xl animate-float"></div>
+        <div className="absolute top-40 right-20 w-96 h-96 bg-gradient-to-br from-emerald-400/30 to-sky-500/30 rounded-full blur-3xl animate-float" style={{ animationDelay: '2s' }}></div>
+        <div className="absolute bottom-20 left-1/4 w-80 h-80 bg-gradient-to-br from-cyan-400/30 to-sky-500/30 rounded-full blur-3xl animate-float" style={{ animationDelay: '4s' }}></div>
+        <div className="absolute top-1/2 right-1/3 w-64 h-64 bg-gradient-to-br from-teal-400/20 to-emerald-500/20 rounded-full blur-3xl animate-pulse-glow"></div>
       </div>
 
       {/* Navigation */}
       <nav className="sticky top-0 z-50 bg-white/70 backdrop-blur-xl shadow-lg border-b border-white/20 transition-all duration-300">
         <div className="container mx-auto px-4 py-4 flex items-center justify-between">
           <Link href="/" className="flex items-center gap-3 group cursor-pointer">
-            <div className="w-10 h-10 bg-gradient-to-br from-violet-500 via-purple-500 to-pink-500 rounded-xl flex items-center justify-center text-xl shadow-lg transform transition-all duration-300 group-hover:scale-110 group-hover:rotate-6">
+            <div className="w-10 h-10 bg-gradient-to-br from-cyan-500 via-teal-500 to-emerald-500 rounded-xl flex items-center justify-center text-xl shadow-lg transform transition-all duration-300 group-hover:scale-110 group-hover:rotate-6">
               💊
             </div>
-            <span className="text-2xl font-bold bg-gradient-to-r from-violet-600 via-purple-600 to-pink-600 bg-clip-text text-transparent animate-gradient">
+            <span className="text-2xl font-bold bg-gradient-to-r from-cyan-600 via-teal-600 to-emerald-600 bg-clip-text text-transparent animate-gradient">
               MediCare
             </span>
           </Link>
           <div className="flex gap-3">
             <Link href="/">
-              <Button variant="ghost" className="text-gray-700 hover:text-violet-600 hover:bg-gradient-to-r hover:from-violet-50 hover:to-purple-50 transition-all duration-300 font-medium">
+              <Button variant="ghost" className="text-gray-700 hover:text-cyan-600 hover:bg-gradient-to-r hover:from-cyan-50 hover:to-teal-50 transition-all duration-300 font-medium">
                 Home
               </Button>
             </Link>
             <Link href="/login">
-              <Button variant="ghost" className="text-gray-700 hover:text-violet-600 hover:bg-gradient-to-r hover:from-violet-50 hover:to-purple-50 transition-all duration-300 font-medium">
+              <Button variant="ghost" className="text-gray-700 hover:text-cyan-600 hover:bg-gradient-to-r hover:from-cyan-50 hover:to-teal-50 transition-all duration-300 font-medium">
                 Sign In
               </Button>
             </Link>
@@ -124,10 +124,10 @@ export default function AboutPage() {
           <div className="text-center max-w-5xl mx-auto">
             {/* Badge */}
             <div 
-              className={`inline-flex items-center gap-2 px-5 py-2.5 bg-gradient-to-r from-violet-100 via-purple-100 to-pink-100 rounded-full text-violet-700 text-sm font-semibold mb-8 shadow-lg border border-white/50 transform transition-all duration-500 ${mounted ? 'animate-slide-up' : 'opacity-0'}`}
+              className={`inline-flex items-center gap-2 px-5 py-2.5 bg-gradient-to-r from-cyan-100 via-teal-100 to-emerald-100 rounded-full text-cyan-700 text-sm font-semibold mb-8 shadow-lg border border-white/50 transform transition-all duration-500 ${mounted ? 'animate-slide-up' : 'opacity-0'}`}
               style={{ animationDelay: '0.1s' }}
             >
-              <Sparkles className="w-4 h-4 text-violet-500 animate-pulse" />
+              <Sparkles className="w-4 h-4 text-cyan-500 animate-pulse" />
               <span>About MediCare</span>
               <Star className="w-4 h-4 text-yellow-400 fill-yellow-400" />
             </div>
@@ -139,7 +139,7 @@ export default function AboutPage() {
             >
               Transforming Healthcare
               <br />
-              <span className="bg-gradient-to-r from-violet-600 via-purple-600 via-pink-600 to-rose-600 bg-clip-text text-transparent animate-gradient inline-block">
+              <span className="bg-gradient-to-r from-cyan-600 via-teal-600 via-emerald-600 to-sky-600 bg-clip-text text-transparent animate-gradient inline-block">
                 One Dose at a Time
               </span>
             </h1>
@@ -164,10 +164,10 @@ export default function AboutPage() {
               className={`bg-white/90 backdrop-blur-sm rounded-3xl p-10 shadow-2xl border border-white/50 transform transition-all duration-700 ${mounted ? 'animate-slide-up' : 'opacity-0 translate-y-10'}`}
               style={{ animationDelay: '0.2s' }}
             >
-              <div className="w-16 h-16 bg-gradient-to-br from-violet-500 via-purple-500 to-pink-500 rounded-2xl flex items-center justify-center mb-6 shadow-lg">
+              <div className="w-16 h-16 bg-gradient-to-br from-cyan-500 via-teal-500 to-emerald-500 rounded-2xl flex items-center justify-center mb-6 shadow-lg">
                 <Target className="w-8 h-8 text-white" />
               </div>
-              <h2 className="text-3xl font-black mb-4 bg-gradient-to-r from-violet-600 to-pink-600 bg-clip-text text-transparent">
+              <h2 className="text-3xl font-black mb-4 bg-gradient-to-r from-cyan-600 to-emerald-600 bg-clip-text text-transparent">
                 Our Mission
               </h2>
               <p className="text-gray-700 text-lg leading-relaxed">
@@ -195,10 +195,10 @@ export default function AboutPage() {
       </section>
 
       {/* Stats Section */}
-      <section className="py-24 relative bg-gradient-to-br from-violet-100/50 via-purple-100/50 to-pink-100/50 backdrop-blur-sm">
+      <section className="py-24 relative bg-gradient-to-br from-cyan-100/50 via-teal-100/50 to-emerald-100/50 backdrop-blur-sm">
         <div className="container mx-auto px-4">
           <div className="text-center mb-16">
-            <h2 className="text-5xl md:text-6xl font-black mb-6 bg-gradient-to-r from-violet-600 via-purple-600 to-pink-600 bg-clip-text text-transparent">
+            <h2 className="text-5xl md:text-6xl font-black mb-6 bg-gradient-to-r from-cyan-600 via-teal-600 to-emerald-600 bg-clip-text text-transparent">
               Our Impact
             </h2>
             <p className="text-xl text-gray-700 dark:text-slate-200 font-medium">Numbers that speak for themselves</p>
@@ -210,10 +210,10 @@ export default function AboutPage() {
                 className={`group bg-white/90 backdrop-blur-sm rounded-3xl p-8 shadow-xl hover:shadow-2xl border border-white/50 transform transition-all duration-500 hover:-translate-y-3 text-center ${mounted ? 'animate-scale-in' : 'opacity-0 scale-90'}`}
                 style={{ animationDelay: `${0.1 + i * 0.1}s` }}
               >
-                <div className="w-16 h-16 bg-gradient-to-br from-violet-500 via-purple-500 to-pink-500 rounded-2xl flex items-center justify-center mx-auto mb-4 shadow-lg transform group-hover:scale-110 group-hover:rotate-6 transition-all duration-300 text-white">
+                <div className="w-16 h-16 bg-gradient-to-br from-cyan-500 via-teal-500 to-emerald-500 rounded-2xl flex items-center justify-center mx-auto mb-4 shadow-lg transform group-hover:scale-110 group-hover:rotate-6 transition-all duration-300 text-white">
                   {stat.icon}
                 </div>
-                <p className="text-5xl font-black bg-gradient-to-r from-violet-600 to-pink-600 bg-clip-text text-transparent mb-2">
+                <p className="text-5xl font-black bg-gradient-to-r from-cyan-600 to-emerald-600 bg-clip-text text-transparent mb-2">
                   {stat.number}
                 </p>
                 <p className="text-gray-600 dark:text-slate-300 font-semibold text-lg">{stat.label}</p>
@@ -227,7 +227,7 @@ export default function AboutPage() {
       <section className="py-24 relative">
         <div className="container mx-auto px-4">
           <div className="text-center mb-20">
-            <h2 className="text-5xl md:text-6xl font-black mb-6 bg-gradient-to-r from-violet-600 via-purple-600 to-pink-600 bg-clip-text text-transparent">
+            <h2 className="text-5xl md:text-6xl font-black mb-6 bg-gradient-to-r from-cyan-600 via-teal-600 to-emerald-600 bg-clip-text text-transparent">
               Our Core Values
             </h2>
             <p className="text-xl text-gray-700 font-medium max-w-2xl mx-auto">
@@ -251,7 +251,7 @@ export default function AboutPage() {
                   </div>
                 </div>
                 
-                <h3 className="relative z-10 text-2xl font-bold mb-3 text-gray-800 group-hover:text-transparent group-hover:bg-clip-text group-hover:bg-gradient-to-r group-hover:from-violet-600 group-hover:to-pink-600 transition-all duration-500">
+                <h3 className="relative z-10 text-2xl font-bold mb-3 text-gray-800 group-hover:text-transparent group-hover:bg-clip-text group-hover:bg-gradient-to-r group-hover:from-cyan-600 group-hover:to-emerald-600 transition-all duration-500">
                   {value.title}
                 </h3>
                 <p className="relative z-10 text-gray-600 leading-relaxed">{value.desc}</p>
@@ -262,10 +262,10 @@ export default function AboutPage() {
       </section>
 
       {/* Timeline Section */}
-      <section className="py-24 relative bg-gradient-to-br from-violet-100/50 via-purple-100/50 to-pink-100/50 backdrop-blur-sm">
+      <section className="py-24 relative bg-gradient-to-br from-cyan-100/50 via-teal-100/50 to-emerald-100/50 backdrop-blur-sm">
         <div className="container mx-auto px-4">
           <div className="text-center mb-20">
-            <h2 className="text-5xl md:text-6xl font-black mb-6 bg-gradient-to-r from-violet-600 via-purple-600 to-pink-600 bg-clip-text text-transparent">
+            <h2 className="text-5xl md:text-6xl font-black mb-6 bg-gradient-to-r from-cyan-600 via-teal-600 to-emerald-600 bg-clip-text text-transparent">
               Our Journey
             </h2>
             <p className="text-xl text-gray-700 font-medium">Key milestones in our growth</p>
@@ -278,7 +278,7 @@ export default function AboutPage() {
                 style={{ animationDelay: `${0.2 + i * 0.15}s` }}
               >
                 <div className="flex-shrink-0">
-                  <div className="w-24 h-24 bg-gradient-to-br from-violet-500 via-purple-500 to-pink-500 rounded-2xl flex flex-col items-center justify-center text-white shadow-xl">
+                  <div className="w-24 h-24 bg-gradient-to-br from-cyan-500 via-teal-500 to-emerald-500 rounded-2xl flex flex-col items-center justify-center text-white shadow-xl">
                     <span className="text-2xl font-black">{milestone.year}</span>
                   </div>
                 </div>
@@ -296,7 +296,7 @@ export default function AboutPage() {
       <section className="py-24 relative">
         <div className="container mx-auto px-4">
           <div className="text-center mb-20">
-            <h2 className="text-5xl md:text-6xl font-black mb-6 bg-gradient-to-r from-violet-600 via-purple-600 to-pink-600 bg-clip-text text-transparent">
+            <h2 className="text-5xl md:text-6xl font-black mb-6 bg-gradient-to-r from-cyan-600 via-teal-600 to-emerald-600 bg-clip-text text-transparent">
               Why Choose MediCare?
             </h2>
             <p className="text-xl text-gray-700 font-medium">Comprehensive features for complete health management</p>
@@ -315,7 +315,7 @@ export default function AboutPage() {
                 className={`bg-white/90 backdrop-blur-sm rounded-2xl p-6 shadow-lg hover:shadow-xl border border-white/50 transform transition-all duration-300 hover:-translate-y-2 ${mounted ? 'animate-scale-in' : 'opacity-0 scale-90'}`}
                 style={{ animationDelay: `${0.1 + i * 0.05}s` }}
               >
-                <div className="w-12 h-12 bg-gradient-to-br from-violet-500 via-purple-500 to-pink-500 rounded-xl flex items-center justify-center text-white mb-4 shadow-lg">
+                <div className="w-12 h-12 bg-gradient-to-br from-cyan-500 via-teal-500 to-emerald-500 rounded-xl flex items-center justify-center text-white mb-4 shadow-lg">
                   {feature.icon}
                 </div>
                 <h3 className="text-xl font-bold mb-2 text-gray-800">{feature.title}</h3>
@@ -329,7 +329,7 @@ export default function AboutPage() {
       {/* CTA Section */}
       <section className="py-24 relative">
         <div className="container mx-auto px-4">
-          <div className="relative bg-gradient-to-br from-violet-600 via-purple-600 via-pink-600 to-rose-600 rounded-3xl p-16 text-center text-white overflow-hidden shadow-2xl transform hover:scale-[1.02] transition-all duration-500 animate-gradient">
+          <div className="relative bg-gradient-to-br from-cyan-600 via-teal-600 via-emerald-600 to-sky-600 rounded-3xl p-16 text-center text-white overflow-hidden shadow-2xl transform hover:scale-[1.02] transition-all duration-500 animate-gradient">
             {/* Animated Background Decorations */}
             <div className="absolute top-0 left-0 w-96 h-96 bg-white/20 rounded-full blur-3xl -translate-x-1/2 -translate-y-1/2 animate-float"></div>
             <div className="absolute bottom-0 right-0 w-96 h-96 bg-white/20 rounded-full blur-3xl translate-x-1/2 translate-y-1/2 animate-float" style={{ animationDelay: '2s' }}></div>
@@ -345,7 +345,7 @@ export default function AboutPage() {
                 <Link href="/login">
                   <Button 
                     size="lg" 
-                    className="group bg-white text-violet-600 hover:bg-white/95 text-lg px-12 py-8 rounded-full shadow-2xl hover:shadow-white/50 transition-all duration-300 hover:-translate-y-2 hover:scale-105 font-bold"
+                    className="group bg-white text-cyan-600 hover:bg-white/95 text-lg px-12 py-8 rounded-full shadow-2xl hover:shadow-white/50 transition-all duration-300 hover:-translate-y-2 hover:scale-105 font-bold"
                   >
                     Sign In Now
                     <ArrowRight className="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform" />
@@ -359,14 +359,14 @@ export default function AboutPage() {
 
       {/* Footer */}
       <footer className="relative bg-gradient-to-br from-gray-900 via-gray-800 to-gray-900 text-white py-16 border-t border-white/10">
-        <div className="absolute inset-0 bg-gradient-to-r from-violet-500/10 via-purple-500/10 to-pink-500/10"></div>
+        <div className="absolute inset-0 bg-gradient-to-r from-cyan-500/10 via-teal-500/10 to-emerald-500/10"></div>
         <div className="container mx-auto px-4 relative z-10">
           <div className="flex flex-col md:flex-row justify-between items-center gap-8">
             <Link href="/" className="flex items-center gap-3 group cursor-pointer">
-              <div className="w-12 h-12 bg-gradient-to-br from-violet-500 via-purple-500 to-pink-500 rounded-xl flex items-center justify-center text-xl shadow-lg transform transition-all duration-300 group-hover:scale-110 group-hover:rotate-6">
+              <div className="w-12 h-12 bg-gradient-to-br from-cyan-500 via-teal-500 to-emerald-500 rounded-xl flex items-center justify-center text-xl shadow-lg transform transition-all duration-300 group-hover:scale-110 group-hover:rotate-6">
                 💊
               </div>
-              <span className="text-2xl font-black bg-gradient-to-r from-violet-400 via-purple-400 to-pink-400 bg-clip-text text-transparent">
+              <span className="text-2xl font-black bg-gradient-to-r from-cyan-400 via-teal-400 to-emerald-400 bg-clip-text text-transparent">
                 MediCare
               </span>
             </Link>
@@ -375,13 +375,13 @@ export default function AboutPage() {
               <p className="text-sm text-gray-400">Your health, our priority.</p>
             </div>
             <div className="flex gap-6">
-              <Link href="/" className="text-gray-300 hover:text-violet-400 transition-all duration-300 hover:scale-110 font-medium">
+              <Link href="/" className="text-gray-300 hover:text-cyan-400 transition-all duration-300 hover:scale-110 font-medium">
                 Home
               </Link>
-              <Link href="/about" className="text-gray-300 hover:text-purple-400 transition-all duration-300 hover:scale-110 font-medium">
+              <Link href="/about" className="text-gray-300 hover:text-teal-400 transition-all duration-300 hover:scale-110 font-medium">
                 About
               </Link>
-              <Link href="/login" className="text-gray-300 hover:text-pink-400 transition-all duration-300 hover:scale-110 font-medium">
+              <Link href="/login" className="text-gray-300 hover:text-emerald-400 transition-all duration-300 hover:scale-110 font-medium">
                 Login
               </Link>
             </div>

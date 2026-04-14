@@ -398,7 +398,7 @@ export default function AdminDashboard() {
       setEditError('Please enter a valid email address.');
       return;
     }
-    if (!['admin', 'physician', 'patient'].includes(role)) {
+    if (!['admin', 'doctor', 'physician', 'patient'].includes(role)) {
       setEditError('Please select a valid role.');
       return;
     }
@@ -858,18 +858,18 @@ export default function AdminDashboard() {
                 </CardContent>
               </Card>
 
-              <Card className="bg-gradient-to-br from-violet-500 to-purple-600 text-white border-0 shadow-lg hover:shadow-xl transition-shadow dark:from-violet-600 dark:to-purple-700">
+              <Card className="bg-gradient-to-br from-cyan-500 to-teal-600 text-white border-0 shadow-lg hover:shadow-xl transition-shadow dark:from-cyan-600 dark:to-teal-700">
                 <CardContent className="pt-6">
                   <div className="flex items-center justify-between">
                     <div>
-                      <p className="text-violet-100 text-sm font-medium">Total Prescriptions</p>
+                      <p className="text-cyan-100 text-sm font-medium">Total Prescriptions</p>
                       <p className="text-4xl font-bold mt-1">{stats.totalPrescriptions}</p>
                     </div>
                     <div className="w-14 h-14 bg-white/20 backdrop-blur rounded-xl flex items-center justify-center">
                       <BarChart3 className="w-7 h-7" />
                     </div>
                   </div>
-                  <div className="mt-4 flex items-center text-sm text-violet-100 dark:text-violet-200">
+                  <div className="mt-4 flex items-center text-sm text-cyan-100 dark:text-cyan-200">
                     <Calendar className="w-4 h-4 mr-1" />
                     All time
                   </div>
@@ -980,7 +980,7 @@ export default function AdminDashboard() {
               <Card className="bg-white shadow-lg border-0 dark:bg-slate-800">
                 <CardHeader>
                   <CardTitle className="flex items-center gap-2">
-                    <PieChart className="w-5 h-5 text-violet-500" />
+                    <PieChart className="w-5 h-5 text-cyan-500" />
                     Role Distribution
                   </CardTitle>
                   <CardDescription className="dark:text-slate-400">User distribution by role</CardDescription>
@@ -1112,9 +1112,13 @@ export default function AdminDashboard() {
                             <td className="py-4 px-6 text-slate-600 dark:text-slate-300">{u.email}</td>
                             <td className="py-4 px-6">
                               <span className={`px-3 py-1 rounded-full text-xs font-medium ${
-                                u.role === 'admin' ? 'bg-slate-200 text-slate-700 dark:bg-slate-700 dark:text-slate-200' :
-                                u.role === 'physician' ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-900/50 dark:text-emerald-300' :
-                                'bg-blue-100 text-blue-700 dark:bg-blue-900/50 dark:text-blue-300'
+                                u.role === 'admin'
+                                  ? 'bg-slate-200 text-slate-700 dark:bg-slate-700 dark:text-slate-200'
+                                  : u.role === 'doctor'
+                                  ? 'bg-cyan-100 text-cyan-700 dark:bg-cyan-900/50 dark:text-cyan-300'
+                                  : u.role === 'physician'
+                                  ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-900/50 dark:text-emerald-300'
+                                  : 'bg-blue-100 text-blue-700 dark:bg-blue-900/50 dark:text-blue-300'
                               }`}>
                                 {u.role?.charAt(0).toUpperCase() + u.role?.slice(1) || 'Unknown'}
                               </span>
@@ -1470,8 +1474,8 @@ export default function AdminDashboard() {
               <Card className="bg-white shadow-lg border-0 hover:shadow-xl transition-shadow cursor-pointer group dark:bg-slate-800">
                 <CardContent className="pt-6">
                   <div className="flex items-center gap-4 mb-4">
-                    <div className="w-12 h-12 bg-violet-100 rounded-xl flex items-center justify-center group-hover:bg-violet-500 transition-colors dark:bg-violet-900/30">
-                      <BarChart3 className="w-6 h-6 text-violet-500 group-hover:text-white transition-colors dark:group-hover:text-white" />
+                    <div className="w-12 h-12 bg-cyan-100 rounded-xl flex items-center justify-center group-hover:bg-cyan-500 transition-colors dark:bg-cyan-900/30">
+                      <BarChart3 className="w-6 h-6 text-cyan-500 group-hover:text-white transition-colors dark:group-hover:text-white" />
                     </div>
                     <div>
                       <h3 className="font-semibold text-slate-800 dark:text-slate-200">Analytics Summary</h3>
@@ -1613,7 +1617,7 @@ export default function AdminDashboard() {
           <TabsContent value="register" className="space-y-6">
             <div className="mb-8">
               <h1 className="text-3xl font-bold text-slate-800 dark:text-slate-100 mb-2 flex items-center gap-3">
-                <div className="w-10 h-10 bg-gradient-to-br from-violet-500 to-indigo-500 rounded-xl flex items-center justify-center">
+                <div className="w-10 h-10 bg-gradient-to-br from-cyan-500 to-teal-500 rounded-xl flex items-center justify-center">
                   <UserPlus className="w-5 h-5 text-white" />
                 </div>
                 Register New User
@@ -1622,11 +1626,11 @@ export default function AdminDashboard() {
             </div>
 
             <Card className="bg-white shadow-xl border-0 overflow-hidden dark:bg-slate-800">
-              <div className="h-2 bg-gradient-to-r from-violet-500 via-purple-500 to-indigo-500"></div>
+              <div className="h-2 bg-gradient-to-r from-cyan-500 via-teal-500 to-sky-500"></div>
               <CardHeader className="pb-4">
                 <CardTitle className="flex items-center gap-2 text-xl dark:text-slate-100">
-                  <div className="w-8 h-8 bg-violet-100 rounded-lg flex items-center justify-center dark:bg-violet-900/30">
-                    <UserPlus className="w-4 h-4 text-violet-600 dark:text-violet-400" />
+                  <div className="w-8 h-8 bg-cyan-100 rounded-lg flex items-center justify-center dark:bg-cyan-900/30">
+                    <UserPlus className="w-4 h-4 text-cyan-600 dark:text-cyan-400" />
                   </div>
                   User Registration
                 </CardTitle>
@@ -1639,7 +1643,7 @@ export default function AdminDashboard() {
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                     <div className="space-y-2">
                       <Label htmlFor="regName" className="text-sm font-semibold text-slate-700 dark:text-slate-300 flex items-center gap-2">
-                        <User className="w-4 h-4 text-violet-500" />
+                        <User className="w-4 h-4 text-cyan-500" />
                         Full Name
                       </Label>
                       <div className="relative">
@@ -1657,7 +1661,7 @@ export default function AdminDashboard() {
                     </div>
                     <div className="space-y-2">
                       <Label htmlFor="regEmail" className="text-sm font-semibold text-slate-700 dark:text-slate-300 flex items-center gap-2">
-                        <Mail className="w-4 h-4 text-violet-500" />
+                        <Mail className="w-4 h-4 text-cyan-500" />
                         Email Address
                       </Label>
                       <div className="relative">
@@ -1678,7 +1682,7 @@ export default function AdminDashboard() {
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                     <div className="space-y-2">
                       <Label htmlFor="regPassword" className="text-sm font-semibold text-slate-700 dark:text-slate-300 flex items-center gap-2">
-                        <Lock className="w-4 h-4 text-violet-500" />
+                        <Lock className="w-4 h-4 text-cyan-500" />
                         Password
                       </Label>
                       <div className="relative">
@@ -1698,7 +1702,7 @@ export default function AdminDashboard() {
                     </div>
                     <div className="space-y-2">
                       <Label htmlFor="regRole" className="text-sm font-semibold text-slate-700 dark:text-slate-300 flex items-center gap-2">
-                        <Shield className="w-4 h-4 text-violet-500" />
+                        <Shield className="w-4 h-4 text-cyan-500" />
                         Account Type
                       </Label>
                       <Select 
@@ -1708,8 +1712,9 @@ export default function AdminDashboard() {
                         <SelectTrigger className="h-11 bg-slate-50 border-slate-200 focus:border-violet-500 focus:ring-violet-500 dark:bg-slate-700 dark:border-slate-600 dark:text-white">
                           <div className="flex items-center gap-2">
                             {regFormData.role === 'patient' && <User className="w-4 h-4 text-blue-500" />}
+                            {regFormData.role === 'doctor' && <Stethoscope className="w-4 h-4 text-cyan-500" />}
                             {regFormData.role === 'physician' && <Stethoscope className="w-4 h-4 text-emerald-500" />}
-                            {regFormData.role === 'admin' && <Shield className="w-4 h-4 text-violet-500" />}
+                            {regFormData.role === 'admin' && <Shield className="w-4 h-4 text-cyan-500" />}
                             <SelectValue placeholder="Select role" />
                           </div>
                         </SelectTrigger>
@@ -1729,6 +1734,20 @@ export default function AdminDashboard() {
                             </div>
                           </SelectItem>
                           <SelectItem
+                            value="doctor"
+                            className="cursor-pointer py-2.5 pr-3 leading-snug focus:bg-cyan-50 focus:text-slate-900 dark:focus:bg-cyan-900/25 dark:focus:text-slate-50"
+                          >
+                            <div className="flex flex-col gap-0.5">
+                              <div className="flex items-center gap-2">
+                                <Stethoscope className="h-4 w-4 text-cyan-500" />
+                                <span className="font-medium text-slate-900 dark:text-slate-50">Doctor</span>
+                              </div>
+                              <span className="text-xs text-slate-600 dark:text-slate-300">
+                                Performs diagnosis and forwards reports to physicians
+                              </span>
+                            </div>
+                          </SelectItem>
+                          <SelectItem
                             value="physician"
                             className="cursor-pointer py-2.5 pr-3 leading-snug focus:bg-emerald-50 focus:text-slate-900 dark:focus:bg-emerald-900/25 dark:focus:text-slate-50"
                           >
@@ -1744,11 +1763,11 @@ export default function AdminDashboard() {
                           </SelectItem>
                           <SelectItem
                             value="admin"
-                            className="cursor-pointer py-2.5 pr-3 leading-snug focus:bg-violet-50 focus:text-slate-900 dark:focus:bg-violet-900/25 dark:focus:text-slate-50"
+                            className="cursor-pointer py-2.5 pr-3 leading-snug focus:bg-cyan-50 focus:text-slate-900 dark:focus:bg-cyan-900/25 dark:focus:text-slate-50"
                           >
                             <div className="flex flex-col gap-0.5">
                               <div className="flex items-center gap-2">
-                                <Shield className="h-4 w-4 text-violet-500" />
+                                <Shield className="h-4 w-4 text-cyan-500" />
                                 <span className="font-medium text-slate-900 dark:text-slate-50">Administrator</span>
                               </div>
                               <span className="text-xs text-slate-600 dark:text-slate-300">
@@ -1784,7 +1803,7 @@ export default function AdminDashboard() {
                     <Button 
                       type="submit" 
                       disabled={regLoading}
-                      className="h-11 px-8 bg-gradient-to-r from-violet-500 to-indigo-500 hover:from-violet-600 hover:to-indigo-600 text-white font-semibold shadow-lg hover:shadow-xl transition-all"
+                      className="h-11 px-8 bg-gradient-to-r from-cyan-500 to-teal-500 hover:from-cyan-600 hover:to-teal-600 text-white font-semibold shadow-lg hover:shadow-xl transition-all"
                     >
                       {regLoading ? (
                         <span className="flex items-center gap-2">
@@ -1994,6 +2013,20 @@ export default function AdminDashboard() {
                       </div>
                       <span className="text-xs text-slate-600 dark:text-slate-300">
                         Access to patient dashboard
+                      </span>
+                    </div>
+                  </SelectItem>
+                  <SelectItem
+                    value="doctor"
+                    className="cursor-pointer py-2.5 pr-3 leading-snug focus:bg-cyan-50 focus:text-slate-900 dark:focus:bg-cyan-900/25 dark:focus:text-slate-50"
+                  >
+                    <div className="flex flex-col gap-0.5">
+                      <div className="flex items-center gap-2">
+                        <span className="h-2 w-2 rounded-full bg-cyan-500" />
+                        <span className="font-medium text-slate-900 dark:text-slate-50">Doctor</span>
+                      </div>
+                      <span className="text-xs text-slate-600 dark:text-slate-300">
+                        Performs diagnosis and forwards reports to physicians
                       </span>
                     </div>
                   </SelectItem>

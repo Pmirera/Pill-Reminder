@@ -15,10 +15,10 @@ interface RemindersManagerProps {
 }
 
 const dayConfig = [
-  { abbrev: 'sun', full: 'Sunday', short: 'Sun', color: 'from-red-500 to-pink-600', bg: 'bg-red-100', text: 'text-red-700', border: 'border-red-200' },
-  { abbrev: 'mon', full: 'Monday', short: 'Mon', color: 'from-pink-500 to-rose-600', bg: 'bg-rose-100', text: 'text-rose-700', border: 'border-rose-200' },
-  { abbrev: 'tue', full: 'Tuesday', short: 'Tue', color: 'from-purple-500 to-violet-600', bg: 'bg-purple-100', text: 'text-purple-700', border: 'border-purple-200' },
-  { abbrev: 'wed', full: 'Wednesday', short: 'Wed', color: 'from-indigo-500 to-blue-600', bg: 'bg-indigo-100', text: 'text-indigo-700', border: 'border-indigo-200' },
+  { abbrev: 'sun', full: 'Sunday', short: 'Sun', color: 'from-red-500 to-orange-600', bg: 'bg-red-100', text: 'text-red-700', border: 'border-red-200' },
+  { abbrev: 'mon', full: 'Monday', short: 'Mon', color: 'from-orange-500 to-amber-600', bg: 'bg-amber-100', text: 'text-amber-700', border: 'border-amber-200' },
+  { abbrev: 'tue', full: 'Tuesday', short: 'Tue', color: 'from-cyan-500 to-teal-600', bg: 'bg-cyan-100', text: 'text-cyan-700', border: 'border-cyan-200' },
+  { abbrev: 'wed', full: 'Wednesday', short: 'Wed', color: 'from-teal-500 to-sky-600', bg: 'bg-teal-100', text: 'text-teal-700', border: 'border-teal-200' },
   { abbrev: 'thu', full: 'Thursday', short: 'Thu', color: 'from-cyan-500 to-teal-600', bg: 'bg-cyan-100', text: 'text-cyan-700', border: 'border-cyan-200' },
   { abbrev: 'fri', full: 'Friday', short: 'Fri', color: 'from-emerald-500 to-green-600', bg: 'bg-emerald-100', text: 'text-emerald-700', border: 'border-emerald-200' },
   { abbrev: 'sat', full: 'Saturday', short: 'Sat', color: 'from-amber-500 to-orange-600', bg: 'bg-amber-100', text: 'text-amber-700', border: 'border-amber-200' },
@@ -186,7 +186,7 @@ export default function RemindersManager({ medicationId, medicationName, onRemin
           <Button 
             type="submit" 
             disabled={loading || !daysOfWeek}
-            className={`w-full h-11 bg-gradient-to-r from-violet-500 to-indigo-500 hover:from-violet-600 hover:to-indigo-600 text-white font-semibold shadow-lg hover:shadow-xl transition-all`}
+            className={`w-full h-11 bg-gradient-to-r from-cyan-500 to-teal-500 hover:from-cyan-600 hover:to-teal-600 text-white font-semibold shadow-lg hover:shadow-xl transition-all`}
           >
             {loading ? (
               <span className="flex items-center gap-2">

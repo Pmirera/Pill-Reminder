@@ -54,7 +54,7 @@ export default function TestAIPage() {
     <div className="min-h-screen bg-background p-8">
       <div className="max-w-2xl mx-auto">
         <div className="text-center mb-8">
-          <Sparkles className="h-12 w-12 mx-auto mb-4 text-purple-500" />
+          <Sparkles className="h-12 w-12 mx-auto mb-4 text-teal-500" />
           <h1 className="text-3xl font-bold">Test Groq AI Integration</h1>
           <p className="text-muted-foreground mt-2">
             Ask a health-related question to test if the AI is working
@@ -116,7 +116,7 @@ export default function TestAIPage() {
               href="https://console.groq.com" 
               target="_blank" 
               rel="noopener noreferrer"
-              className="text-purple-500 hover:underline ml-1"
+              className="text-teal-500 hover:underline ml-1"
             >
               console.groq.com
             </a>

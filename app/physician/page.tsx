@@ -59,6 +59,15 @@ interface Symptom {
   responded_at?: string;
 }
 
+interface DoctorReportItem {
+  _id: string;
+  patient: { name: string; email: string };
+  doctor: { name: string; email: string };
+  chiefComplaint: string;
+  assessment: string;
+  created_at: string;
+}
+
 function DashboardHeader({ user }: { user: User | null }) {
   const userDisplayName = user?.email?.split('@')[0] || 'Physician';
   return (
@@ -101,6 +110,7 @@ export default function PhysicianDashboard() {
   const [prescriptions, setPrescriptions] = useState<Prescription[]>([]);
   const [healthMetrics, setHealthMetrics] = useState<HealthMetric[]>([]);
   const [symptoms, setSymptoms] = useState<Symptom[]>([]);
+  const [doctorReports, setDoctorReports] = useState<DoctorReportItem[]>([]);
   const [respondingTo, setRespondingTo] = useState<string | null>(null);
   const [responseText, setResponseText] = useState('');
   const [submittingResponse, setSubmittingResponse] = useState(false);
@@ -138,6 +148,7 @@ export default function PhysicianDashboard() {
       fetchPrescriptions();
       fetchPatientHealthMetrics();
       fetchPatientSymptoms();
+      fetchDoctorReports();
     } catch (error) {
       console.error('Auth verification failed:', error);
       router.push('/login');
@@ -191,6 +202,18 @@ export default function PhysicianDashboard() {
       }
     } catch (error) {
       console.error('Failed to fetch symptoms:', error);
+    }
+  };
+
+  const fetchDoctorReports = async () => {
+    try {
+      const response = await fetch('/api/physician/reports');
+      if (response.ok) {
+        const data = await response.json();
+        setDoctorReports(data.reports || []);
+      }
+    } catch (error) {
+      console.error('Failed to fetch doctor reports:', error);
     }
   };
 
@@ -334,11 +357,11 @@ export default function PhysicianDashboard() {
             </CardContent>
           </Card>
 
-          <Card className="bg-gradient-to-br from-violet-500 to-purple-600 text-white border-0 shadow-lg">
+          <Card className="bg-gradient-to-br from-cyan-500 to-teal-600 text-white border-0 shadow-lg">
             <CardContent className="pt-6">
               <div className="flex items-center justify-between">
                 <div>
-                  <p className="text-violet-100 text-sm font-medium">Total Rx</p>
+                  <p className="text-cyan-100 text-sm font-medium">Total Rx</p>
                   <p className="text-4xl font-bold mt-1">{prescriptions.length}</p>
                 </div>
                 <div className="w-14 h-14 bg-white/20 backdrop-blur rounded-xl flex items-center justify-center">
@@ -466,14 +489,14 @@ export default function PhysicianDashboard() {
           </Card>
 
           <Card className="col-span-1 lg:col-span-2 shadow-xl border-0 dark:bg-slate-900 dark:border-slate-800">
-            <div className="bg-gradient-to-r from-violet-600 to-purple-600 text-white p-6">
+            <div className="bg-gradient-to-r from-cyan-600 to-teal-600 text-white p-6">
               <CardTitle className="text-lg flex items-center gap-3">
                 <div className="w-10 h-10 bg-white/20 backdrop-blur rounded-lg flex items-center justify-center">
                   <FileText className="w-5 h-5" />
                 </div>
                 Recent Prescriptions
               </CardTitle>
-              <CardDescription className="text-violet-100 mt-1">Prescriptions you've made</CardDescription>
+              <CardDescription className="text-cyan-100 mt-1">Prescriptions you've made</CardDescription>
             </div>
             <CardContent className="pt-6">
               {prescriptions.length === 0 ? (
@@ -486,11 +509,11 @@ export default function PhysicianDashboard() {
                   {prescriptions.slice(0, 6).map((rx) => (
                     <div
                       key={rx._id}
-                      className="p-4 bg-gradient-to-r from-violet-50 to-purple-50 dark:from-slate-800 dark:to-slate-900 rounded-xl border border-violet-200 dark:border-slate-700"
+                      className="p-4 bg-gradient-to-r from-cyan-50 to-teal-50 dark:from-slate-800 dark:to-slate-900 rounded-xl border border-cyan-200 dark:border-slate-700"
                     >
                       <div className="flex justify-between items-start">
                         <div>
-                          <p className="font-semibold text-violet-700 dark:text-violet-200">{rx.medication_name}</p>
+                          <p className="font-semibold text-cyan-700 dark:text-cyan-200">{rx.medication_name}</p>
                           <p className="text-sm text-gray-600 dark:text-slate-200">{rx.dosage} - {rx.frequency}</p>
                           <p className="text-sm text-gray-500 dark:text-slate-300 mt-1">Patient: {capitalizeName(rx.patient?.name)}</p>
                         </div>
@@ -512,6 +535,102 @@ export default function PhysicianDashboard() {
           </Card>
         </div>
 
+        {/* Doctor Reports from initial assessments */}
+        <div className="mt-8">
+          <h2 className="text-2xl font-bold text-gray-800 mb-4 flex items-center gap-2 dark:text-slate-50">
+            <FileText className="w-6 h-6 text-emerald-500" />
+            Doctor Clinical Reports
+          </h2>
+          <Card className="shadow-xl border-0 dark:bg-slate-900 dark:border-slate-800">
+            <div className="bg-gradient-to-r from-emerald-600 to-teal-600 text-white p-6">
+              <CardTitle className="text-lg flex items-center gap-3">
+                <div className="w-10 h-10 bg-white/20 backdrop-blur rounded-lg flex items-center justify-center">
+                  <Stethoscope className="w-5 h-5" />
+                </div>
+                Reports Awaiting Prescription
+              </CardTitle>
+              <CardDescription className="text-emerald-100 mt-1">
+                Review the doctor&apos;s assessment before creating or updating prescriptions.
+              </CardDescription>
+            </div>
+            <CardContent className="pt-6">
+              {doctorReports.length === 0 ? (
+                <div className="text-center py-8">
+                  <FileText className="w-12 h-12 text-gray-300 mx-auto mb-3" />
+                  <p className="text-gray-500 dark:text-slate-400">
+                    No clinical reports from doctors yet.
+                  </p>
+                  <p className="text-sm text-gray-400 dark:text-slate-500">
+                    Once doctors submit reports for your patients, they will appear here.
+                  </p>
+                </div>
+              ) : (
+                <div className="space-y-3 max-h-[26rem] overflow-y-auto">
+                  {doctorReports.map((report) => (
+                    <div
+                      key={report._id}
+                      className="p-4 rounded-xl border border-emerald-200 bg-gradient-to-r from-emerald-50 to-teal-50 dark:border-emerald-700 dark:from-slate-900 dark:to-slate-900"
+                    >
+                      <div className="flex justify-between items-start gap-4">
+                        <div className="space-y-1">
+                          <p className="text-xs font-semibold text-emerald-700 dark:text-emerald-300 uppercase tracking-wide">
+                            Patient
+                          </p>
+                          <p className="text-sm font-semibold text-gray-900 dark:text-slate-100">
+                            {report.patient?.name}
+                          </p>
+                          <p className="text-xs text-gray-600 dark:text-slate-400">
+                            {report.patient?.email}
+                          </p>
+                        </div>
+                        <div className="space-y-1 text-right">
+                          <p className="text-xs font-semibold text-emerald-700 dark:text-emerald-300 uppercase tracking-wide">
+                            Doctor
+                          </p>
+                          <p className="text-sm font-semibold text-gray-900 dark:text-slate-100">
+                            {report.doctor?.name}
+                          </p>
+                          <p className="text-xs text-gray-600 dark:text-slate-400">
+                            {report.doctor?.email}
+                          </p>
+                        </div>
+                      </div>
+                      <div className="mt-3 space-y-1">
+                        <p className="text-xs font-semibold text-gray-500 dark:text-slate-400 uppercase">
+                          Chief Complaint
+                        </p>
+                        <p className="text-sm text-gray-800 dark:text-slate-100">
+                          {report.chiefComplaint}
+                        </p>
+                      </div>
+                      <div className="mt-2 space-y-1">
+                        <p className="text-xs font-semibold text-gray-500 dark:text-slate-400 uppercase">
+                          Assessment
+                        </p>
+                        <p className="text-sm text-gray-800 dark:text-slate-100 line-clamp-3">
+                          {report.assessment}
+                        </p>
+                      </div>
+                      <div className="mt-3 flex items-center justify-between text-xs text-gray-500 dark:text-slate-400">
+                        <span>
+                          Created:{' '}
+                          {new Date(report.created_at).toLocaleString(undefined, {
+                            year: 'numeric',
+                            month: 'short',
+                            day: 'numeric',
+                            hour: '2-digit',
+                            minute: '2-digit',
+                          })}
+                        </span>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </CardContent>
+          </Card>
+        </div>
+
         {/* Patient Health Metrics */}
         <div className="mt-8">
           <h2 className="text-2xl font-bold text-gray-800 mb-4 flex items-center gap-2">
@@ -519,7 +638,7 @@ export default function PhysicianDashboard() {
             Patient Health Metrics
           </h2>
           <Card className="shadow-xl border-0 dark:bg-slate-900 dark:border-slate-800">
-            <div className="bg-gradient-to-r from-red-500 to-pink-500 text-white p-6">
+            <div className="bg-gradient-to-r from-red-500 to-orange-500 text-white p-6">
               <CardTitle className="text-lg flex items-center gap-3">
                 <div className="w-10 h-10 bg-white/20 backdrop-blur rounded-lg flex items-center justify-center">
                   <TrendingUp className="w-5 h-5" />
@@ -540,7 +659,7 @@ export default function PhysicianDashboard() {
                   {healthMetrics.slice(0, 9).map((metric) => (
                     <div
                       key={metric._id}
-                      className="p-4 bg-gradient-to-br from-red-50 to-pink-50 dark:from-slate-800 dark:to-slate-900 rounded-xl border border-red-200 dark:border-slate-700"
+                      className="p-4 bg-gradient-to-br from-red-50 to-orange-50 dark:from-slate-800 dark:to-slate-900 rounded-xl border border-red-200 dark:border-slate-700"
                     >
                       <div className="flex items-center justify-between mb-2">
                         <div className="flex items-center gap-2">

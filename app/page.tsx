@@ -47,9 +47,9 @@ export default function LandingPage() {
   const features = [
     { icon: <Zap className="w-6 h-6" />, title: 'Smart Reminders', desc: 'AI-optimized notifications based on your daily patterns', color: 'from-amber-400 to-orange-500', bg: 'bg-amber-100' },
     { icon: <TrendingUp className="w-6 h-6" />, title: 'Health Analytics', desc: 'Track vitals with intelligent trend analysis', color: 'from-emerald-400 to-green-500', bg: 'bg-emerald-100' },
-    { icon: <Shield className="w-6 h-6" />, title: 'Drug Insights', desc: 'Get warned about drug interactions', color: 'from-violet-400 to-purple-500', bg: 'bg-violet-100' },
+    { icon: <Shield className="w-6 h-6" />, title: 'Drug Insights', desc: 'Get warned about drug interactions', color: 'from-cyan-400 to-teal-500', bg: 'bg-cyan-100' },
     { icon: <Brain className="w-6 h-6" />, title: 'AI Predictions', desc: 'ML-powered adherence predictions', color: 'from-blue-400 to-cyan-500', bg: 'bg-blue-100' },
-    { icon: <Bell className="w-6 h-6" />, title: 'Never Miss a Dose', desc: 'Timely reminders you can count on', color: 'from-pink-400 to-rose-500', bg: 'bg-pink-100' },
+    { icon: <Bell className="w-6 h-6" />, title: 'Never Miss a Dose', desc: 'Timely reminders you can count on', color: 'from-emerald-400 to-sky-500', bg: 'bg-emerald-100' },
     { icon: <Heart className="w-6 h-6" />, title: 'Health Tracking', desc: 'Monitor your wellness journey', color: 'from-red-400 to-red-500', bg: 'bg-red-100' },
   ];
 
@@ -69,34 +69,34 @@ export default function LandingPage() {
   ];
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-indigo-50 via-purple-50 via-pink-50 to-rose-50 dark:from-slate-950 dark:via-slate-900 dark:to-slate-950 animate-gradient relative overflow-hidden">
+    <div className="min-h-screen bg-gradient-to-br from-cyan-50 via-teal-50 via-emerald-50 to-sky-50 dark:from-slate-950 dark:via-slate-900 dark:to-slate-950 animate-gradient relative overflow-hidden">
       {/* Animated Background Elements */}
       <div className="fixed inset-0 overflow-hidden pointer-events-none">
-        <div className="absolute top-20 left-10 w-72 h-72 bg-gradient-to-br from-violet-400/30 to-purple-500/30 rounded-full blur-3xl animate-float"></div>
-        <div className="absolute top-40 right-20 w-96 h-96 bg-gradient-to-br from-pink-400/30 to-rose-500/30 rounded-full blur-3xl animate-float" style={{ animationDelay: '2s' }}></div>
-        <div className="absolute bottom-20 left-1/4 w-80 h-80 bg-gradient-to-br from-indigo-400/30 to-blue-500/30 rounded-full blur-3xl animate-float" style={{ animationDelay: '4s' }}></div>
-        <div className="absolute top-1/2 right-1/3 w-64 h-64 bg-gradient-to-br from-purple-400/20 to-pink-500/20 rounded-full blur-3xl animate-pulse-glow"></div>
+        <div className="absolute top-20 left-10 w-72 h-72 bg-gradient-to-br from-cyan-400/30 to-teal-500/30 rounded-full blur-3xl animate-float"></div>
+        <div className="absolute top-40 right-20 w-96 h-96 bg-gradient-to-br from-emerald-400/30 to-sky-500/30 rounded-full blur-3xl animate-float" style={{ animationDelay: '2s' }}></div>
+        <div className="absolute bottom-20 left-1/4 w-80 h-80 bg-gradient-to-br from-cyan-400/30 to-blue-500/30 rounded-full blur-3xl animate-float" style={{ animationDelay: '4s' }}></div>
+        <div className="absolute top-1/2 right-1/3 w-64 h-64 bg-gradient-to-br from-teal-400/20 to-cyan-500/20 rounded-full blur-3xl animate-pulse-glow"></div>
       </div>
 
       {/* Navigation */}
       <nav className="sticky top-0 z-50 bg-white/70 dark:bg-slate-900/80 backdrop-blur-xl shadow-lg border-b border-white/20 dark:border-slate-800 transition-all duration-300">
         <div className="container mx-auto px-4 py-4 flex items-center justify-between">
           <div className="flex items-center gap-3 group cursor-pointer">
-            <div className="w-10 h-10 bg-gradient-to-br from-violet-500 via-purple-500 to-pink-500 rounded-xl flex items-center justify-center text-xl shadow-lg transform transition-all duration-300 group-hover:scale-110 group-hover:rotate-6">
+            <div className="w-10 h-10 bg-gradient-to-br from-cyan-500 via-teal-500 to-emerald-500 rounded-xl flex items-center justify-center text-xl shadow-lg transform transition-all duration-300 group-hover:scale-110 group-hover:rotate-6">
               💊
             </div>
-            <span className="text-2xl font-bold bg-gradient-to-r from-violet-600 via-purple-600 to-pink-600 bg-clip-text text-transparent animate-gradient">
+            <span className="text-2xl font-bold bg-gradient-to-r from-cyan-600 via-teal-600 to-emerald-600 bg-clip-text text-transparent animate-gradient">
               MediCare
             </span>
           </div>
           <div className="flex gap-3">
             <Link href="/about">
-              <Button variant="ghost" className="text-gray-700 hover:text-violet-600 hover:bg-gradient-to-r hover:from-violet-50 hover:to-purple-50 transition-all duration-300 font-medium">
+              <Button variant="ghost" className="text-gray-700 hover:text-teal-600 hover:bg-gradient-to-r hover:from-cyan-50 hover:to-teal-50 transition-all duration-300 font-medium">
                 About
               </Button>
             </Link>
             <Link href="/login">
-              <Button variant="ghost" className="text-gray-700 hover:text-violet-600 hover:bg-gradient-to-r hover:from-violet-50 hover:to-purple-50 transition-all duration-300 font-medium">
+              <Button variant="ghost" className="text-gray-700 hover:text-teal-600 hover:bg-gradient-to-r hover:from-cyan-50 hover:to-teal-50 transition-all duration-300 font-medium">
                 Sign In
               </Button>
             </Link>
@@ -126,10 +126,10 @@ export default function LandingPage() {
           <div className="text-center max-w-5xl mx-auto">
             {/* Badge */}
             <div 
-              className={`inline-flex items-center gap-2 px-5 py-2.5 bg-gradient-to-r from-violet-100 via-purple-100 to-pink-100 rounded-full text-violet-700 text-sm font-semibold mb-8 shadow-lg border border-white/50 transform transition-all duration-500 ${mounted ? 'animate-slide-up' : 'opacity-0'}`}
+              className={`inline-flex items-center gap-2 px-5 py-2.5 bg-gradient-to-r from-cyan-100 via-teal-100 to-emerald-100 rounded-full text-teal-700 text-sm font-semibold mb-8 shadow-lg border border-white/50 transform transition-all duration-500 ${mounted ? 'animate-slide-up' : 'opacity-0'}`}
               style={{ animationDelay: '0.1s' }}
             >
-              <Sparkles className="w-4 h-4 text-violet-500 animate-pulse" />
+              <Sparkles className="w-4 h-4 text-teal-500 animate-pulse" />
               <span>AI-Powered Health Companion</span>
               <Star className="w-4 h-4 text-yellow-400 fill-yellow-400" />
             </div>
@@ -140,7 +140,7 @@ export default function LandingPage() {
               style={{ animationDelay: '0.2s' }}
             >
               Your Health,<br />
-              <span className="bg-gradient-to-r from-violet-600 via-purple-600 via-pink-600 to-rose-600 bg-clip-text text-transparent animate-gradient inline-block">
+              <span className="bg-gradient-to-r from-cyan-600 via-teal-600 via-emerald-600 to-sky-600 bg-clip-text text-transparent animate-gradient inline-block">
                 Reimagined
               </span>
             </h1>
@@ -162,13 +162,13 @@ export default function LandingPage() {
               <Link href="/login">
                 <Button 
                   size="lg" 
-                  className="group relative text-lg px-12 py-8 rounded-full bg-gradient-to-r from-violet-600 via-purple-600 to-pink-600 text-white shadow-2xl hover:shadow-violet-500/50 transform transition-all duration-300 hover:scale-110 hover:-translate-y-1 overflow-hidden"
+                  className="group relative text-lg px-12 py-8 rounded-full bg-gradient-to-r from-cyan-600 via-teal-600 to-emerald-600 text-white shadow-2xl hover:shadow-cyan-500/50 transform transition-all duration-300 hover:scale-110 hover:-translate-y-1 overflow-hidden"
                 >
                   <span className="relative z-10 flex items-center gap-2">
                     Get Started
                     <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
                   </span>
-                  <div className="absolute inset-0 bg-gradient-to-r from-pink-600 via-purple-600 to-violet-600 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                  <div className="absolute inset-0 bg-gradient-to-r from-emerald-600 via-teal-600 to-cyan-600 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
                 </Button>
               </Link>
             </div>
@@ -181,8 +181,8 @@ export default function LandingPage() {
               {[
                 { icon: <Lock className="w-5 h-5" />, text: 'HIPAA Compliant', color: 'text-green-600' },
                 { icon: <Users className="w-5 h-5" />, text: '10k+ Users', color: 'text-blue-600' },
-                { icon: <BarChart3 className="w-5 h-5" />, text: 'AI-Powered', color: 'text-purple-600' },
-                { icon: <CheckCircle2 className="w-5 h-5" />, text: 'Proven Results', color: 'text-violet-600' },
+                { icon: <BarChart3 className="w-5 h-5" />, text: 'AI-Powered', color: 'text-teal-600' },
+                { icon: <CheckCircle2 className="w-5 h-5" />, text: 'Proven Results', color: 'text-cyan-600' },
               ].map((badge, i) => (
                 <div 
                   key={i} 
@@ -201,7 +201,7 @@ export default function LandingPage() {
       <section className="py-24 relative">
         <div className="container mx-auto px-4">
           <div className="text-center mb-20">
-            <h2 className="text-5xl md:text-6xl font-black mb-6 bg-gradient-to-r from-violet-600 via-purple-600 to-pink-600 bg-clip-text text-transparent">
+            <h2 className="text-5xl md:text-6xl font-black mb-6 bg-gradient-to-r from-cyan-600 via-teal-600 to-emerald-600 bg-clip-text text-transparent">
               Everything You Need
             </h2>
             <p className="text-xl text-gray-700 max-w-2xl mx-auto font-medium">
@@ -231,7 +231,7 @@ export default function LandingPage() {
                   </div>
                 </div>
                 
-                <h3 className="relative z-10 text-2xl font-bold mb-3 text-gray-800 group-hover:text-transparent group-hover:bg-clip-text group-hover:bg-gradient-to-r group-hover:from-violet-600 group-hover:to-pink-600 transition-all duration-500">
+                <h3 className="relative z-10 text-2xl font-bold mb-3 text-gray-800 group-hover:text-transparent group-hover:bg-clip-text group-hover:bg-gradient-to-r group-hover:from-cyan-600 group-hover:to-emerald-600 transition-all duration-500">
                   {feature.title}
                 </h3>
                 <p className="relative z-10 text-gray-600 leading-relaxed">{feature.desc}</p>
@@ -245,11 +245,11 @@ export default function LandingPage() {
       </section>
 
       {/* Benefits Section */}
-      <section className="py-24 relative bg-gradient-to-br from-violet-100/50 via-purple-100/50 to-pink-100/50 backdrop-blur-sm">
+      <section className="py-24 relative bg-gradient-to-br from-cyan-100/50 via-teal-100/50 to-emerald-100/50 backdrop-blur-sm">
         <div className="container mx-auto px-4">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
             <div className="space-y-6">
-              <h2 className="text-5xl md:text-6xl font-black mb-6 bg-gradient-to-r from-violet-600 via-purple-600 to-pink-600 bg-clip-text text-transparent">
+              <h2 className="text-5xl md:text-6xl font-black mb-6 bg-gradient-to-r from-cyan-600 via-teal-600 to-emerald-600 bg-clip-text text-transparent">
                 Why Choose MediCare?
               </h2>
               <p className="text-xl text-gray-700 mb-10 font-medium">
@@ -259,7 +259,7 @@ export default function LandingPage() {
                 {benefits.map((benefit, i) => (
                   <div 
                     key={i} 
-                    className="group flex gap-4 p-5 bg-white/90 backdrop-blur-sm rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 border border-white/50 hover:-translate-x-2 hover:border-violet-300"
+                    className="group flex gap-4 p-5 bg-white/90 backdrop-blur-sm rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 border border-white/50 hover:-translate-x-2 hover:border-cyan-300"
                     style={{ 
                       animationDelay: `${i * 0.1}s`,
                       opacity: mounted ? 1 : 0,
@@ -271,7 +271,7 @@ export default function LandingPage() {
                       {benefit.icon}
                     </div>
                     <div>
-                      <h4 className="font-bold text-gray-800 text-lg mb-1 group-hover:text-violet-600 transition-colors">
+                      <h4 className="font-bold text-gray-800 text-lg mb-1 group-hover:text-cyan-600 transition-colors">
                         {benefit.title}
                       </h4>
                       <p className="text-gray-600">{benefit.desc}</p>
@@ -282,16 +282,16 @@ export default function LandingPage() {
             </div>
             <div className="relative">
               {/* Animated background card */}
-              <div className="absolute inset-0 bg-gradient-to-br from-violet-500 via-purple-500 to-pink-500 rounded-3xl transform rotate-6 animate-pulse-glow shadow-2xl"></div>
+              <div className="absolute inset-0 bg-gradient-to-br from-cyan-500 via-teal-500 to-emerald-500 rounded-3xl transform rotate-6 animate-pulse-glow shadow-2xl"></div>
               
               {/* Main card */}
               <div className="relative bg-white/95 backdrop-blur-md rounded-3xl p-10 shadow-2xl border border-white/50 transform hover:scale-105 transition-all duration-500">
                 <div className="flex items-center gap-5 mb-8">
-                  <div className="w-20 h-20 bg-gradient-to-br from-violet-500 via-purple-500 to-pink-500 rounded-2xl flex items-center justify-center text-3xl shadow-xl transform animate-float">
+                  <div className="w-20 h-20 bg-gradient-to-br from-cyan-500 via-teal-500 to-emerald-500 rounded-2xl flex items-center justify-center text-3xl shadow-xl transform animate-float">
                     💊
                   </div>
                   <div>
-                    <p className="text-5xl font-black bg-gradient-to-r from-violet-600 to-pink-600 bg-clip-text text-transparent">
+                    <p className="text-5xl font-black bg-gradient-to-r from-cyan-600 to-emerald-600 bg-clip-text text-transparent">
                       92%
                     </p>
                     <p className="text-gray-600 font-semibold text-lg">Adherence Rate</p>
@@ -301,7 +301,7 @@ export default function LandingPage() {
                   {['Smart Reminders', 'Health Tracking', 'AI Insights'].map((item, i) => (
                     <div 
                       key={i} 
-                      className="flex items-center gap-4 p-4 bg-gradient-to-r from-violet-50 to-purple-50 rounded-xl border border-violet-100 hover:border-violet-300 transition-all duration-300 hover:shadow-md transform hover:-translate-x-1"
+                      className="flex items-center gap-4 p-4 bg-gradient-to-r from-cyan-50 to-teal-50 rounded-xl border border-cyan-100 hover:border-cyan-300 transition-all duration-300 hover:shadow-md transform hover:-translate-x-1"
                       style={{ 
                         animationDelay: `${i * 0.2}s`,
                         opacity: mounted ? 1 : 0,
@@ -324,7 +324,7 @@ export default function LandingPage() {
       <section className="py-24 relative">
         <div className="container mx-auto px-4">
           <div className="text-center mb-20">
-            <h2 className="text-5xl md:text-6xl font-black mb-6 bg-gradient-to-r from-violet-600 via-purple-600 to-pink-600 bg-clip-text text-transparent">
+            <h2 className="text-5xl md:text-6xl font-black mb-6 bg-gradient-to-r from-cyan-600 via-teal-600 to-emerald-600 bg-clip-text text-transparent">
               Loved by Thousands
             </h2>
             <p className="text-xl text-gray-700 font-medium">See what our users have to say</p>
@@ -342,14 +342,14 @@ export default function LandingPage() {
                 }}
               >
                 {/* Gradient accent */}
-                <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-violet-500 via-purple-500 to-pink-500"></div>
+                <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-cyan-500 via-teal-500 to-emerald-500"></div>
                 
                 {/* Quote icon */}
-                <div className="absolute top-6 right-6 text-6xl text-violet-100 font-serif">"</div>
+                <div className="absolute top-6 right-6 text-6xl text-cyan-100 font-serif">"</div>
                 
                 <p className="text-gray-700 mb-8 italic text-lg leading-relaxed relative z-10">"{t.text}"</p>
                 <div className="flex items-center gap-4 relative z-10">
-                  <div className="w-14 h-14 bg-gradient-to-br from-violet-500 via-purple-500 to-pink-500 rounded-full flex items-center justify-center text-white font-bold text-lg shadow-lg transform group-hover:scale-110 transition-transform duration-300">
+                  <div className="w-14 h-14 bg-gradient-to-br from-cyan-500 via-teal-500 to-emerald-500 rounded-full flex items-center justify-center text-white font-bold text-lg shadow-lg transform group-hover:scale-110 transition-transform duration-300">
                     {t.avatar}
                   </div>
                   <div>
@@ -366,7 +366,7 @@ export default function LandingPage() {
       {/* CTA Section */}
       <section className="py-24 relative">
         <div className="container mx-auto px-4">
-          <div className="relative bg-gradient-to-br from-violet-600 via-purple-600 via-pink-600 to-rose-600 rounded-3xl p-16 text-center text-white overflow-hidden shadow-2xl transform hover:scale-[1.02] transition-all duration-500 animate-gradient">
+          <div className="relative bg-gradient-to-br from-cyan-600 via-teal-600 via-emerald-600 to-sky-600 rounded-3xl p-16 text-center text-white overflow-hidden shadow-2xl transform hover:scale-[1.02] transition-all duration-500 animate-gradient">
             {/* Animated Background Decorations */}
             <div className="absolute top-0 left-0 w-96 h-96 bg-white/20 rounded-full blur-3xl -translate-x-1/2 -translate-y-1/2 animate-float"></div>
             <div className="absolute bottom-0 right-0 w-96 h-96 bg-white/20 rounded-full blur-3xl translate-x-1/2 translate-y-1/2 animate-float" style={{ animationDelay: '2s' }}></div>
@@ -397,7 +397,7 @@ export default function LandingPage() {
                 <Link href="/login">
                   <Button 
                     size="lg" 
-                    className="group bg-white text-violet-600 hover:bg-white/95 text-lg px-12 py-8 rounded-full shadow-2xl hover:shadow-white/50 transition-all duration-300 hover:-translate-y-2 hover:scale-105 font-bold"
+                    className="group bg-white text-teal-600 hover:bg-white/95 text-lg px-12 py-8 rounded-full shadow-2xl hover:shadow-white/50 transition-all duration-300 hover:-translate-y-2 hover:scale-105 font-bold"
                   >
                     Get Started Now
                     <ArrowRight className="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform" />
@@ -411,14 +411,14 @@ export default function LandingPage() {
 
       {/* Footer */}
       <footer className="relative bg-gradient-to-br from-gray-900 via-gray-800 to-gray-900 text-white py-16 border-t border-white/10">
-        <div className="absolute inset-0 bg-gradient-to-r from-violet-500/10 via-purple-500/10 to-pink-500/10"></div>
+        <div className="absolute inset-0 bg-gradient-to-r from-cyan-500/10 via-teal-500/10 to-emerald-500/10"></div>
         <div className="container mx-auto px-4 relative z-10">
           <div className="flex flex-col md:flex-row justify-between items-center gap-8">
             <div className="flex items-center gap-3 group cursor-pointer">
-              <div className="w-12 h-12 bg-gradient-to-br from-violet-500 via-purple-500 to-pink-500 rounded-xl flex items-center justify-center text-xl shadow-lg transform transition-all duration-300 group-hover:scale-110 group-hover:rotate-6">
+              <div className="w-12 h-12 bg-gradient-to-br from-cyan-500 via-teal-500 to-emerald-500 rounded-xl flex items-center justify-center text-xl shadow-lg transform transition-all duration-300 group-hover:scale-110 group-hover:rotate-6">
                 💊
               </div>
-              <span className="text-2xl font-black bg-gradient-to-r from-violet-400 via-purple-400 to-pink-400 bg-clip-text text-transparent">
+              <span className="text-2xl font-black bg-gradient-to-r from-cyan-400 via-teal-400 to-emerald-400 bg-clip-text text-transparent">
                 MediCare
               </span>
             </div>
@@ -427,13 +427,13 @@ export default function LandingPage() {
               <p className="text-sm text-gray-400">Your health, our priority.</p>
             </div>
             <div className="flex gap-6">
-              <Link href="/" className="text-gray-300 hover:text-violet-400 transition-all duration-300 hover:scale-110 font-medium">
+              <Link href="/" className="text-gray-300 hover:text-cyan-400 transition-all duration-300 hover:scale-110 font-medium">
                 Home
               </Link>
-              <Link href="/about" className="text-gray-300 hover:text-purple-400 transition-all duration-300 hover:scale-110 font-medium">
+              <Link href="/about" className="text-gray-300 hover:text-teal-400 transition-all duration-300 hover:scale-110 font-medium">
                 About
               </Link>
-              <Link href="/login" className="text-gray-300 hover:text-pink-400 transition-all duration-300 hover:scale-110 font-medium">
+              <Link href="/login" className="text-gray-300 hover:text-emerald-400 transition-all duration-300 hover:scale-110 font-medium">
                 Login
               </Link>
             </div>

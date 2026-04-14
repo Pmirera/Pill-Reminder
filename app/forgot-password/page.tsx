@@ -70,7 +70,7 @@ export default function ForgotPasswordPage() {
 
   if (success) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-violet-100 via-purple-50 to-indigo-100 dark:from-violet-950 dark:via-purple-900 dark:to-indigo-950 p-4">
+      <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-cyan-100 via-teal-50 to-sky-100 dark:from-cyan-950 dark:via-teal-900 dark:to-sky-950 p-4">
         <Card className="w-full max-w-md bg-white/90 dark:bg-slate-900/90 backdrop-blur-sm shadow-2xl border-0">
           <CardHeader className="text-center pb-2">
             <div className="mx-auto w-16 h-16 bg-green-100 dark:bg-green-900/30 rounded-full flex items-center justify-center mb-4">
@@ -84,7 +84,7 @@ export default function ForgotPasswordPage() {
             </CardDescription>
           </CardHeader>
           <CardContent className="text-center">
-            <p className="font-semibold text-violet-600 dark:text-violet-400 mb-6">
+            <p className="font-semibold text-cyan-600 dark:text-cyan-400 mb-6">
               {email}
             </p>
             <div className="bg-slate-50 dark:bg-slate-800 rounded-lg p-4 mb-6">
@@ -92,7 +92,7 @@ export default function ForgotPasswordPage() {
                 Did not receive the email? Check your spam filter, or{' '}
                 <button 
                   onClick={() => setSuccess(false)} 
-                  className="text-violet-600 hover:text-violet-700 dark:text-violet-400 dark:hover:text-violet-300 font-medium"
+                  className="text-cyan-600 hover:text-cyan-700 dark:text-cyan-400 dark:hover:text-cyan-300 font-medium"
                 >
                   try another email address
                 </button>
@@ -100,7 +100,7 @@ export default function ForgotPasswordPage() {
             </div>
             <Link 
               href="/login"
-              className="inline-flex items-center text-violet-600 hover:text-violet-700 dark:text-violet-400 dark:hover:text-violet-300 font-medium"
+              className="inline-flex items-center text-cyan-600 hover:text-cyan-700 dark:text-cyan-400 dark:hover:text-cyan-300 font-medium"
             >
               <ArrowLeft className="w-4 h-4 mr-2" />
               Back to Login
@@ -112,11 +112,11 @@ export default function ForgotPasswordPage() {
   }
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-violet-100 via-purple-50 to-indigo-100 dark:from-violet-950 dark:via-purple-900 dark:to-indigo-950 p-4">
+    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-cyan-100 via-teal-50 to-sky-100 dark:from-cyan-950 dark:via-teal-900 dark:to-sky-950 p-4">
       <Card className="w-full max-w-md bg-white/90 dark:bg-slate-900/90 backdrop-blur-sm shadow-2xl border-0">
         <CardHeader className="text-center pb-2">
-          <div className="mx-auto w-16 h-16 bg-violet-100 dark:bg-violet-900/30 rounded-full flex items-center justify-center mb-4">
-            <Mail className="w-8 h-8 text-violet-600 dark:text-violet-400" />
+          <div className="mx-auto w-16 h-16 bg-cyan-100 dark:bg-cyan-900/30 rounded-full flex items-center justify-center mb-4">
+            <Mail className="w-8 h-8 text-cyan-600 dark:text-cyan-400" />
           </div>
           <CardTitle className="text-2xl font-bold text-slate-800 dark:text-slate-100">
             Forgot Password?
@@ -157,7 +157,7 @@ export default function ForgotPasswordPage() {
 
             <Button 
               type="submit" 
-              className="w-full h-11 bg-violet-600 hover:bg-violet-700 dark:bg-violet-600 dark:hover:bg-violet-700 text-white font-medium"
+              className="w-full h-11 bg-cyan-600 hover:bg-cyan-700 dark:bg-cyan-600 dark:hover:bg-cyan-700 text-white font-medium"
               disabled={loading}
             >
               {loading ? (
@@ -177,7 +177,7 @@ export default function ForgotPasswordPage() {
           <div className="mt-6 text-center">
             <Link 
               href="/login"
-              className="inline-flex items-center text-sm text-slate-600 hover:text-violet-600 dark:text-slate-400 dark:hover:text-violet-400"
+              className="inline-flex items-center text-sm text-slate-600 hover:text-cyan-600 dark:text-slate-400 dark:hover:text-cyan-400"
             >
               <ArrowLeft className="w-4 h-4 mr-1" />
               Back to Login

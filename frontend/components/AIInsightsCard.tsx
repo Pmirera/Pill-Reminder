@@ -58,7 +58,7 @@ export default function AIInsightsCard({
     <Card className="w-full dark:bg-slate-900">
       <CardHeader>
         <CardTitle className="flex items-center gap-2 dark:text-white">
-          <Sparkles className="h-5 w-5 text-purple-500" />
+          <Sparkles className="h-5 w-5 text-teal-500" />
           {title}
         </CardTitle>
         <CardDescription className="dark:text-slate-400">{description}</CardDescription>
@@ -77,7 +77,7 @@ export default function AIInsightsCard({
 
         {loading && (
           <div className="flex items-center justify-center py-8">
-            <Loader2 className="h-8 w-8 animate-spin text-purple-500" />
+            <Loader2 className="h-8 w-8 animate-spin text-teal-500" />
             <span className="ml-2 text-muted-foreground dark:text-slate-400">Analyzing with AI...</span>
           </div>
         )}

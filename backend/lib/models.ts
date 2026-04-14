@@ -1,7 +1,8 @@
 import mongoose, { Schema, Document, Types } from 'mongoose';
 
 // User roles
-export type UserRole = 'patient' | 'physician' | 'admin';
+// Added 'doctor' as a separate role for initial diagnosis
+export type UserRole = 'patient' | 'doctor' | 'physician' | 'admin';
 
 // User
 export interface IUser extends Document {
@@ -15,6 +16,7 @@ export interface IUser extends Document {
   specialization?: string; // For physicians
   license_number?: string; // For physicians
   assigned_physician?: Types.ObjectId; // For patients - their assigned physician
+  assigned_doctor?: Types.ObjectId; // For patients - their initial doctor
   is_active?: boolean;
   created_at?: Date;
   updated_at?: Date;
@@ -23,13 +25,14 @@ const UserSchema = new Schema<IUser>({
   email: { type: String, required: true, unique: true },
   password_hash: { type: String, required: true },
   name: { type: String, required: true },
-  role: { type: String, enum: ['patient', 'physician', 'admin'], default: 'patient' },
+  role: { type: String, enum: ['patient', 'doctor', 'physician', 'admin'], default: 'patient' },
   date_of_birth: Date,
   phone: String,
   address: String,
   specialization: String, // e.g., "Cardiologist", "General Practitioner"
   license_number: String, // Medical license number for physicians
   assigned_physician: { type: Schema.Types.ObjectId, ref: 'User' }, // Patient's assigned physician
+  assigned_doctor: { type: Schema.Types.ObjectId, ref: 'User' }, // Patient's doctor for initial diagnosis
   is_active: { type: Boolean, default: true },
   created_at: { type: Date, default: Date.now },
   updated_at: { type: Date, default: Date.now },

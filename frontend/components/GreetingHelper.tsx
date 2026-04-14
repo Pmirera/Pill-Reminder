@@ -60,7 +60,7 @@ export function GreetingHelper({ name, role }: GreetingHelperProps) {
       className="mb-6 rounded-2xl border border-violet-100 bg-card text-foreground dark:border-slate-700 dark:bg-slate-900 shadow-sm p-4 md:p-5"
     >
       <div className="flex items-start gap-3">
-        <div className="mt-1 flex h-10 w-10 items-center justify-center rounded-2xl bg-gradient-to-br from-violet-500 via-purple-500 to-pink-500 text-white shadow-md">
+        <div className="mt-1 flex h-10 w-10 items-center justify-center rounded-2xl bg-gradient-to-br from-cyan-500 via-teal-500 to-emerald-500 text-white shadow-md">
           {role === 'physician' ? (
             <Heart className="h-5 w-5" />
           ) : role === 'admin' ? (
@@ -70,8 +70,8 @@ export function GreetingHelper({ name, role }: GreetingHelperProps) {
           )}
         </div>
         <div className="flex-1">
-          <p className="text-xs font-semibold uppercase tracking-wide text-violet-600 dark:text-violet-300 flex items-center gap-1">
-            <Brain className="h-3.5 w-3.5 text-violet-500 dark:text-violet-300" />
+          <p className="text-xs font-semibold uppercase tracking-wide text-cyan-600 dark:text-cyan-300 flex items-center gap-1">
+            <Brain className="h-3.5 w-3.5 text-cyan-500 dark:text-cyan-300" />
             Smart assistant
           </p>
           <h2 className="mt-1 text-lg font-bold text-gray-900 dark:text-slate-50">

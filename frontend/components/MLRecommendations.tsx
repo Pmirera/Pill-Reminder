@@ -320,7 +320,7 @@ export default function MLRecommendations({ userId }: MLRecommendationsProps) {
                       <div className={`p-2 rounded-lg ${
                         rec.category === 'sleep' ? 'bg-indigo-100 text-indigo-600' :
                         rec.category === 'activity' ? 'bg-orange-100 text-orange-600' :
-                        rec.category === 'stress' ? 'bg-purple-100 text-purple-600' :
+                        rec.category === 'stress' ? 'bg-teal-100 text-teal-600' :
                         'bg-gray-100 text-gray-600'
                       }`}>
                         <Icon className="h-5 w-5" />

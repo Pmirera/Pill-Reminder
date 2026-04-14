@@ -65,7 +65,7 @@ export async function PATCH(request: NextRequest) {
 
     if (typeof body.role === 'string') {
       const role = body.role.trim().toLowerCase();
-      const allowedRoles = new Set(['admin', 'physician', 'patient']);
+      const allowedRoles = new Set(['admin', 'doctor', 'physician', 'patient']);
       if (!allowedRoles.has(role)) {
         return NextResponse.json({ error: 'Invalid role' }, { status: 400 });
       }

@@ -71,6 +71,10 @@ export default function DashboardPage() {
             router.push('/physician');
             return;
           }
+          if (data.user.role === 'doctor') {
+            router.push('/doctor');
+            return;
+          }
           if (data.user.role === 'admin') {
             router.push('/admin');
             return;
@@ -111,10 +115,10 @@ export default function DashboardPage() {
 
   if (loading) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-violet-100 via-white to-indigo-100">
+      <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-cyan-100 via-white to-teal-100">
         <div className="text-center">
           <div className="relative">
-            <div className="w-24 h-24 mx-auto mb-6 bg-gradient-to-br from-violet-500 to-indigo-500 rounded-full flex items-center justify-center animate-pulse shadow-lg">
+            <div className="w-24 h-24 mx-auto mb-6 bg-gradient-to-br from-cyan-500 to-teal-500 rounded-full flex items-center justify-center animate-pulse shadow-lg">
               <Pill className="w-12 h-12 text-white" />
             </div>
             <div className="absolute top-0 left-1/2 -translate-x-1/2 w-24 h-24 border-4 border-violet-200 rounded-full animate-spin" style={{ animationDuration: '3s' }}></div>
@@ -144,13 +148,13 @@ export default function DashboardPage() {
   ];
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-violet-50 via-white to-indigo-50 dark:from-slate-950 dark:via-slate-900 dark:to-slate-950">
+    <div className="min-h-screen bg-gradient-to-br from-cyan-50 via-white to-teal-50 dark:from-slate-950 dark:via-slate-900 dark:to-slate-950">
       <DashboardHeader userName={user?.name} userRole={user?.role} />
 
       <main className="container mx-auto px-4 py-8">
         {/* Welcome Section */}
         <div className="mb-8">
-          <h1 className="text-4xl font-bold bg-gradient-to-r from-violet-600 to-indigo-600 bg-clip-text text-transparent">
+          <h1 className="text-4xl font-bold bg-gradient-to-r from-cyan-600 to-teal-600 bg-clip-text text-transparent">
             Welcome back, {capitalizeName(user?.name)}! 👋
           </h1>
           <p className="text-gray-600 dark:text-slate-300 mt-2">Everything you need for your health, in one simple view.</p>
@@ -171,14 +175,14 @@ export default function DashboardPage() {
             <a
               key={item.href}
               href={item.href}
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white dark:bg-slate-900/80 shadow-sm border border-violet-100 dark:border-slate-700 text-sm text-gray-700 dark:text-slate-100 hover:bg-gradient-to-r hover:from-violet-50 hover:to-indigo-50 dark:hover:bg-slate-800 transition-all"
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white dark:bg-slate-900/80 shadow-sm border border-cyan-100 dark:border-slate-700 text-sm text-gray-700 dark:text-slate-100 hover:bg-gradient-to-r hover:from-cyan-50 hover:to-teal-50 dark:hover:bg-slate-800 transition-all"
             >
               {item.icon}
               <span>{item.label}</span>
             </a>
           ))}
           <Link href="/analytics" className="ml-auto">
-            <Button className="bg-gradient-to-r from-violet-500 to-indigo-500 hover:from-violet-600 hover:to-indigo-600 text-white shadow-lg hover:shadow-xl transition-all">
+            <Button className="bg-gradient-to-r from-cyan-500 to-teal-500 hover:from-cyan-600 hover:to-teal-600 text-white shadow-lg hover:shadow-xl transition-all">
               <BarChart3 className="w-4 h-4 mr-2" />
               Analytics
             </Button>
@@ -189,7 +193,7 @@ export default function DashboardPage() {
         <section id="overview" className="mb-10 scroll-mt-24">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
             {[
-              { icon: <Pill className="w-6 h-6" />, label: 'Active Medications', value: prescriptions.filter(p => p.is_active).length, color: 'from-violet-500 to-purple-500', bgColor: 'bg-violet-100' },
+              { icon: <Pill className="w-6 h-6" />, label: 'Active Medications', value: prescriptions.filter(p => p.is_active).length, color: 'from-cyan-500 to-teal-500', bgColor: 'bg-cyan-100' },
               { icon: <Activity className="w-6 h-6" />, label: 'Health Score', value: '85%', color: 'from-green-500 to-emerald-500', bgColor: 'bg-green-100' },
               { icon: <CheckCircle2 className="w-6 h-6" />, label: 'Adherence', value: '92%', color: 'from-blue-500 to-cyan-500', bgColor: 'bg-blue-100' },
               { icon: <Clock className="w-6 h-6" />, label: 'Next Dose', value: '2h', color: 'from-amber-500 to-orange-500', bgColor: 'bg-amber-100' },
@@ -226,7 +230,7 @@ export default function DashboardPage() {
           {/* AI/ML Recommendations Card */}
           <div className="mb-8">
             <Link href="/test-ml">
-              <Card className="border-0 shadow-lg hover:shadow-xl transition-all bg-gradient-to-r from-purple-500 to-pink-500 text-white cursor-pointer overflow-hidden relative group">
+              <Card className="border-0 shadow-lg hover:shadow-xl transition-all bg-gradient-to-r from-teal-500 to-emerald-500 text-white cursor-pointer overflow-hidden relative group">
                 <div className="absolute top-0 right-0 w-64 h-64 bg-white/10 rounded-full -translate-y-1/2 translate-x-1/2 group-hover:scale-150 transition-transform"></div>
                 <div className="absolute bottom-0 left-0 w-32 h-32 bg-white/10 rounded-full translate-y-1/2 -translate-x-1/2 group-hover:scale-150 transition-transform"></div>
                 <CardContent className="pt-6 pb-6 relative z-10">
@@ -260,12 +264,12 @@ export default function DashboardPage() {
             </div>
 
             <Card className="border-0 shadow-xl overflow-hidden dark:bg-slate-900 dark:border-slate-800">
-              <div className="bg-gradient-to-r from-violet-500 to-indigo-500 text-white p-6">
+              <div className="bg-gradient-to-r from-cyan-500 to-teal-500 text-white p-6">
                 <CardTitle className="flex items-center gap-2">
                   <FileText className="w-5 h-5" />
                   Your Prescriptions
                 </CardTitle>
-                <CardDescription className="text-violet-100 mt-1">Medications prescribed for you</CardDescription>
+                <CardDescription className="text-cyan-100 mt-1">Medications prescribed for you</CardDescription>
               </div>
               <CardContent className="p-6">
                 {prescriptions.length === 0 ? (
@@ -309,18 +313,18 @@ export default function DashboardPage() {
         {/* Full Prescriptions Section */}
         <section id="prescriptions" className="mb-10 scroll-mt-24">
           <Card className="border-0 shadow-xl overflow-hidden dark:bg-slate-900 dark:border-slate-800">
-            <div className="bg-gradient-to-r from-violet-500 to-indigo-500 text-white p-6">
+            <div className="bg-gradient-to-r from-cyan-500 to-teal-500 text-white p-6">
               <CardTitle className="flex items-center gap-2">
                 <FileText className="w-5 h-5" />
                 All Prescriptions
               </CardTitle>
-              <CardDescription className="text-violet-100 mt-1">Complete list of your prescribed medications</CardDescription>
+              <CardDescription className="text-cyan-100 mt-1">Complete list of your prescribed medications</CardDescription>
             </div>
             <CardContent className="p-6">
               {prescriptions.length === 0 ? (
                   <div className="text-center py-16">
-                    <div className="w-24 h-24 mx-auto mb-6 bg-gradient-to-br from-violet-100 to-indigo-100 dark:from-slate-800 dark:to-slate-700 rounded-full flex items-center justify-center">
-                      <Pill className="w-12 h-12 text-violet-400" />
+                    <div className="w-24 h-24 mx-auto mb-6 bg-gradient-to-br from-cyan-100 to-teal-100 dark:from-slate-800 dark:to-slate-700 rounded-full flex items-center justify-center">
+                      <Pill className="w-12 h-12 text-cyan-400" />
                     </div>
                     <h3 className="text-xl font-semibold text-gray-700 dark:text-slate-100 mb-2">No prescriptions yet</h3>
                     <p className="text-gray-500 dark:text-slate-300 max-w-md mx-auto">
@@ -332,7 +336,7 @@ export default function DashboardPage() {
                   {prescriptions.map((rx) => (
                     <div key={rx._id} className="p-6 bg-gradient-to-br from-gray-50 to-gray-100 dark:from-slate-900 dark:to-slate-800 rounded-2xl hover:shadow-lg transition-all">
                       <div className="flex justify-between items-start mb-4">
-                        <div className="w-12 h-12 bg-gradient-to-br from-violet-500 to-indigo-500 rounded-xl flex items-center justify-center text-white">
+                        <div className="w-12 h-12 bg-gradient-to-br from-cyan-500 to-teal-500 rounded-xl flex items-center justify-center text-white">
                           <Pill className="w-6 h-6" />
                         </div>
                         <span className={`px-3 py-1 rounded-full text-sm font-medium ${rx.is_active ? 'bg-green-100 text-green-700 dark:bg-green-900/50 dark:text-green-300' : 'bg-gray-100 text-gray-600 dark:bg-slate-800 dark:text-slate-300'}`}>
@@ -430,9 +434,9 @@ export default function DashboardPage() {
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     {prescriptions.filter(p => p.is_active).map((rx, idx) => {
                       const colors = [
-                        'from-pink-500 to-rose-500',
+                        'from-emerald-500 to-sky-500',
                         'from-purple-500 to-violet-500',
-                        'from-indigo-500 to-blue-500',
+                        'from-cyan-500 to-sky-500',
                         'from-cyan-500 to-teal-500',
                         'from-emerald-500 to-green-500',
                         'from-amber-500 to-orange-500',
@@ -508,10 +512,10 @@ export default function DashboardPage() {
         </section>
 
         {/* Footer */}
-        <div className="mt-12 p-8 bg-gradient-to-r from-violet-50 to-indigo-50 dark:from-slate-900 dark:to-slate-800 border border-violet-100 dark:border-slate-700 rounded-2xl text-center">
+        <div className="mt-12 p-8 bg-gradient-to-r from-cyan-50 to-teal-50 dark:from-slate-900 dark:to-slate-800 border border-cyan-100 dark:border-slate-700 rounded-2xl text-center">
           <div className="flex items-center justify-center gap-2 mb-3">
-            <Brain className="w-5 h-5 text-violet-500" />
-            <span className="font-semibold text-violet-700">AI-Powered Insights</span>
+            <Brain className="w-5 h-5 text-cyan-500" />
+            <span className="font-semibold text-cyan-700">AI-Powered Insights</span>
           </div>
           <p className="text-gray-600 dark:text-slate-300 max-w-2xl mx-auto">
             💡 <span className="font-medium">Pro Tip:</span> Regularly update your health metrics for better AI-powered insights and adherence predictions. The more data you provide, the smarter your health recommendations become.

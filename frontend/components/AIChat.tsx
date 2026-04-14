@@ -80,7 +80,7 @@ export default function AIChat({ userId, context }: AIChatProps) {
     <Card className="w-full h-[500px] flex flex-col dark:bg-slate-900">
       <CardHeader>
         <CardTitle className="flex items-center gap-2 dark:text-white">
-          <Bot className="h-5 w-5 text-purple-500" />
+          <Bot className="h-5 w-5 text-teal-500" />
           AI Health Assistant
         </CardTitle>
       </CardHeader>
@@ -101,8 +101,8 @@ export default function AIChat({ userId, context }: AIChatProps) {
               <div
                 className={`max-w-[80%] rounded-lg p-3 break-words overflow-hidden ${
                   message.role === 'user'
-                    ? 'bg-primary text-white dark:bg-primary/90'
-                    : 'bg-muted dark:bg-slate-700 dark:text-slate-200'
+                    ? 'bg-slate-900 text-white dark:bg-indigo-500 dark:text-white'
+                    : 'bg-muted text-slate-900 dark:bg-slate-700 dark:text-slate-200'
                 }`}
               >
                 <p className="whitespace-pre-wrap break-words">{message.content}</p>
@@ -129,7 +129,7 @@ export default function AIChat({ userId, context }: AIChatProps) {
             onKeyPress={handleKeyPress}
             placeholder="Ask a health question..."
             disabled={loading}
-            className="dark:bg-slate-800 dark:border-slate-600 dark:text-white"
+            className="bg-white border-slate-300 text-slate-900 placeholder:text-slate-400 dark:bg-slate-800 dark:border-slate-600 dark:text-white dark:placeholder:text-slate-400"
           />
           <Button onClick={handleSend} disabled={loading || !input.trim()} className="dark:bg-slate-700 dark:hover:bg-slate-600">
             <Send className="h-4 w-4" />

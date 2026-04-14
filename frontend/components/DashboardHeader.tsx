@@ -31,6 +31,8 @@ export default function DashboardHeader({ userName = 'User', userRole = 'patient
     switch (userRole) {
       case 'admin':
         return { icon: <Shield className="w-4 h-4" />, label: 'Administrator', color: 'bg-slate-200 text-slate-700 dark:bg-slate-700 dark:text-slate-200' };
+    case 'doctor':
+      return { icon: <Stethoscope className="w-4 h-4" />, label: 'Doctor', color: 'bg-cyan-100 text-cyan-700 dark:bg-cyan-900/50 dark:text-cyan-300' };
       case 'physician':
         return { icon: <Stethoscope className="w-4 h-4" />, label: 'Physician', color: 'bg-emerald-100 text-emerald-700 dark:bg-emerald-900/50 dark:text-emerald-300' };
       default:
@@ -42,10 +44,12 @@ export default function DashboardHeader({ userName = 'User', userRole = 'patient
     switch (userRole) {
       case 'admin':
         return 'from-slate-700 to-slate-900';
+    case 'doctor':
+      return 'from-cyan-500 to-sky-600';
       case 'physician':
         return 'from-emerald-600 to-teal-600';
       default:
-        return 'from-violet-500 to-indigo-600';
+        return 'from-cyan-500 to-emerald-600';
     }
   };
 
@@ -53,6 +57,8 @@ export default function DashboardHeader({ userName = 'User', userRole = 'patient
     switch (userRole) {
       case 'admin':
         return 'System Administration';
+    case 'doctor':
+      return 'Clinical Assessment & Diagnosis';
       case 'physician':
         return 'Patient Management';
       default:

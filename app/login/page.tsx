@@ -6,12 +6,13 @@ import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { Mail, Lock, ArrowRight, CheckCircle2, Sparkles, Star } from 'lucide-react';
+import { Mail, Lock, ArrowRight, CheckCircle2, Sparkles, Star, Eye, EyeOff } from 'lucide-react';
 
 export default function LoginPage() {
   const router = useRouter();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
   const [mounted, setMounted] = useState(false);
@@ -56,7 +57,14 @@ export default function LoginPage() {
         throw new Error('Authentication verification failed');
       }
 
-      const rolePath = userData.user.role === 'admin' ? '/admin' : userData.user.role === 'physician' ? '/physician' : '/dashboard';
+      const rolePath =
+        userData.user.role === 'admin'
+          ? '/admin'
+          : userData.user.role === 'physician'
+          ? '/physician'
+          : userData.user.role === 'doctor'
+          ? '/doctor'
+          : '/dashboard';
       router.push(rolePath);
       router.refresh();
     } catch (err) {
@@ -67,16 +75,16 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="min-h-screen flex relative overflow-hidden bg-gradient-to-br from-indigo-50 via-purple-50 via-pink-50 to-rose-50 dark:from-slate-950 dark:via-slate-900 dark:to-slate-950">
+    <div className="min-h-screen flex relative overflow-hidden bg-gradient-to-br from-cyan-50 via-teal-50 via-emerald-50 to-sky-50 dark:from-slate-950 dark:via-slate-900 dark:to-slate-950">
       {/* Animated Background Elements */}
       <div className="fixed inset-0 overflow-hidden pointer-events-none">
-        <div className="absolute top-20 left-10 w-96 h-96 bg-gradient-to-br from-violet-400/20 to-purple-500/20 rounded-full blur-3xl animate-float"></div>
-        <div className="absolute bottom-20 right-20 w-80 h-80 bg-gradient-to-br from-pink-400/20 to-rose-500/20 rounded-full blur-3xl animate-float" style={{ animationDelay: '2s' }}></div>
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-gradient-to-br from-indigo-400/10 to-purple-400/10 rounded-full blur-3xl animate-pulse-glow"></div>
+        <div className="absolute top-20 left-10 w-96 h-96 bg-gradient-to-br from-cyan-400/20 to-teal-500/20 rounded-full blur-3xl animate-float"></div>
+        <div className="absolute bottom-20 right-20 w-80 h-80 bg-gradient-to-br from-emerald-400/20 to-sky-500/20 rounded-full blur-3xl animate-float" style={{ animationDelay: '2s' }}></div>
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-gradient-to-br from-cyan-400/10 to-emerald-400/10 rounded-full blur-3xl animate-pulse-glow"></div>
       </div>
 
       {/* Left Side - Branding */}
-      <div className="hidden lg:flex lg:w-1/2 bg-gradient-to-br from-violet-600 via-purple-600 via-pink-600 to-rose-600 p-12 flex-col justify-between relative overflow-hidden animate-gradient">
+      <div className="hidden lg:flex lg:w-1/2 bg-gradient-to-br from-cyan-600 via-teal-600 via-emerald-600 to-sky-600 p-12 flex-col justify-between relative overflow-hidden animate-gradient">
         {/* Animated Background Pattern */}
         <div className="absolute inset-0 overflow-hidden">
           <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-white/20 rounded-full blur-3xl animate-float"></div>
@@ -162,15 +170,15 @@ export default function LoginPage() {
         >
           <CardHeader className="space-y-3 text-center pb-8 relative">
             {/* Decorative gradient line */}
-            <div className="absolute top-0 left-1/2 -translate-x-1/2 w-24 h-1 bg-gradient-to-r from-violet-500 via-purple-500 to-pink-500 rounded-full"></div>
+            <div className="absolute top-0 left-1/2 -translate-x-1/2 w-24 h-1 bg-gradient-to-r from-cyan-500 via-teal-500 to-emerald-500 rounded-full"></div>
             
             {/* Mobile Logo */}
             <div className="lg:hidden flex justify-center mb-6 mt-4">
-              <div className="w-20 h-20 bg-gradient-to-br from-violet-500 via-purple-500 to-pink-500 rounded-2xl flex items-center justify-center text-4xl shadow-2xl transform hover:scale-110 hover:rotate-6 transition-all duration-300">
+              <div className="w-20 h-20 bg-gradient-to-br from-cyan-500 via-teal-500 to-emerald-500 rounded-2xl flex items-center justify-center text-4xl shadow-2xl transform hover:scale-110 hover:rotate-6 transition-all duration-300">
                 💊
               </div>
             </div>
-            <CardTitle className="text-4xl md:text-5xl font-black bg-gradient-to-r from-violet-600 via-purple-600 to-pink-600 bg-clip-text text-transparent">
+            <CardTitle className="text-4xl md:text-5xl font-black bg-gradient-to-r from-cyan-600 via-teal-600 to-emerald-600 bg-clip-text text-transparent">
               Welcome Back
             </CardTitle>
             <CardDescription className="text-lg text-gray-600 font-medium">
@@ -182,7 +190,7 @@ export default function LoginPage() {
               {/* Email */}
               <div className="space-y-3">
                 <label className="text-sm font-bold text-gray-700 flex items-center gap-2">
-                  <Mail className="w-5 h-5 text-violet-500" />
+                  <Mail className="w-5 h-5 text-teal-500" />
                   Email Address
                 </label>
                 <div className="relative group">
@@ -192,28 +200,37 @@ export default function LoginPage() {
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     required
-                    className="pl-12 h-14 bg-white/80 backdrop-blur-sm border-2 border-gray-200 focus:border-violet-500 focus:ring-2 focus:ring-violet-500/20 rounded-xl transition-all duration-300 group-hover:border-violet-300 text-base"
+                    className="pl-12 h-14 bg-white/80 backdrop-blur-sm border-2 border-gray-200 focus:border-teal-500 focus:ring-2 focus:ring-teal-500/20 rounded-xl transition-all duration-300 group-hover:border-teal-300 text-base"
                   />
-                  <Mail className="w-5 h-5 text-gray-400 absolute left-4 top-1/2 -translate-y-1/2 group-hover:text-violet-500 transition-colors" />
+                  <Mail className="w-5 h-5 text-gray-400 absolute left-4 top-1/2 -translate-y-1/2 group-hover:text-teal-500 transition-colors" />
                 </div>
               </div>
 
               {/* Password */}
               <div className="space-y-3">
                 <label className="text-sm font-bold text-gray-700 flex items-center gap-2">
-                  <Lock className="w-5 h-5 text-violet-500" />
+                  <Lock className="w-5 h-5 text-teal-500" />
                   Password
                 </label>
                 <div className="relative group">
                   <Input
-                    type="password"
+                    type={showPassword ? 'text' : 'password'}
                     placeholder="••••••••"
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
                     required
-                    className="pl-12 h-14 bg-white/80 backdrop-blur-sm border-2 border-gray-200 focus:border-violet-500 focus:ring-2 focus:ring-violet-500/20 rounded-xl transition-all duration-300 group-hover:border-violet-300 text-base"
+                    className="pl-12 pr-12 h-14 bg-white/80 backdrop-blur-sm border-2 border-gray-200 focus:border-teal-500 focus:ring-2 focus:ring-teal-500/20 rounded-xl transition-all duration-300 group-hover:border-teal-300 text-base"
                   />
-                  <Lock className="w-5 h-5 text-gray-400 absolute left-4 top-1/2 -translate-y-1/2 group-hover:text-violet-500 transition-colors" />
+                  <button
+                    type="button"
+                    onClick={() => setShowPassword((prev) => !prev)}
+                    className="absolute right-3 top-1/2 -translate-y-1/2 bg-transparent border-none cursor-pointer p-2 rounded text-gray-400 hover:text-teal-500 transition-colors duration-200"
+                    aria-label={showPassword ? 'Hide password' : 'Show password'}
+                    title={showPassword ? 'Hide password' : 'Show password'}
+                  >
+                    {showPassword ? <EyeOff className="w-5 h-5" /> : <Eye className="w-5 h-5" />}
+                  </button>
+                  <Lock className="w-5 h-5 text-gray-400 absolute left-4 top-1/2 -translate-y-1/2 group-hover:text-teal-500 transition-colors" />
                 </div>
               </div>
 
@@ -221,7 +238,7 @@ export default function LoginPage() {
               <div className="flex justify-end">
                 <Link 
                   href="/forgot-password" 
-                  className="text-sm font-semibold text-violet-600 hover:text-violet-700 hover:underline transition-colors"
+                  className="text-sm font-semibold text-teal-600 hover:text-teal-700 hover:underline transition-colors"
                 >
                   Forgot password?
                 </Link>
@@ -230,7 +247,7 @@ export default function LoginPage() {
               {/* Error */}
               {error && (
                 <div 
-                  className="p-4 bg-gradient-to-r from-red-50 to-rose-50 border-2 border-red-200 text-red-700 rounded-xl text-sm flex items-center gap-2 shadow-lg animate-slide-up"
+                  className="p-4 bg-gradient-to-r from-red-50 to-orange-50 border-2 border-red-200 text-red-700 rounded-xl text-sm flex items-center gap-2 shadow-lg animate-slide-up"
                 >
                   <span className="font-bold">Error:</span> {error}
                 </div>
@@ -240,7 +257,7 @@ export default function LoginPage() {
               <Button
                 type="submit"
                 disabled={loading}
-                className="group w-full h-14 bg-gradient-to-r from-violet-600 via-purple-600 to-pink-600 hover:from-violet-700 hover:via-purple-700 hover:to-pink-700 text-white font-bold text-lg shadow-xl hover:shadow-2xl transition-all duration-300 hover:-translate-y-1 hover:scale-[1.02] rounded-xl overflow-hidden relative"
+                className="group w-full h-14 bg-gradient-to-r from-cyan-600 via-teal-600 to-emerald-600 hover:from-cyan-700 hover:via-teal-700 hover:to-emerald-700 text-white font-bold text-lg shadow-xl hover:shadow-2xl transition-all duration-300 hover:-translate-y-1 hover:scale-[1.02] rounded-xl overflow-hidden relative"
               >
                 <span className="relative z-10 flex items-center justify-center gap-2">
                   {loading ? (
@@ -255,12 +272,12 @@ export default function LoginPage() {
                     </>
                   )}
                 </span>
-                <div className="absolute inset-0 bg-gradient-to-r from-pink-600 via-purple-600 to-violet-600 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                <div className="absolute inset-0 bg-gradient-to-r from-emerald-600 via-teal-600 to-cyan-600 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
               </Button>
             </form>
 
             {/* Info Message */}
-            <div className="mt-8 text-center p-4 bg-gradient-to-r from-violet-50 to-purple-50 rounded-xl border border-violet-100">
+            <div className="mt-8 text-center p-4 bg-gradient-to-r from-cyan-50 to-teal-50 rounded-xl border border-cyan-100">
               <p className="text-sm text-gray-600 font-medium">
                 Contact your administrator if you need access
               </p>

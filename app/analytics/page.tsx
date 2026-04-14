@@ -88,7 +88,7 @@ export default function AnalyticsPage() {
         {/* AI Insights Section */}
         <div className="mb-8">
           <div className="flex items-center gap-2 mb-4">
-            <Sparkles className="h-6 w-6 text-purple-500" />
+            <Sparkles className="h-6 w-6 text-teal-500" />
             <h2 className="text-2xl font-bold text-slate-800 dark:text-white">AI-Powered Insights</h2>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">

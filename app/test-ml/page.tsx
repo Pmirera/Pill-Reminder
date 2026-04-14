@@ -29,7 +29,7 @@ export default function TestMLPage() {
           <div className="flex h-16 items-center justify-between">
             {/* Logo */}
             <Link href="/" className="flex items-center gap-2">
-              <div className="w-8 h-8 rounded-full bg-gradient-to-br from-purple-500 to-pink-500 flex items-center justify-center">
+              <div className="w-8 h-8 rounded-full bg-gradient-to-br from-teal-500 to-emerald-500 flex items-center justify-center">
                 <Pill className="h-5 w-5 text-white" />
               </div>
               <span className="font-bold text-lg">PillReminder</span>
@@ -66,10 +66,10 @@ export default function TestMLPage() {
       <div className="container mx-auto px-4 py-12">
         {/* Header */}
         <div className="text-center mb-12">
-          <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-gradient-to-br from-purple-500 to-pink-500 mb-4">
+          <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-gradient-to-br from-teal-500 to-emerald-500 mb-4">
             <Brain className="h-8 w-8 text-white" />
           </div>
-          <h1 className="text-4xl font-bold bg-gradient-to-r from-purple-600 to-pink-600 bg-clip-text text-transparent">
+          <h1 className="text-4xl font-bold bg-gradient-to-r from-teal-600 to-emerald-600 bg-clip-text text-transparent">
             ML Recommendations
           </h1>
           <p className="text-muted-foreground mt-4 max-w-2xl mx-auto">
@@ -81,8 +81,8 @@ export default function TestMLPage() {
         {!showRecommendations ? (
           <Card className="max-w-md mx-auto border-0 shadow-xl">
             <CardHeader className="text-center pb-2">
-              <div className="mx-auto w-12 h-12 rounded-full bg-purple-100 dark:bg-purple-900/30 flex items-center justify-center mb-2">
-                <Sparkles className="h-6 w-6 text-purple-600 dark:text-purple-400" />
+              <div className="mx-auto w-12 h-12 rounded-full bg-teal-100 dark:bg-teal-900/30 flex items-center justify-center mb-2">
+                <Sparkles className="h-6 w-6 text-teal-600 dark:text-teal-400" />
               </div>
               <CardTitle className="text-xl">Test the ML Engine</CardTitle>
               <CardDescription>
@@ -102,7 +102,7 @@ export default function TestMLPage() {
               <Button 
                 onClick={handleTest} 
                 disabled={!userId.trim() || loading}
-                className="w-full h-12 text-lg bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700"
+                className="w-full h-12 text-lg bg-gradient-to-r from-teal-600 to-emerald-600 hover:from-teal-700 hover:to-emerald-700"
               >
                 {loading ? (
                   <>
@@ -181,7 +181,7 @@ export default function TestMLPage() {
         <div className="container mx-auto px-4 py-8">
           <div className="flex flex-col md:flex-row items-center justify-between gap-4">
             <div className="flex items-center gap-2">
-              <div className="w-6 h-6 rounded-full bg-gradient-to-br from-purple-500 to-pink-500 flex items-center justify-center">
+              <div className="w-6 h-6 rounded-full bg-gradient-to-br from-teal-500 to-emerald-500 flex items-center justify-center">
                 <Pill className="h-4 w-4 text-white" />
               </div>
               <span className="font-semibold">PillReminder</span>

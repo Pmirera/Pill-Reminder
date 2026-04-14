@@ -49,7 +49,7 @@ export default function RegisterPage() {
     return (
       <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-gray-50 to-gray-100">
         <div className="text-center">
-          <div className="w-16 h-16 mx-auto mb-4 bg-gradient-to-br from-violet-500 to-indigo-500 rounded-full flex items-center justify-center animate-pulse">
+          <div className="w-16 h-16 mx-auto mb-4 bg-gradient-to-br from-cyan-500 to-teal-500 rounded-full flex items-center justify-center animate-pulse">
             <Shield className="w-8 h-8 text-white" />
           </div>
           <p className="text-lg font-semibold text-gray-600">Verifying admin access...</p>
@@ -105,7 +105,14 @@ export default function RegisterPage() {
         throw new Error('Authentication verification failed');
       }
 
-      const rolePath = userData.user.role === 'admin' ? '/admin' : userData.user.role === 'physician' ? '/physician' : '/dashboard';
+      const rolePath =
+        userData.user.role === 'admin'
+          ? '/admin'
+          : userData.user.role === 'physician'
+          ? '/physician'
+          : userData.user.role === 'doctor'
+          ? '/doctor'
+          : '/dashboard';
       router.push(rolePath);
       router.refresh();
     } catch (err) {
@@ -117,14 +124,15 @@ export default function RegisterPage() {
 
   const roleOptions = [
     { value: 'patient', label: 'Patient', icon: <User className="w-4 h-4" />, description: 'Receive medication reminders and track your health', color: 'bg-blue-500' },
+    { value: 'doctor', label: 'Doctor', icon: <Stethoscope className="w-4 h-4" />, description: 'Perform diagnosis and create reports for physicians', color: 'bg-cyan-500' },
     { value: 'physician', label: 'Physician', icon: <Stethoscope className="w-4 h-4" />, description: 'Prescribe medications and monitor patients', color: 'bg-emerald-500' },
-    { value: 'admin', label: 'Admin', icon: <Shield className="w-4 h-4" />, description: 'Manage the entire system', color: 'bg-violet-500' },
+    { value: 'admin', label: 'Admin', icon: <Shield className="w-4 h-4" />, description: 'Manage the entire system', color: 'bg-cyan-500' },
   ];
 
   return (
     <div className="min-h-screen flex">
       {/* Left Side - Branding */}
-      <div className="hidden lg:flex lg:w-1/2 bg-gradient-to-br from-violet-600 via-purple-600 to-indigo-700 p-12 flex-col justify-between relative overflow-hidden">
+      <div className="hidden lg:flex lg:w-1/2 bg-gradient-to-br from-cyan-600 via-teal-600 to-emerald-700 p-12 flex-col justify-between relative overflow-hidden">
         {/* Background Pattern */}
         <div className="absolute inset-0 opacity-10">
           <div className="absolute top-1/4 left-1/4 w-64 h-64 bg-white rounded-full blur-3xl"></div>
@@ -141,9 +149,9 @@ export default function RegisterPage() {
           
           <h1 className="text-5xl font-bold mb-6 leading-tight">
             Register New User<br />
-            <span className="text-purple-200">Admin Panel Access</span>
+            <span className="text-emerald-200">Admin Panel Access</span>
           </h1>
-          <p className="text-xl text-purple-100 mb-8 max-w-md">
+          <p className="text-xl text-emerald-100 mb-8 max-w-md">
             Create new user accounts for patients, physicians, or administrators.
           </p>
           
@@ -155,7 +163,7 @@ export default function RegisterPage() {
               { icon: '👨‍⚕️', text: 'Physician-patient coordination' },
               { icon: '🔒', text: 'Secure & private' },
             ].map((feature, index) => (
-              <div key={index} className="flex items-center gap-3 text-purple-100">
+              <div key={index} className="flex items-center gap-3 text-teal-100">
                 <CheckCircle2 className="w-5 h-5 text-green-400" />
                 <span>{feature.text}</span>
               </div>
@@ -163,7 +171,7 @@ export default function RegisterPage() {
           </div>
         </div>
 
-        <div className="relative z-10 text-purple-200 text-sm">
+        <div className="relative z-10 text-teal-200 text-sm">
           © 2024 MediCare. All rights reserved.
         </div>
       </div>
@@ -174,11 +182,11 @@ export default function RegisterPage() {
           <CardHeader className="space-y-2 text-center pb-8">
             {/* Mobile Logo */}
             <div className="lg:hidden flex justify-center mb-4">
-              <div className="w-16 h-16 bg-gradient-to-br from-violet-500 to-indigo-500 rounded-2xl flex items-center justify-center text-3xl shadow-lg">
+              <div className="w-16 h-16 bg-gradient-to-br from-cyan-500 to-emerald-500 rounded-2xl flex items-center justify-center text-3xl shadow-lg">
                 💊
               </div>
             </div>
-            <CardTitle className="text-3xl font-bold bg-gradient-to-r from-violet-600 to-indigo-600 bg-clip-text text-transparent">
+            <CardTitle className="text-3xl font-bold bg-gradient-to-r from-cyan-600 to-emerald-600 bg-clip-text text-transparent">
               Create New User
             </CardTitle>
             <CardDescription className="text-base text-gray-500">
@@ -190,7 +198,7 @@ export default function RegisterPage() {
               {/* Name */}
               <div className="space-y-2">
                 <label className="text-sm font-semibold text-gray-700 flex items-center gap-2">
-                  <User className="w-4 h-4 text-violet-500" />
+                  <User className="w-4 h-4 text-cyan-500" />
                   Full Name
                 </label>
                 <div className="relative">
@@ -200,7 +208,7 @@ export default function RegisterPage() {
                     value={name}
                     onChange={(e) => setName(e.target.value)}
                     required
-                    className="pl-10 h-12 bg-gray-50 border-gray-200 focus:border-violet-500 focus:ring-violet-500"
+                    className="pl-10 h-12 bg-gray-50 border-gray-200 focus:border-teal-500 focus:ring-teal-500"
                   />
                   <User className="w-5 h-5 text-gray-400 absolute left-3 top-1/2 -translate-y-1/2" />
                 </div>
@@ -209,7 +217,7 @@ export default function RegisterPage() {
               {/* Email */}
               <div className="space-y-2">
                 <label className="text-sm font-semibold text-gray-700 flex items-center gap-2">
-                  <Mail className="w-4 h-4 text-violet-500" />
+                  <Mail className="w-4 h-4 text-cyan-500" />
                   Email Address
                 </label>
                 <div className="relative">
@@ -219,7 +227,7 @@ export default function RegisterPage() {
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     required
-                    className="pl-10 h-12 bg-gray-50 border-gray-200 focus:border-violet-500 focus:ring-violet-500"
+                    className="pl-10 h-12 bg-gray-50 border-gray-200 focus:border-teal-500 focus:ring-teal-500"
                   />
                   <Mail className="w-5 h-5 text-gray-400 absolute left-3 top-1/2 -translate-y-1/2" />
                 </div>
@@ -228,7 +236,7 @@ export default function RegisterPage() {
               {/* Password */}
               <div className="space-y-2">
                 <label className="text-sm font-semibold text-gray-700 flex items-center gap-2">
-                  <Lock className="w-4 h-4 text-violet-500" />
+                  <Lock className="w-4 h-4 text-cyan-500" />
                   Password
                 </label>
                 <div className="relative">
@@ -238,7 +246,7 @@ export default function RegisterPage() {
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
                     required
-                    className="pl-10 h-12 bg-gray-50 border-gray-200 focus:border-violet-500 focus:ring-violet-500"
+                    className="pl-10 h-12 bg-gray-50 border-gray-200 focus:border-teal-500 focus:ring-teal-500"
                   />
                   <Lock className="w-5 h-5 text-gray-400 absolute left-3 top-1/2 -translate-y-1/2" />
                 </div>
@@ -247,7 +255,7 @@ export default function RegisterPage() {
               {/* Confirm Password */}
               <div className="space-y-2">
                 <label className="text-sm font-semibold text-gray-700 flex items-center gap-2">
-                  <Lock className="w-4 h-4 text-violet-500" />
+                  <Lock className="w-4 h-4 text-cyan-500" />
                   Confirm Password
                 </label>
                 <div className="relative">
@@ -257,7 +265,7 @@ export default function RegisterPage() {
                     value={confirmPassword}
                     onChange={(e) => setConfirmPassword(e.target.value)}
                     required
-                    className="pl-10 h-12 bg-gray-50 border-gray-200 focus:border-violet-500 focus:ring-violet-500"
+                    className="pl-10 h-12 bg-gray-50 border-gray-200 focus:border-teal-500 focus:ring-teal-500"
                   />
                   <Lock className="w-5 h-5 text-gray-400 absolute left-3 top-1/2 -translate-y-1/2" />
                 </div>
@@ -274,18 +282,18 @@ export default function RegisterPage() {
                       onClick={() => setRole(option.value)}
                       className={`relative p-4 rounded-xl border-2 transition-all duration-300 ${
                         role === option.value
-                          ? 'border-violet-500 bg-violet-50 shadow-md'
-                          : 'border-gray-200 hover:border-violet-300 hover:bg-gray-50'
+                          ? 'border-teal-500 bg-teal-50 shadow-md'
+                          : 'border-gray-200 hover:border-teal-300 hover:bg-gray-50'
                       }`}
                     >
                       <div className={`w-10 h-10 ${option.color} rounded-lg flex items-center justify-center text-white mx-auto mb-2`}>
                         {option.icon}
                       </div>
-                      <p className={`text-sm font-medium ${role === option.value ? 'text-violet-700' : 'text-gray-600'}`}>
+                      <p className={`text-sm font-medium ${role === option.value ? 'text-teal-700' : 'text-gray-600'}`}>
                         {option.label}
                       </p>
                       {role === option.value && (
-                        <div className="absolute top-2 right-2 w-4 h-4 bg-violet-500 rounded-full flex items-center justify-center">
+                        <div className="absolute top-2 right-2 w-4 h-4 bg-teal-500 rounded-full flex items-center justify-center">
                           <CheckCircle2 className="w-3 h-3 text-white" />
                         </div>
                       )}
@@ -308,7 +316,7 @@ export default function RegisterPage() {
               <Button
                 type="submit"
                 disabled={formLoading}
-                className="w-full h-12 bg-gradient-to-r from-violet-500 to-indigo-500 hover:from-violet-600 hover:to-indigo-600 text-white font-semibold text-lg shadow-lg hover:shadow-xl transition-all"
+                className="w-full h-12 bg-gradient-to-r from-cyan-500 to-emerald-500 hover:from-cyan-600 hover:to-emerald-600 text-white font-semibold text-lg shadow-lg hover:shadow-xl transition-all"
               >
                 {formLoading ? (
                   <span className="flex items-center gap-2">
@@ -328,7 +336,7 @@ export default function RegisterPage() {
             <div className="mt-8 text-center">
               <p className="text-gray-500">
                 Already have an account?{' '}
-                <Link href="/login" className="text-violet-600 font-semibold hover:text-violet-700 hover:underline">
+                <Link href="/login" className="text-teal-600 font-semibold hover:text-teal-700 hover:underline">
                   Sign in
                 </Link>
               </p>
