@@ -1,0 +1,116 @@
+[{
+  "_id": {
+    "$oid": "6989d9bc4c0d8504b988942b"
+  },
+  "medication": {
+    "$oid": "6989ca7f4c0d8504b98893cb"
+  },
+  "user": {
+    "$oid": "6984d37e41681ebead79c032"
+  },
+  "reminder_time": "09:00",
+  "days_of_week": [
+    0,
+    3
+  ],
+  "is_enabled": true,
+  "notification_sent": false,
+  "created_at": {
+    "$date": "2026-02-09T12:57:32.842Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "6989d9f84c0d8504b988942f"
+  },
+  "medication": {
+    "$oid": "6989ca7f4c0d8504b98893cb"
+  },
+  "user": {
+    "$oid": "6984d37e41681ebead79c032"
+  },
+  "reminder_time": "09:00",
+  "days_of_week": [
+    0,
+    3
+  ],
+  "is_enabled": true,
+  "notification_sent": false,
+  "created_at": {
+    "$date": "2026-02-09T12:58:32.113Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "6989db5a4c0d8504b9889433"
+  },
+  "medication": {
+    "$oid": "6989ca7f4c0d8504b98893cb"
+  },
+  "user": {
+    "$oid": "6984d37e41681ebead79c032"
+  },
+  "reminder_time": "09:00",
+  "days_of_week": [
+    0,
+    6
+  ],
+  "is_enabled": true,
+  "notification_sent": false,
+  "created_at": {
+    "$date": "2026-02-09T13:04:26.210Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "6989dcb44c0d8504b9889449"
+  },
+  "medication": {
+    "$oid": "6989ca7f4c0d8504b98893cb"
+  },
+  "user": {
+    "$oid": "6984d37e41681ebead79c032"
+  },
+  "reminder_time": "09:00",
+  "days_of_week": [
+    1,
+    2,
+    0
+  ],
+  "is_enabled": true,
+  "notification_sent": false,
+  "created_at": {
+    "$date": "2026-02-09T13:10:12.325Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "698ce1edeb2a23df94ec5d89"
+  },
+  "medication": {
+    "$oid": "6989ca7f4c0d8504b98893cb"
+  },
+  "user": {
+    "$oid": "6984d37e41681ebead79c032"
+  },
+  "reminder_time": "09:00",
+  "days_of_week": [
+    1,
+    2,
+    3,
+    4,
+    6,
+    5,
+    0
+  ],
+  "is_enabled": true,
+  "notification_sent": false,
+  "created_at": {
+    "$date": "2026-02-11T20:09:17.502Z"
+  },
+  "__v": 0
+}]
